@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T18:31:40+00:00",
+  "updatedAt": "2026-11-29T18:46:43+00:00",
   "previewOnly": true,
   "market": "rent",
   "watchRoads": [
@@ -110,7 +110,7 @@
     "5168": {
       "status": "ok",
       "totalCount": 102,
-      "checkedAt": "2026-11-29T18:31:47+00:00",
+      "checkedAt": "2026-11-29T18:46:50+00:00",
       "logs": [
         "板橋區中山路二段 5168 API第1頁：符合 19／新增 19／來源總數 59",
         "板橋區中山路二段 5168 API第2頁：符合 19／新增 19／來源總數 59",
@@ -269,6 +269,19 @@
       "firstSeenAt": "2026-11-29T06:46:39+00:00"
     },
     {
+      "id": "591租屋:22425856",
+      "source": "591",
+      "houseId": "22425856",
+      "road": "板橋區中山路二段",
+      "title": "光復橋/貓咪友善/免爬梯/全新裝潢/乾濕分離",
+      "address": "板橋區中山路二段",
+      "rent": 12000.0,
+      "size": 5.0,
+      "url": "https://rent.591.com.tw/22425856",
+      "floor": "1F/4F",
+      "firstSeenAt": "2026-11-29T14:32:01+00:00"
+    },
+    {
       "id": "591租屋:22366689",
       "source": "591",
       "houseId": "22366689",
@@ -306,19 +319,6 @@
       "url": "https://rent.591.com.tw/22423992",
       "floor": "3F/5F",
       "firstSeenAt": "2026-11-29T06:46:39+00:00"
-    },
-    {
-      "id": "591租屋:22425856",
-      "source": "591",
-      "houseId": "22425856",
-      "road": "板橋區中山路二段",
-      "title": "光復橋/貓咪友善/免爬梯/全新裝潢/乾濕分離",
-      "address": "板橋區中山路二段",
-      "rent": 12000.0,
-      "size": 5.0,
-      "url": "https://rent.591.com.tw/22425856",
-      "floor": "1F/4F",
-      "firstSeenAt": "2026-11-29T14:32:01+00:00"
     },
     {
       "id": "591租屋:22351161",
@@ -4768,16 +4768,16 @@
       "firstSeenAt": "2026-11-17T12:47:09+00:00"
     },
     {
-      "id": "5168租屋:17253599",
+      "id": "5168租屋:17253603",
       "source": "5168",
-      "houseId": "17253599",
+      "houseId": "17253603",
       "road": "板橋區萬安街",
-      "title": "～～～～～～～",
+      "title": "全新正一房一廳",
       "address": "板橋區萬安街",
       "rent": 20000,
-      "size": 8.0,
-      "url": "https://rent.591.com.tw/22365223",
-      "floor": "2/4樓",
+      "size": 7.0,
+      "url": "https://rent.591.com.tw/22365211",
+      "floor": "1/4樓",
       "rooms": 1.0,
       "livingRooms": 0.0,
       "bathrooms": 1.0,
@@ -4790,16 +4790,16 @@
       "firstSeenAt": "2026-11-17T10:47:39+00:00"
     },
     {
-      "id": "5168租屋:17253603",
+      "id": "5168租屋:17253599",
       "source": "5168",
-      "houseId": "17253603",
+      "houseId": "17253599",
       "road": "板橋區萬安街",
-      "title": "全新正一房一廳",
+      "title": "～～～～～～～",
       "address": "板橋區萬安街",
       "rent": 20000,
-      "size": 7.0,
-      "url": "https://rent.591.com.tw/22365211",
-      "floor": "1/4樓",
+      "size": 8.0,
+      "url": "https://rent.591.com.tw/22365223",
+      "floor": "2/4樓",
       "rooms": 1.0,
       "livingRooms": 0.0,
       "bathrooms": 1.0,
@@ -4878,10 +4878,10 @@
       "firstSeenAt": "2026-11-23T09:46:46+00:00"
     }
   ],
-  "elapsedSeconds": 67.79,
+  "elapsedSeconds": 67.24,
   "firstSeenPolicy": "first_time_observed_by_banqiao_house_monitor",
   "newListingBaselineAt": "2026-08-24T16:00:00+00:00",
   "newListingWindowDays": 3,
   "newListingPolicy": "firstSeenAt_on_or_after_baseline_and_within_3_days",
-  "newListingCount": 36
+  "newListingCount": 35
 }
