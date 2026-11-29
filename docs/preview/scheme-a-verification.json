@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-11-29T06:03:29+00:00",
+  "verifiedAt": "2026-11-29T06:32:49+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-11-29T06:02:42+00:00",
+  "sourceDataUpdatedAt": "2026-11-29T06:32:14+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-11-29T06:03:13+00:00",
+    "generatedAt": "2026-11-29T06:32:41+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-11-29T06:00:24+00:00",
+    "sourceRunCheckedAt": "2026-11-29T06:30:17+00:00",
     "activeSinyiCount": 69,
     "matchedOfficialCount": 69,
     "appliedCount": 69,
@@ -182,21 +182,21 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-11-29T06:03:28+00:00",
+    "auditedAt": "2026-11-29T06:32:49+00:00",
     "propertyGroupCount": 174,
     "companyListingCount": 63,
     "companyMatchCount": 39,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1086
+    "weakIdentityAlreadyMergedPairCount": 1088
   },
-  "snapshotCapturedAt": "2026-11-29T06:02:58+00:00",
-  "companySnapshotCapturedAt": "2026-11-29T06:02:58+00:00",
-  "companyGapGeneratedAt": "2026-11-29T06:03:23+00:00",
+  "snapshotCapturedAt": "2026-11-29T06:32:27+00:00",
+  "companySnapshotCapturedAt": "2026-11-29T06:32:27+00:00",
+  "companyGapGeneratedAt": "2026-11-29T06:32:46+00:00",
   "browserListingCount": 63,
   "companyListingCount": 63,
   "propertyGroupCount": 174,
-  "rawListingCount": 825,
+  "rawListingCount": 833,
   "comparisonCount": 174,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -269,24 +269,24 @@
   "crossPlatformMergedGroupCount": 108,
   "crossSourceReviewCount": 11,
   "preview591Regroup": {
-    "original591TopLevel": 100,
-    "regrouped591TopLevel": 90,
+    "original591TopLevel": 103,
+    "regrouped591TopLevel": 92,
     "regrouped591ClusterCount": 8,
-    "regrouped591AbsorbedCount": 10,
+    "regrouped591AbsorbedCount": 11,
     "clusterFloorConflictBlocked": 0
   },
   "preview591Warelist": {
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-11-29T03:01:12+00:00",
-    "totalCount": 229,
-    "uniqueListingCount": 229,
-    "groupCount": 100,
+    "updatedAt": "2026-11-29T06:16:18+00:00",
+    "totalCount": 238,
+    "uniqueListingCount": 238,
+    "groupCount": 103,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 120
+        "count": 130
       },
       {
         "road": "三民路二段",
@@ -310,21 +310,21 @@
       },
       {
         "road": "翠華街",
-        "count": 7
+        "count": 6
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 219,
-      "layout": 229,
-      "community": 136,
-      "houseAge": 229,
-      "parkingFlag": 229,
+      "floor": 228,
+      "layout": 238,
+      "community": 144,
+      "houseAge": 238,
+      "parkingFlag": 238,
       "unverifiedFloor": 10,
-      "total": 229
+      "total": 238
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 110,
-    "historyNotPresentUnconfirmed": 403,
+    "historyMatchedIdCount": 115,
+    "historyNotPresentUnconfirmed": 398,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -346,7 +346,7 @@
   "candidatesWithFloor": 168,
   "candidatesWithYcCaseId": 2,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-11-29T06:03:13+00:00",
+    "generatedAt": "2026-11-29T06:32:41+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
