@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-30T02:47:35+00:00",
+  "capturedAt": "2026-11-30T03:02:46+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -29,7 +29,7 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 80364,
+      "primaryApiListDataLength": 80408,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
       "roadTextCount": 32,
@@ -469,7 +469,7 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 8684,
+      "primaryApiListDataLength": 8704,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
       "roadTextCount": 2,
@@ -1088,7 +1088,7 @@
     {
       "id": "7591987",
       "road": "板橋區中山路二段",
-      "title": "板橋透天低總首選",
+      "title": "板橋低總價邊間透天獨立門戶近公園機能優",
       "price": 1580,
       "area": 22.39,
       "floor": "1~2/2樓",
@@ -1096,8 +1096,8 @@
       "type": "透天厝",
       "url": "https://buy.yungching.com.tw/house/7591987",
       "sourceMode": "yungching_official_api",
-      "text": "板橋透天低總首選 新北市板橋區中山路二段 透天厝 建坪22.39 1~2/2樓 3房(室)2廳2衛 1580萬",
-      "rawText": "板橋透天低總首選 新北市板橋區中山路二段 透天厝 建坪22.39 1~2/2樓 3房(室)2廳2衛 1580萬",
+      "text": "板橋低總價邊間透天獨立門戶近公園機能優 新北市板橋區中山路二段 透天厝 建坪22.39 1~2/2樓 3房(室)2廳2衛 1580萬",
+      "rawText": "板橋低總價邊間透天獨立門戶近公園機能優 新北市板橋區中山路二段 透天厝 建坪22.39 1~2/2樓 3房(室)2廳2衛 1580萬",
       "patternInfo": {
         "room": 3,
         "livingRoom": 2,
@@ -2175,6 +2175,33 @@
       }
     },
     {
+      "id": "7562907",
+      "road": "板橋區光復街",
+      "title": "埔墘靜巷稀有透天近河濱公園生活圈",
+      "price": 1954,
+      "area": 35.76,
+      "floor": "1~2/2樓",
+      "address": "新北市板橋區光復街",
+      "type": "透天厝",
+      "url": "https://buy.yungching.com.tw/house/7562907",
+      "sourceMode": "yungching_official_api",
+      "text": "埔墘靜巷稀有透天近河濱公園生活圈 新北市板橋區光復街 透天厝 建坪35.76 1~2/2樓 3房(室)2廳2衛 1954萬",
+      "rawText": "埔墘靜巷稀有透天近河濱公園生活圈 新北市板橋區光復街 透天厝 建坪35.76 1~2/2樓 3房(室)2廳2衛 1954萬",
+      "patternInfo": {
+        "room": 3,
+        "livingRoom": 2,
+        "bathRoom": 2,
+        "addRoom": 0,
+        "addLivingRoom": 1,
+        "addBathRoom": 1
+      },
+      "floorInfo": {
+        "fromFloor": 1,
+        "toFloor": 2,
+        "upFloor": 2
+      }
+    },
+    {
       "id": "7589182",
       "road": "板橋區光復街",
       "title": "法國賞面河景4房",
@@ -2200,33 +2227,6 @@
         "toFloor": 10,
         "upFloor": 14
       }
-    },
-    {
-      "id": "7562907",
-      "road": "板橋區光復街",
-      "title": "埔墘靜巷稀有透天",
-      "price": 1954,
-      "area": 35.76,
-      "floor": "1~2/2樓",
-      "address": "新北市板橋區光復街",
-      "type": "透天厝",
-      "url": "https://buy.yungching.com.tw/house/7562907",
-      "sourceMode": "yungching_official_api",
-      "text": "埔墘靜巷稀有透天 新北市板橋區光復街 透天厝 建坪35.76 1~2/2樓 3房(室)2廳2衛 1954萬",
-      "rawText": "埔墘靜巷稀有透天 新北市板橋區光復街 透天厝 建坪35.76 1~2/2樓 3房(室)2廳2衛 1954萬",
-      "patternInfo": {
-        "room": 3,
-        "livingRoom": 2,
-        "bathRoom": 2,
-        "addRoom": 0,
-        "addLivingRoom": 1,
-        "addBathRoom": 1
-      },
-      "floorInfo": {
-        "fromFloor": 1,
-        "toFloor": 2,
-        "upFloor": 2
-      }
     }
   ],
   "paginationGuard": true,
@@ -2250,7 +2250,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-11-30T02:47:50+00:00",
+    "generatedAt": "2026-11-30T03:03:01+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
