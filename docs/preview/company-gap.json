@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-01T02:18:21+00:00",
-  "sourceDataUpdatedAt": "2026-12-01T02:17:37+00:00",
+  "generatedAt": "2026-12-01T02:33:36+00:00",
+  "sourceDataUpdatedAt": "2026-12-01T02:32:53+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
   "company": "永慶房屋",
   "companyDataSource": "永慶房仲網官方公開搜尋頁：Surfshark → Chromium → 實際渲染 DOM；缺樓層時同路徑開官方案件頁補值",
-  "companyListingCount": 63,
-  "companySnapshotCapturedAt": "2026-12-01T02:18:02+00:00",
+  "companyListingCount": 64,
+  "companySnapshotCapturedAt": "2026-12-01T02:33:09+00:00",
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -23,9 +23,9 @@
   "crossSourceReviewCount": 10,
   "companyConflictDowngradedCount": 5,
   "counts": {
-    "company_match": 39,
+    "company_match": 40,
     "review": 5,
-    "missing": 123,
+    "missing": 122,
     "unavailable": 0
   },
   "roadStatus": {
@@ -35,7 +35,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 32,
-      "browserCapturedAt": "2026-12-01T02:18:02+00:00",
+      "browserCapturedAt": "2026-12-01T02:33:09+00:00",
       "paginationExpected": true,
       "paginationComplete": true,
       "paginationActivePage": 2,
@@ -52,7 +52,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 21,
-      "browserCapturedAt": "2026-12-01T02:18:02+00:00",
+      "browserCapturedAt": "2026-12-01T02:33:09+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -69,7 +69,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 2,
-      "browserCapturedAt": "2026-12-01T02:18:02+00:00",
+      "browserCapturedAt": "2026-12-01T02:33:09+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -81,12 +81,12 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     },
     "板橋區萬安街": {
-      "count": 2,
+      "count": 3,
       "http": 200,
       "available": true,
       "mode": "yungching_official_api",
-      "officialCount": 2,
-      "browserCapturedAt": "2026-12-01T02:18:02+00:00",
+      "officialCount": 3,
+      "browserCapturedAt": "2026-12-01T02:33:09+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -103,7 +103,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 0,
-      "browserCapturedAt": "2026-12-01T02:18:02+00:00",
+      "browserCapturedAt": "2026-12-01T02:33:09+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -120,7 +120,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 6,
-      "browserCapturedAt": "2026-12-01T02:18:02+00:00",
+      "browserCapturedAt": "2026-12-01T02:33:09+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -137,7 +137,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 0,
-      "browserCapturedAt": "2026-12-01T02:18:02+00:00",
+      "browserCapturedAt": "2026-12-01T02:33:09+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -35852,18 +35852,18 @@
       "primaryId": "591:20780433",
       "primarySource": "591",
       "road": "板橋區萬安街",
-      "status": "missing",
-      "statusLabel": "未接回",
-      "score": -99,
+      "status": "company_match",
+      "statusLabel": "庫存",
+      "score": 15,
       "companyCandidate": {
-        "id": "YC:7320894",
-        "title": "埔墘商圈近北市萬安街透天",
+        "id": "YC:7619044",
+        "title": "萬安幸福透天",
         "address": "新北市板橋區萬安街",
-        "area": 27.59,
-        "price": 1980,
-        "url": "https://buy.yungching.com.tw/house/7320894",
+        "area": 33.75,
+        "price": 1888,
+        "url": "https://buy.yungching.com.tw/house/7619044",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7320894",
+        "officialId": "7619044",
         "officialCaseId": null,
         "floor": "1~2/2樓",
         "floorSourceMode": null,
@@ -35871,19 +35871,23 @@
         "type": "透天厝"
       },
       "matchInfo": {
-        "areaDelta": 6.21,
-        "priceDelta": 92.0,
+        "areaDelta": 0.0,
+        "priceDelta": 0.0,
         "shared": [],
-        "titleRatio": 0,
+        "titleRatio": 0.364,
+        "companySourceMode": "yungching_official_browser",
         "floorRelation": "unknown",
         "externalFloors": [],
         "companyFloors": [
           1,
           2
         ],
-        "evidenceSource": "591",
-        "evidenceListingId": "591:20780433"
-      }
+        "evidenceSource": "樂屋網",
+        "evidenceListingId": "樂屋:07d283363680783"
+      },
+      "companyStrongCandidateCount": 1,
+      "companyTopStrongScore": 15,
+      "companyNearTieStrong": false
     },
     {
       "groupId": "GROUP:591:20382365",
@@ -39896,6 +39900,35 @@
       "captureSourceMode": "yungching_official_api"
     },
     {
+      "id": "YC:7619044",
+      "road": "板橋區萬安街",
+      "title": "萬安幸福透天",
+      "price": 1888,
+      "area": 33.75,
+      "floor": "1~2/2樓",
+      "address": "新北市板橋區萬安街",
+      "type": "透天厝",
+      "url": "https://buy.yungching.com.tw/house/7619044",
+      "sourceMode": "yungching_official_browser",
+      "text": "萬安幸福透天 新北市板橋區萬安街 透天厝 建坪33.75 1~2/2樓 5房(室)3廳3衛 1888萬",
+      "rawText": "萬安幸福透天 新北市板橋區萬安街 透天厝 建坪33.75 1~2/2樓 5房(室)3廳3衛 1888萬",
+      "patternInfo": {
+        "room": 5,
+        "livingRoom": 3,
+        "bathRoom": 3,
+        "addRoom": 2,
+        "addLivingRoom": 0,
+        "addBathRoom": 1
+      },
+      "floorInfo": {
+        "fromFloor": 1,
+        "toFloor": 2,
+        "upFloor": 2
+      },
+      "officialId": "7619044",
+      "captureSourceMode": "yungching_official_api"
+    },
+    {
       "id": "YC:6992286",
       "road": "板橋區三民路一段",
       "title": "埔墘黃金商圈｜人流車流多｜住店皆宜｜近埔墘市場",
@@ -40077,7 +40110,7 @@
     "永慶官方資料：板橋區中山路二段 採用官方 API 32 筆。",
     "永慶官方資料：板橋區三民路二段 採用官方 API 21 筆。",
     "永慶官方資料：板橋區光復街 採用官方 API 2 筆。",
-    "永慶官方資料：板橋區萬安街 採用官方 API 2 筆。",
+    "永慶官方資料：板橋區萬安街 採用官方 API 3 筆。",
     "永慶官方瀏覽器資料：板橋區林森街 原路段網址 HTTP 404；官方新北市關鍵字頁完整複查為 0 筆，已跳過此路段公司案件。",
     "永慶官方資料：板橋區三民路一段 採用官方 API 6 筆。",
     "永慶官方瀏覽器資料：板橋區翠華街 原路段網址 HTTP 404；官方新北市關鍵字頁完整複查為 0 筆，已跳過此路段公司案件。",
@@ -40103,8 +40136,8 @@
   },
   "officialBrowserCompany": {
     "enabled": true,
-    "capturedAt": "2026-12-01T02:18:02+00:00",
-    "snapshotAgeMinutes": 0.3,
+    "capturedAt": "2026-12-01T02:33:09+00:00",
+    "snapshotAgeMinutes": 0.4,
     "acceptedRoadCount": 7,
     "unavailableRoadCount": 0,
     "roads": {
@@ -40143,7 +40176,7 @@
       },
       "板橋區萬安街": {
         "mode": "official_api",
-        "officialCount": 2,
+        "officialCount": 3,
         "http": 200,
         "paginationComplete": true,
         "emptyResultVerified": false,
@@ -40198,12 +40231,12 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-01T02:18:16+00:00",
+    "generatedAt": "2026-12-01T02:33:26+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-01T02:15:21+00:00",
+    "sourceRunCheckedAt": "2026-12-01T02:30:27+00:00",
     "activeSinyiCount": 67,
     "matchedOfficialCount": 67,
     "appliedCount": 67,
@@ -40222,13 +40255,13 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 39,
+    "examinedCompanyMatchCount": 40,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2026-12-01T02:18:22+00:00",
+  "recentOffMarketGeneratedAt": "2026-12-01T02:33:36+00:00",
   "recentOffMarketCount": 5,
   "recentOffMarketGroups": [
     {
