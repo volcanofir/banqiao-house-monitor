@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-01T03:32:53+00:00",
+  "capturedAt": "2026-12-01T04:02:48+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -58,7 +58,6 @@
           "6778412",
           "6857079",
           "6883302",
-          "6948619",
           "6996810",
           "7076685",
           "7141398",
@@ -77,11 +76,12 @@
           "7590032",
           "7591987",
           "7595236",
-          "7595237"
+          "7595237",
+          "7598186"
         ],
         "2": [
           "6521665",
-          "7598186",
+          "6948619",
           "7599960"
         ]
       },
@@ -96,7 +96,6 @@
           "6778412",
           "6857079",
           "6883302",
-          "6948619",
           "6996810",
           "7076685",
           "7141398",
@@ -115,11 +114,12 @@
           "7590032",
           "7591987",
           "7595236",
-          "7595237"
+          "7595237",
+          "7598186"
         ],
         "2": [
           "6521665",
-          "7598186",
+          "6948619",
           "7599960"
         ]
       },
@@ -1277,33 +1277,6 @@
       }
     },
     {
-      "id": "6948619",
-      "road": "板橋區中山路二段",
-      "title": "中山外梯透天收租店面",
-      "price": 2980,
-      "area": 33.12,
-      "floor": "1~2/2樓",
-      "address": "新北市板橋區中山路二段",
-      "type": "透天厝",
-      "url": "https://buy.yungching.com.tw/house/6948619",
-      "sourceMode": "yungching_official_api",
-      "text": "中山外梯透天收租店面 新北市板橋區中山路二段 透天厝 建坪33.12 1~2/2樓 4房(室)3廳3衛 2980萬",
-      "rawText": "中山外梯透天收租店面 新北市板橋區中山路二段 透天厝 建坪33.12 1~2/2樓 4房(室)3廳3衛 2980萬",
-      "patternInfo": {
-        "room": 4,
-        "livingRoom": 3,
-        "bathRoom": 3,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 1,
-        "toFloor": 2,
-        "upFloor": 2
-      }
-    },
-    {
       "id": "7598186",
       "road": "板橋區中山路二段",
       "title": "埔墘靜巷停車透天｜門前可停車｜使用空間大好規劃",
@@ -1328,6 +1301,33 @@
         "fromFloor": 1,
         "toFloor": 3,
         "upFloor": 3
+      }
+    },
+    {
+      "id": "6948619",
+      "road": "板橋區中山路二段",
+      "title": "中山外梯透天收租店面",
+      "price": 2980,
+      "area": 33.12,
+      "floor": "1~2/2樓",
+      "address": "新北市板橋區中山路二段",
+      "type": "透天厝",
+      "url": "https://buy.yungching.com.tw/house/6948619",
+      "sourceMode": "yungching_official_api",
+      "text": "中山外梯透天收租店面 新北市板橋區中山路二段 透天厝 建坪33.12 1~2/2樓 4房(室)3廳3衛 2980萬",
+      "rawText": "中山外梯透天收租店面 新北市板橋區中山路二段 透天厝 建坪33.12 1~2/2樓 4房(室)3廳3衛 2980萬",
+      "patternInfo": {
+        "room": 4,
+        "livingRoom": 3,
+        "bathRoom": 3,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 1,
+        "toFloor": 2,
+        "upFloor": 2
       }
     },
     {
@@ -2279,7 +2279,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-01T03:33:07+00:00",
+    "generatedAt": "2026-12-01T04:03:02+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
