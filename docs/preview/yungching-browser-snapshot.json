@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-01T12:02:59+00:00",
+  "capturedAt": "2026-12-01T12:33:24+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -352,7 +352,7 @@
     },
     "板橋區林森街": {
       "mainHttp": 200,
-      "count": 0,
+      "count": 1,
       "primarySearchUrl": "https://buy.yungching.com.tw/list/%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80_c/%E6%9E%97%E6%A3%AE%E8%A1%97_kw?od=80",
       "confirmationUsed": false,
       "primaryHttp": 200,
@@ -361,10 +361,10 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 320,
+      "primaryApiListDataLength": 6680,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
-      "roadTextCount": 0,
+      "roadTextCount": 1,
       "summary": [],
       "searchUrl": "https://buy.yungching.com.tw/api/v2/list?area=%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80&pinType=0&isAddRoom=true&keyword=%E6%9E%97%E6%A3%AE%E8%A1%97&filter=0&pg=1&ps=30",
       "loadRounds": 0,
@@ -380,23 +380,27 @@
       "paginationCompleteAllPages": true,
       "paginationComplete": true,
       "paginationPageNewIds": {
-        "1": []
+        "1": [
+          "7623115"
+        ]
       },
       "paginationPageRawNewIds": {
-        "1": []
+        "1": [
+          "7623115"
+        ]
       },
-      "rawHouseIdCount": 0,
-      "rawExactAddressTextCount": 0,
+      "rawHouseIdCount": 3,
+      "rawExactAddressTextCount": 1,
       "paginationError": null,
-      "apiTotalCount": 0,
-      "apiTotalItemCount": 0,
-      "apiRawRowCount": 0,
-      "apiUniqueRowCount": 0,
-      "emptyResultVerified": true,
-      "skippedConfirmedEmpty": true,
+      "apiTotalCount": 1,
+      "apiTotalItemCount": 2,
+      "apiRawRowCount": 3,
+      "apiUniqueRowCount": 3,
+      "emptyResultVerified": false,
+      "skippedConfirmedEmpty": false,
       "transportEvidence": "official_api_v2_decrypted",
       "available": true,
-      "rawCountBeforeIdIntegrity": 0,
+      "rawCountBeforeIdIntegrity": 1,
       "idIntegrityRemoved": 0,
       "mode": "yungching_official_api",
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
@@ -518,7 +522,7 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     }
   },
-  "listingCount": 64,
+  "listingCount": 65,
   "listings": [
     {
       "id": "7514442",
@@ -2123,6 +2127,33 @@
       "floorEvidence": "verified cache 2026-11-26T04:19:12+00:00"
     },
     {
+      "id": "7623115",
+      "road": "板橋區林森街",
+      "title": "林森街靜巷｜四樓頂加｜前後陽台",
+      "price": 990,
+      "area": 20.04,
+      "floor": "4/4樓",
+      "address": "新北市板橋區林森街",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7623115",
+      "sourceMode": "yungching_official_api",
+      "text": "林森街靜巷｜四樓頂加｜前後陽台 新北市板橋區林森街 公寓 建坪20.04 4/4樓 4房(室)4廳2衛 990萬",
+      "rawText": "林森街靜巷｜四樓頂加｜前後陽台 新北市板橋區林森街 公寓 建坪20.04 4/4樓 4房(室)4廳2衛 990萬",
+      "patternInfo": {
+        "room": 4,
+        "livingRoom": 4,
+        "bathRoom": 2,
+        "addRoom": 2,
+        "addLivingRoom": 2,
+        "addBathRoom": 1
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 4
+      }
+    },
+    {
       "id": "7320894",
       "road": "板橋區萬安街",
       "title": "埔墘商圈近北市萬安街透天",
@@ -2262,8 +2293,8 @@
   "paginationGuardVersion": "api-all-pages-v1",
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 64,
-    "afterCount": 64,
+    "beforeCount": 65,
+    "afterCount": 65,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -2279,7 +2310,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-01T12:03:20+00:00",
+    "generatedAt": "2026-12-01T12:33:38+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
