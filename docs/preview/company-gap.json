@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-01T16:03:37+00:00",
-  "sourceDataUpdatedAt": "2026-12-01T16:02:52+00:00",
+  "generatedAt": "2026-12-01T16:18:10+00:00",
+  "sourceDataUpdatedAt": "2026-12-01T16:17:33+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
   "company": "永慶房屋",
   "companyDataSource": "永慶房仲網官方公開搜尋頁：Surfshark → Chromium → 實際渲染 DOM；缺樓層時同路徑開官方案件頁補值",
-  "companyListingCount": 65,
-  "companySnapshotCapturedAt": "2026-12-01T16:03:16+00:00",
+  "companyListingCount": 64,
+  "companySnapshotCapturedAt": "2026-12-01T16:17:48+00:00",
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -23,19 +23,19 @@
   "crossSourceReviewCount": 10,
   "companyConflictDowngradedCount": 5,
   "counts": {
-    "company_match": 41,
+    "company_match": 40,
     "review": 5,
-    "missing": 124,
+    "missing": 125,
     "unavailable": 0
   },
   "roadStatus": {
     "板橋區中山路二段": {
-      "count": 32,
+      "count": 31,
       "http": 200,
       "available": true,
       "mode": "yungching_official_api",
-      "officialCount": 32,
-      "browserCapturedAt": "2026-12-01T16:03:16+00:00",
+      "officialCount": 31,
+      "browserCapturedAt": "2026-12-01T16:17:48+00:00",
       "paginationExpected": true,
       "paginationComplete": true,
       "paginationActivePage": 2,
@@ -52,7 +52,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 21,
-      "browserCapturedAt": "2026-12-01T16:03:16+00:00",
+      "browserCapturedAt": "2026-12-01T16:17:48+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -69,7 +69,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 2,
-      "browserCapturedAt": "2026-12-01T16:03:16+00:00",
+      "browserCapturedAt": "2026-12-01T16:17:48+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -86,7 +86,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 3,
-      "browserCapturedAt": "2026-12-01T16:03:16+00:00",
+      "browserCapturedAt": "2026-12-01T16:17:48+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -103,7 +103,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 1,
-      "browserCapturedAt": "2026-12-01T16:03:16+00:00",
+      "browserCapturedAt": "2026-12-01T16:17:48+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -120,7 +120,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 6,
-      "browserCapturedAt": "2026-12-01T16:03:16+00:00",
+      "browserCapturedAt": "2026-12-01T16:17:48+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -137,7 +137,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 0,
-      "browserCapturedAt": "2026-12-01T16:03:16+00:00",
+      "browserCapturedAt": "2026-12-01T16:17:48+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -32246,23 +32246,23 @@
       "statusLabel": "未接回",
       "score": -99,
       "companyCandidate": {
-        "id": "YC:7455299",
-        "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
+        "id": "YC:7576495",
+        "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜高樓極新裝潢",
         "address": "新北市板橋區三民路二段",
-        "area": 32.26,
-        "price": 1298,
-        "url": "https://buy.yungching.com.tw/house/7455299",
+        "area": 104.34,
+        "price": 5500,
+        "url": "https://buy.yungching.com.tw/house/7576495",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7455299",
+        "officialId": "7576495",
         "officialCaseId": null,
-        "floor": "4/5樓",
+        "floor": "20/29樓",
         "floorSourceMode": null,
         "floorEvidence": null,
-        "type": "公寓"
+        "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 2.22,
-        "priceDelta": 1015.0,
+        "areaDelta": 74.3,
+        "priceDelta": 3187.0,
         "shared": [],
         "titleRatio": 0,
         "floorRelation": "conflict",
@@ -32270,7 +32270,7 @@
           9
         ],
         "companyFloors": [
-          4
+          20
         ],
         "floorConflict": true,
         "reason": "外部案件與公司候選樓層明確不同",
@@ -32377,23 +32377,23 @@
       "statusLabel": "未接回",
       "score": -99,
       "companyCandidate": {
-        "id": "YC:7455299",
-        "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
+        "id": "YC:7576495",
+        "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜高樓極新裝潢",
         "address": "新北市板橋區三民路二段",
-        "area": 32.26,
-        "price": 1298,
-        "url": "https://buy.yungching.com.tw/house/7455299",
+        "area": 104.34,
+        "price": 5500,
+        "url": "https://buy.yungching.com.tw/house/7576495",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7455299",
+        "officialId": "7576495",
         "officialCaseId": null,
-        "floor": "4/5樓",
+        "floor": "20/29樓",
         "floorSourceMode": null,
         "floorEvidence": null,
-        "type": "公寓"
+        "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 2.65,
-        "priceDelta": 1745.0,
+        "areaDelta": 69.43,
+        "priceDelta": 2457.0,
         "shared": [],
         "titleRatio": 0,
         "floorRelation": "conflict",
@@ -32401,7 +32401,7 @@
           11
         ],
         "companyFloors": [
-          4
+          20
         ],
         "floorConflict": true,
         "reason": "外部案件與公司候選樓層明確不同",
@@ -32498,23 +32498,23 @@
       "statusLabel": "未接回",
       "score": -99,
       "companyCandidate": {
-        "id": "YC:7455299",
-        "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
+        "id": "YC:7576495",
+        "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜高樓極新裝潢",
         "address": "新北市板橋區三民路二段",
-        "area": 32.26,
-        "price": 1298,
-        "url": "https://buy.yungching.com.tw/house/7455299",
+        "area": 104.34,
+        "price": 5500,
+        "url": "https://buy.yungching.com.tw/house/7576495",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7455299",
+        "officialId": "7576495",
         "officialCaseId": null,
-        "floor": "4/5樓",
+        "floor": "20/29樓",
         "floorSourceMode": null,
         "floorEvidence": null,
-        "type": "公寓"
+        "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 2.2,
-        "priceDelta": 987.0,
+        "areaDelta": 74.28,
+        "priceDelta": 3215.0,
         "shared": [],
         "titleRatio": 0,
         "floorRelation": "conflict",
@@ -32522,7 +32522,7 @@
           7
         ],
         "companyFloors": [
-          4
+          20
         ],
         "floorConflict": true,
         "reason": "外部案件與公司候選樓層明確不同",
@@ -33459,16 +33459,16 @@
       "road": "板橋區中山路二段",
       "status": "missing",
       "statusLabel": "未接回",
-      "score": 16,
+      "score": -91,
       "companyCandidate": {
-        "id": "YC:6948619",
-        "title": "中山外梯透天收租店面",
+        "id": "YC:7514442",
+        "title": "正中山路二段門牌近興隆市場及64快速道路",
         "address": "新北市板橋區中山路二段",
-        "area": 33.12,
-        "price": 2980,
-        "url": "https://buy.yungching.com.tw/house/6948619",
+        "area": 6.89,
+        "price": 2188,
+        "url": "https://buy.yungching.com.tw/house/7514442",
         "sourceMode": "yungching_official_browser",
-        "officialId": "6948619",
+        "officialId": "7514442",
         "officialCaseId": null,
         "floor": "1~2/2樓",
         "floorSourceMode": null,
@@ -33476,11 +33476,10 @@
         "type": "透天厝"
       },
       "matchInfo": {
-        "areaDelta": 0.42,
-        "priceDelta": 0.0,
+        "areaDelta": 25.81,
+        "priceDelta": 792.0,
         "shared": [],
-        "titleRatio": 0.211,
-        "companySourceMode": "yungching_official_browser",
+        "titleRatio": 0,
         "floorRelation": "match",
         "externalFloors": [
           1
@@ -33491,9 +33490,7 @@
         ],
         "floorMatch": true,
         "evidenceSource": "信義房屋",
-        "evidenceListingId": "信義房屋:6901DN",
-        "reason": "有相似公司候選，但未達庫存判定門檻，因此列為未接回",
-        "weakCompanyCandidate": true
+        "evidenceListingId": "信義房屋:6901DN"
       }
     },
     {
@@ -33806,18 +33803,18 @@
       "primaryId": "信義房屋:03516R",
       "primarySource": "信義房屋",
       "road": "板橋區中山路二段",
-      "status": "company_match",
-      "statusLabel": "庫存",
-      "score": 22,
+      "status": "missing",
+      "statusLabel": "未接回",
+      "score": -91,
       "companyCandidate": {
-        "id": "YC:6948619",
-        "title": "中山外梯透天收租店面",
+        "id": "YC:7514442",
+        "title": "正中山路二段門牌近興隆市場及64快速道路",
         "address": "新北市板橋區中山路二段",
-        "area": 33.12,
-        "price": 2980,
-        "url": "https://buy.yungching.com.tw/house/6948619",
+        "area": 6.89,
+        "price": 2188,
+        "url": "https://buy.yungching.com.tw/house/7514442",
         "sourceMode": "yungching_official_browser",
-        "officialId": "6948619",
+        "officialId": "7514442",
         "officialCaseId": null,
         "floor": "1~2/2樓",
         "floorSourceMode": null,
@@ -33825,11 +33822,10 @@
         "type": "透天厝"
       },
       "matchInfo": {
-        "areaDelta": 0.0,
-        "priceDelta": 0.0,
+        "areaDelta": 26.23,
+        "priceDelta": 792.0,
         "shared": [],
-        "titleRatio": 0.211,
-        "companySourceMode": "yungching_official_browser",
+        "titleRatio": 0,
         "floorRelation": "match",
         "externalFloors": [
           1,
@@ -33842,10 +33838,7 @@
         "floorMatch": true,
         "evidenceSource": "信義房屋",
         "evidenceListingId": "信義房屋:03516R"
-      },
-      "companyStrongCandidateCount": 1,
-      "companyTopStrongScore": 23,
-      "companyNearTieStrong": false
+      }
     },
     {
       "groupId": "GROUP:信義房屋:68310D",
@@ -34738,29 +34731,29 @@
       "statusLabel": "未接回",
       "score": -99,
       "companyCandidate": {
-        "id": "YC:7455299",
-        "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
+        "id": "YC:7576495",
+        "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜高樓極新裝潢",
         "address": "新北市板橋區三民路二段",
-        "area": 32.26,
-        "price": 1298,
-        "url": "https://buy.yungching.com.tw/house/7455299",
+        "area": 104.34,
+        "price": 5500,
+        "url": "https://buy.yungching.com.tw/house/7576495",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7455299",
+        "officialId": "7576495",
         "officialCaseId": null,
-        "floor": "4/5樓",
+        "floor": "20/29樓",
         "floorSourceMode": null,
         "floorEvidence": null,
-        "type": "公寓"
+        "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 31.74,
-        "priceDelta": 594.0,
+        "areaDelta": 40.34,
+        "priceDelta": 3608.0,
         "shared": [],
         "titleRatio": 0,
         "floorRelation": "unknown",
         "externalFloors": [],
         "companyFloors": [
-          4
+          20
         ],
         "evidenceSource": "591",
         "evidenceListingId": "591:21293899"
@@ -34941,29 +34934,29 @@
       "statusLabel": "未接回",
       "score": -99,
       "companyCandidate": {
-        "id": "YC:7455299",
-        "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
+        "id": "YC:7576495",
+        "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜高樓極新裝潢",
         "address": "新北市板橋區三民路二段",
-        "area": 32.26,
-        "price": 1298,
-        "url": "https://buy.yungching.com.tw/house/7455299",
+        "area": 104.34,
+        "price": 5500,
+        "url": "https://buy.yungching.com.tw/house/7576495",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7455299",
+        "officialId": "7576495",
         "officialCaseId": null,
-        "floor": "4/5樓",
+        "floor": "20/29樓",
         "floorSourceMode": null,
         "floorEvidence": null,
-        "type": "公寓"
+        "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 15.33,
-        "priceDelta": 2982.0,
+        "areaDelta": 56.75,
+        "priceDelta": 1220.0,
         "shared": [],
         "titleRatio": 0,
         "floorRelation": "unknown",
         "externalFloors": [],
         "companyFloors": [
-          4
+          20
         ],
         "evidenceSource": "591",
         "evidenceListingId": "591:21273165"
@@ -35177,29 +35170,29 @@
       "statusLabel": "未接回",
       "score": -99,
       "companyCandidate": {
-        "id": "YC:7455299",
-        "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
+        "id": "YC:7576495",
+        "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜高樓極新裝潢",
         "address": "新北市板橋區三民路二段",
-        "area": 32.26,
-        "price": 1298,
-        "url": "https://buy.yungching.com.tw/house/7455299",
+        "area": 104.34,
+        "price": 5500,
+        "url": "https://buy.yungching.com.tw/house/7576495",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7455299",
+        "officialId": "7576495",
         "officialCaseId": null,
-        "floor": "4/5樓",
+        "floor": "20/29樓",
         "floorSourceMode": null,
         "floorEvidence": null,
-        "type": "公寓"
+        "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 6.34,
-        "priceDelta": 2202.0,
+        "areaDelta": 65.74,
+        "priceDelta": 2000.0,
         "shared": [],
         "titleRatio": 0,
         "floorRelation": "unknown",
         "externalFloors": [],
         "companyFloors": [
-          4
+          20
         ],
         "evidenceSource": "591",
         "evidenceListingId": "591:20795023"
@@ -36535,29 +36528,29 @@
       "statusLabel": "未接回",
       "score": -99,
       "companyCandidate": {
-        "id": "YC:7455299",
-        "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
+        "id": "YC:7576495",
+        "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜高樓極新裝潢",
         "address": "新北市板橋區三民路二段",
-        "area": 32.26,
-        "price": 1298,
-        "url": "https://buy.yungching.com.tw/house/7455299",
+        "area": 104.34,
+        "price": 5500,
+        "url": "https://buy.yungching.com.tw/house/7576495",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7455299",
+        "officialId": "7576495",
         "officialCaseId": null,
-        "floor": "4/5樓",
+        "floor": "20/29樓",
         "floorSourceMode": null,
         "floorEvidence": null,
-        "type": "公寓"
+        "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 29.54,
-        "priceDelta": 2482.0,
+        "areaDelta": 42.54,
+        "priceDelta": 1720.0,
         "shared": [],
         "titleRatio": 0,
         "floorRelation": "unknown",
         "externalFloors": [],
         "companyFloors": [
-          4
+          20
         ],
         "evidenceSource": "591",
         "evidenceListingId": "591:20710444"
@@ -37580,23 +37573,23 @@
       "statusLabel": "未接回",
       "score": -99,
       "companyCandidate": {
-        "id": "YC:7455299",
-        "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
+        "id": "YC:7576495",
+        "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜高樓極新裝潢",
         "address": "新北市板橋區三民路二段",
-        "area": 32.26,
-        "price": 1298,
-        "url": "https://buy.yungching.com.tw/house/7455299",
+        "area": 104.34,
+        "price": 5500,
+        "url": "https://buy.yungching.com.tw/house/7576495",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7455299",
+        "officialId": "7576495",
         "officialCaseId": null,
-        "floor": "4/5樓",
+        "floor": "20/29樓",
         "floorSourceMode": null,
         "floorEvidence": null,
-        "type": "公寓"
+        "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 2.65,
-        "priceDelta": 1984.0,
+        "areaDelta": 69.43,
+        "priceDelta": 2218.0,
         "shared": [],
         "titleRatio": 0,
         "floorRelation": "conflict",
@@ -37604,7 +37597,7 @@
           11
         ],
         "companyFloors": [
-          4
+          20
         ],
         "floorConflict": true,
         "reason": "外部案件與公司候選樓層明確不同",
@@ -38280,35 +38273,6 @@
       "captureSourceMode": "yungching_official_api"
     },
     {
-      "id": "YC:6195588",
-      "road": "板橋區中山路二段",
-      "title": "稀有中山路門牌.近埔墘市場.周邊連鎖店面匯聚",
-      "price": 4500,
-      "area": 79.49,
-      "floor": "1~2/2樓",
-      "address": "新北市板橋區中山路二段",
-      "type": "透天厝",
-      "url": "https://buy.yungching.com.tw/house/6195588",
-      "sourceMode": "yungching_official_browser",
-      "text": "稀有中山路門牌.近埔墘市場.周邊連鎖店面匯聚 新北市板橋區中山路二段 透天厝 建坪79.49 1~2/2樓 3房(室)3廳2衛 4500萬",
-      "rawText": "稀有中山路門牌.近埔墘市場.周邊連鎖店面匯聚 新北市板橋區中山路二段 透天厝 建坪79.49 1~2/2樓 3房(室)3廳2衛 4500萬",
-      "patternInfo": {
-        "room": 3,
-        "livingRoom": 3,
-        "bathRoom": 2,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 1,
-        "toFloor": 2,
-        "upFloor": 2
-      },
-      "officialId": "6195588",
-      "captureSourceMode": "yungching_official_api"
-    },
-    {
       "id": "YC:7595237",
       "road": "板橋區中山路二段",
       "title": "皇冠全新裝潢四房",
@@ -38393,6 +38357,35 @@
         "upFloor": 14
       },
       "officialId": "6996810",
+      "captureSourceMode": "yungching_official_api"
+    },
+    {
+      "id": "YC:6195588",
+      "road": "板橋區中山路二段",
+      "title": "稀有中山路門牌.近埔墘市場.周邊連鎖店面匯聚",
+      "price": 4500,
+      "area": 79.49,
+      "floor": "1~2/2樓",
+      "address": "新北市板橋區中山路二段",
+      "type": "透天厝",
+      "url": "https://buy.yungching.com.tw/house/6195588",
+      "sourceMode": "yungching_official_browser",
+      "text": "稀有中山路門牌.近埔墘市場.周邊連鎖店面匯聚 新北市板橋區中山路二段 透天厝 建坪79.49 1~2/2樓 3房(室)3廳2衛 4500萬",
+      "rawText": "稀有中山路門牌.近埔墘市場.周邊連鎖店面匯聚 新北市板橋區中山路二段 透天厝 建坪79.49 1~2/2樓 3房(室)3廳2衛 4500萬",
+      "patternInfo": {
+        "room": 3,
+        "livingRoom": 3,
+        "bathRoom": 2,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 1,
+        "toFloor": 2,
+        "upFloor": 2
+      },
+      "officialId": "6195588",
       "captureSourceMode": "yungching_official_api"
     },
     {
@@ -39034,35 +39027,6 @@
       "captureSourceMode": "yungching_official_api"
     },
     {
-      "id": "YC:6948619",
-      "road": "板橋區中山路二段",
-      "title": "中山外梯透天收租店面",
-      "price": 2980,
-      "area": 33.12,
-      "floor": "1~2/2樓",
-      "address": "新北市板橋區中山路二段",
-      "type": "透天厝",
-      "url": "https://buy.yungching.com.tw/house/6948619",
-      "sourceMode": "yungching_official_browser",
-      "text": "中山外梯透天收租店面 新北市板橋區中山路二段 透天厝 建坪33.12 1~2/2樓 4房(室)3廳3衛 2980萬",
-      "rawText": "中山外梯透天收租店面 新北市板橋區中山路二段 透天厝 建坪33.12 1~2/2樓 4房(室)3廳3衛 2980萬",
-      "patternInfo": {
-        "room": 4,
-        "livingRoom": 3,
-        "bathRoom": 3,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 1,
-        "toFloor": 2,
-        "upFloor": 2
-      },
-      "officialId": "6948619",
-      "captureSourceMode": "yungching_official_api"
-    },
-    {
       "id": "YC:7598186",
       "road": "板橋區中山路二段",
       "title": "埔墘靜巷停車透天｜門前可停車｜使用空間大好規劃",
@@ -39150,35 +39114,6 @@
       "captureSourceMode": "yungching_official_api"
     },
     {
-      "id": "YC:7455299",
-      "road": "板橋區三民路二段",
-      "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
-      "price": 1298,
-      "area": 32.26,
-      "floor": "4/5樓",
-      "address": "新北市板橋區三民路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7455299",
-      "sourceMode": "yungching_official_browser",
-      "text": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台 新北市板橋區三民路二段 公寓 建坪32.26 4/5樓 3房(室)2廳2衛 1298萬",
-      "rawText": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台 新北市板橋區三民路二段 公寓 建坪32.26 4/5樓 3房(室)2廳2衛 1298萬",
-      "patternInfo": {
-        "room": 3,
-        "livingRoom": 2,
-        "bathRoom": 2,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 4,
-        "toFloor": 4,
-        "upFloor": 5
-      },
-      "officialId": "7455299",
-      "captureSourceMode": "yungching_official_api"
-    },
-    {
       "id": "YC:7576495",
       "road": "板橋區三民路二段",
       "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜高樓極新裝潢",
@@ -39234,6 +39169,35 @@
         "upFloor": 5
       },
       "officialId": "7591797",
+      "captureSourceMode": "yungching_official_api"
+    },
+    {
+      "id": "YC:7455299",
+      "road": "板橋區三民路二段",
+      "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
+      "price": 1298,
+      "area": 32.26,
+      "floor": "4/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7455299",
+      "sourceMode": "yungching_official_browser",
+      "text": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台 新北市板橋區三民路二段 公寓 建坪32.26 4/5樓 3房(室)2廳2衛 1298萬",
+      "rawText": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台 新北市板橋區三民路二段 公寓 建坪32.26 4/5樓 3房(室)2廳2衛 1298萬",
+      "patternInfo": {
+        "room": 3,
+        "livingRoom": 2,
+        "bathRoom": 2,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 5
+      },
+      "officialId": "7455299",
       "captureSourceMode": "yungching_official_api"
     },
     {
@@ -40117,7 +40081,7 @@
     }
   ],
   "logs": [
-    "永慶官方資料：板橋區中山路二段 採用官方 API 32 筆。",
+    "永慶官方資料：板橋區中山路二段 採用官方 API 31 筆。",
     "永慶官方資料：板橋區三民路二段 採用官方 API 21 筆。",
     "永慶官方資料：板橋區光復街 採用官方 API 2 筆。",
     "永慶官方資料：板橋區萬安街 採用官方 API 3 筆。",
@@ -40146,14 +40110,14 @@
   },
   "officialBrowserCompany": {
     "enabled": true,
-    "capturedAt": "2026-12-01T16:03:16+00:00",
+    "capturedAt": "2026-12-01T16:17:48+00:00",
     "snapshotAgeMinutes": 0.3,
     "acceptedRoadCount": 7,
     "unavailableRoadCount": 0,
     "roads": {
       "板橋區中山路二段": {
         "mode": "official_api",
-        "officialCount": 32,
+        "officialCount": 31,
         "http": 200,
         "paginationComplete": true,
         "emptyResultVerified": false,
@@ -40241,12 +40205,12 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-01T16:03:29+00:00",
+    "generatedAt": "2026-12-01T16:18:01+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-01T16:00:25+00:00",
+    "sourceRunCheckedAt": "2026-12-01T16:15:28+00:00",
     "activeSinyiCount": 67,
     "matchedOfficialCount": 67,
     "appliedCount": 67,
@@ -40265,13 +40229,13 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 41,
+    "examinedCompanyMatchCount": 40,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2026-12-01T16:03:38+00:00",
+  "recentOffMarketGeneratedAt": "2026-12-01T16:18:11+00:00",
   "recentOffMarketCount": 5,
   "recentOffMarketGroups": [
     {
