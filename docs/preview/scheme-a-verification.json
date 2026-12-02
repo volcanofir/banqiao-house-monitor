@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-12-02T01:48:18+00:00",
+  "verifiedAt": "2026-12-02T02:03:35+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-02T01:47:28+00:00",
+  "sourceDataUpdatedAt": "2026-12-02T02:03:10+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-02T01:48:02+00:00",
+    "generatedAt": "2026-12-02T02:03:26+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-02T01:45:22+00:00",
+    "sourceRunCheckedAt": "2026-12-02T02:00:32+00:00",
     "activeSinyiCount": 66,
     "matchedOfficialCount": 66,
     "appliedCount": 66,
@@ -97,7 +97,7 @@
   },
   "housepriceIntegrated": true,
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-01T23:16:03+00:00",
+    "updatedAt": "2026-12-02T02:01:13+00:00",
     "status": "ok",
     "totalCount": 59,
     "uniqueListingCount": 59,
@@ -141,10 +141,8 @@
     "changes": {
       "newIds": [],
       "newCount": 0,
-      "removedIds": [
-        "19590310"
-      ],
-      "removedCount": 1,
+      "removedIds": [],
+      "removedCount": 0,
       "priceChanges": [],
       "priceChangeCount": 0
     },
@@ -184,7 +182,7 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-02T01:48:17+00:00",
+    "auditedAt": "2026-12-02T02:03:35+00:00",
     "propertyGroupCount": 169,
     "companyListingCount": 63,
     "companyMatchCount": 39,
@@ -192,9 +190,9 @@
     "chosenCandidateRecomputeMismatchCount": 0,
     "weakIdentityAlreadyMergedPairCount": 1079
   },
-  "snapshotCapturedAt": "2026-12-02T01:47:45+00:00",
-  "companySnapshotCapturedAt": "2026-12-02T01:47:45+00:00",
-  "companyGapGeneratedAt": "2026-12-02T01:48:11+00:00",
+  "snapshotCapturedAt": "2026-12-02T02:03:16+00:00",
+  "companySnapshotCapturedAt": "2026-12-02T02:03:16+00:00",
+  "companyGapGeneratedAt": "2026-12-02T02:03:31+00:00",
   "browserListingCount": 63,
   "companyListingCount": 63,
   "propertyGroupCount": 169,
@@ -348,7 +346,7 @@
   "candidatesWithFloor": 165,
   "candidatesWithYcCaseId": 2,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-02T01:48:02+00:00",
+    "generatedAt": "2026-12-02T02:03:25+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
