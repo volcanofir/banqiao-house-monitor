@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-02T12:33:19+00:00",
+  "verifiedAt": "2026-12-02T12:47:00+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,7 +8,7 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-02T12:33:09+00:00",
+    "generatedAt": "2026-12-02T12:46:44+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
@@ -95,8 +95,8 @@
     "regroupedCount": 129,
     "mergedClusterCount": 46,
     "absorbedCount": 91,
-    "attachedToExistingGroupCount": 102,
-    "standaloneGroupCount": 27,
+    "attachedToExistingGroupCount": 103,
+    "standaloneGroupCount": 26,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -182,27 +182,27 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 39,
+    "examinedCompanyMatchCount": 38,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-02T12:33:19+00:00",
+    "auditedAt": "2026-12-02T12:47:00+00:00",
     "propertyGroupCount": 170,
     "companyListingCount": 63,
-    "companyMatchCount": 39,
+    "companyMatchCount": 38,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1152
+    "weakIdentityAlreadyMergedPairCount": 1139
   },
   "snapshotCapturedAt": "2026-12-02T12:32:55+00:00",
   "companySnapshotCapturedAt": "2026-12-02T12:32:55+00:00",
-  "companyGapGeneratedAt": "2026-12-02T12:33:15+00:00",
+  "companyGapGeneratedAt": "2026-12-02T12:46:54+00:00",
   "browserListingCount": 63,
   "companyListingCount": 63,
   "propertyGroupCount": 170,
-  "rawListingCount": 798,
+  "rawListingCount": 812,
   "comparisonCount": 170,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -267,16 +267,16 @@
     }
   },
   "counts": {
-    "company_match": 39,
+    "company_match": 38,
     "review": 5,
-    "missing": 126,
+    "missing": 127,
     "unavailable": 0
   },
   "crossPlatformMergedGroupCount": 107,
   "crossSourceReviewCount": 9,
   "preview591Regroup": {
-    "original591TopLevel": 102,
-    "regrouped591TopLevel": 88,
+    "original591TopLevel": 103,
+    "regrouped591TopLevel": 89,
     "regrouped591ClusterCount": 11,
     "regrouped591AbsorbedCount": 14,
     "clusterFloorConflictBlocked": 0
@@ -285,26 +285,26 @@
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-02T09:31:29+00:00",
-    "totalCount": 214,
-    "uniqueListingCount": 214,
-    "groupCount": 102,
+    "updatedAt": "2026-12-02T12:46:24+00:00",
+    "totalCount": 236,
+    "uniqueListingCount": 236,
+    "groupCount": 103,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 110
+        "count": 133
       },
       {
         "road": "三民路二段",
-        "count": 62
+        "count": 61
       },
       {
         "road": "光復街",
-        "count": 5
+        "count": 6
       },
       {
         "road": "萬安街",
-        "count": 10
+        "count": 9
       },
       {
         "road": "林森街",
@@ -320,17 +320,17 @@
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 206,
-      "layout": 214,
-      "community": 124,
-      "houseAge": 214,
-      "parkingFlag": 214,
+      "floor": 228,
+      "layout": 236,
+      "community": 145,
+      "houseAge": 236,
+      "parkingFlag": 236,
       "unverifiedFloor": 8,
-      "total": 214
+      "total": 236
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 86,
-    "historyNotPresentUnconfirmed": 427,
+    "historyMatchedIdCount": 100,
+    "historyNotPresentUnconfirmed": 413,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
