@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-03T06:17:56+00:00",
+  "capturedAt": "2026-12-03T06:32:42+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -20,7 +20,7 @@
   "roadStatus": {
     "板橋區中山路二段": {
       "mainHttp": 200,
-      "count": 30,
+      "count": 31,
       "primarySearchUrl": "https://buy.yungching.com.tw/list/%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80_c/%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B5_kw?od=80",
       "confirmationUsed": false,
       "primaryHttp": 200,
@@ -29,10 +29,10 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 76440,
+      "primaryApiListDataLength": 78340,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
-      "roadTextCount": 30,
+      "roadTextCount": 31,
       "summary": [],
       "searchUrl": "https://buy.yungching.com.tw/api/v2/list?area=%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80&pinType=0&isAddRoom=true&keyword=%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B5&filter=0&pg=1&ps=30",
       "loadRounds": 0,
@@ -53,7 +53,6 @@
           "6195588",
           "6327691",
           "6482848",
-          "6521665",
           "6693666",
           "6705632",
           "6778412",
@@ -77,9 +76,11 @@
           "7591987",
           "7595236",
           "7595237",
-          "7598186"
+          "7598186",
+          "7625213"
         ],
         "2": [
+          "6521665",
           "7599960"
         ]
       },
@@ -89,7 +90,6 @@
           "6195588",
           "6327691",
           "6482848",
-          "6521665",
           "6693666",
           "6705632",
           "6778412",
@@ -113,24 +113,26 @@
           "7591987",
           "7595236",
           "7595237",
-          "7598186"
+          "7598186",
+          "7625213"
         ],
         "2": [
+          "6521665",
           "7599960"
         ]
       },
-      "rawHouseIdCount": 36,
-      "rawExactAddressTextCount": 30,
+      "rawHouseIdCount": 37,
+      "rawExactAddressTextCount": 31,
       "paginationError": null,
-      "apiTotalCount": 34,
-      "apiTotalItemCount": 35,
-      "apiRawRowCount": 37,
-      "apiUniqueRowCount": 36,
+      "apiTotalCount": 35,
+      "apiTotalItemCount": 36,
+      "apiRawRowCount": 38,
+      "apiUniqueRowCount": 37,
       "emptyResultVerified": false,
       "skippedConfirmedEmpty": false,
       "transportEvidence": "official_api_v2_decrypted",
       "available": true,
-      "rawCountBeforeIdIntegrity": 30,
+      "rawCountBeforeIdIntegrity": 31,
       "idIntegrityRemoved": 0,
       "mode": "yungching_official_api",
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
@@ -518,7 +520,7 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     }
   },
-  "listingCount": 63,
+  "listingCount": 64,
   "listings": [
     {
       "id": "7514442",
@@ -983,15 +985,15 @@
       "id": "7589556",
       "road": "板橋區中山路二段",
       "title": "中山鼎家花園華廈",
-      "price": 1898,
+      "price": 1798,
       "area": 32.5,
       "floor": "6/8樓",
       "address": "新北市板橋區中山路二段",
       "type": "華廈",
       "url": "https://buy.yungching.com.tw/house/7589556",
       "sourceMode": "yungching_official_api",
-      "text": "中山鼎家花園華廈 新北市板橋區中山路二段 華廈 建坪32.5 6/8樓 2房(室)2廳2衛 1898萬",
-      "rawText": "中山鼎家花園華廈 新北市板橋區中山路二段 華廈 建坪32.5 6/8樓 2房(室)2廳2衛 1898萬",
+      "text": "中山鼎家花園華廈 新北市板橋區中山路二段 華廈 建坪32.5 6/8樓 2房(室)2廳2衛 1798萬",
+      "rawText": "中山鼎家花園華廈 新北市板橋區中山路二段 華廈 建坪32.5 6/8樓 2房(室)2廳2衛 1798萬",
       "patternInfo": {
         "room": 2,
         "livingRoom": 2,
@@ -1220,6 +1222,33 @@
         "fromFloor": 1,
         "toFloor": 2,
         "upFloor": 5
+      }
+    },
+    {
+      "id": "7625213",
+      "road": "板橋區中山路二段",
+      "title": "騰飛大道景觀套房",
+      "price": 820,
+      "area": 9.89,
+      "floor": "8/12樓",
+      "address": "新北市板橋區中山路二段",
+      "type": "住宅大樓",
+      "url": "https://buy.yungching.com.tw/house/7625213",
+      "sourceMode": "yungching_official_api",
+      "text": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 820萬",
+      "rawText": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 820萬",
+      "patternInfo": {
+        "room": 1,
+        "livingRoom": 1,
+        "bathRoom": 1,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 8,
+        "toFloor": 8,
+        "upFloor": 12
       }
     },
     {
@@ -2235,8 +2264,8 @@
   "paginationGuardVersion": "api-all-pages-v1",
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 63,
-    "afterCount": 63,
+    "beforeCount": 64,
+    "afterCount": 64,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -2252,7 +2281,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-03T06:18:09+00:00",
+    "generatedAt": "2026-12-03T06:32:57+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
