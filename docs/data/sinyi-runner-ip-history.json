@@ -1,7 +1,7 @@
 {
   "description": "GitHub Actions runner public egress IP samples and approximate GeoIP locations for Sinyi Banqiao 16-store workflow.",
   "locationAccuracy": "Approximate IP geolocation; not a precise host/runner location.",
-  "updatedAtUtc": "2026-12-05T02:47:21+00:00",
+  "updatedAtUtc": "2026-12-05T07:05:11+00:00",
   "entries": [
     {
       "sampledAtUtc": "2026-10-11T08:36:10+00:00",
@@ -8444,6 +8444,27 @@
       "isp": "Amazon.com, Inc.",
       "org": "Amazon Data Services Northern Virginia",
       "asn": 14618
+    },
+    {
+      "sampledAtUtc": "2026-12-05T07:00:24+00:00",
+      "runId": "47491789839",
+      "runAttempt": "1",
+      "workflow": "信義板橋 16 店相對店資料",
+      "runnerOs": "Linux",
+      "ip": "51.8.146.152",
+      "ipVersion": 4,
+      "status": "ok",
+      "locationNote": "Approximate GeoIP database location, not a physical runner or GPS location.",
+      "geoProvider": "ipwho.is",
+      "country": "United States",
+      "countryCode": "US",
+      "region": "Virginia",
+      "city": "Chase City",
+      "latitude": 36.7993067,
+      "longitude": -78.4583277,
+      "isp": "Microsoft Corporation",
+      "org": "Microsoft Deutschland MCIO GmbH",
+      "asn": 8075
     }
   ]
 }
