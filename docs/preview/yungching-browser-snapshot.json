@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-06T11:17:51+00:00",
+  "capturedAt": "2026-12-06T11:32:40+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -20,7 +20,7 @@
   "roadStatus": {
     "板橋區中山路二段": {
       "mainHttp": 200,
-      "count": 30,
+      "count": 29,
       "primarySearchUrl": "https://buy.yungching.com.tw/list/%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80_c/%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B5_kw?od=80",
       "confirmationUsed": false,
       "primaryHttp": 200,
@@ -29,10 +29,10 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 76204,
+      "primaryApiListDataLength": 74160,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
-      "roadTextCount": 30,
+      "roadTextCount": 29,
       "summary": [],
       "searchUrl": "https://buy.yungching.com.tw/api/v2/list?area=%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80&pinType=0&isAddRoom=true&keyword=%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B5&filter=0&pg=1&ps=30",
       "loadRounds": 0,
@@ -75,13 +75,11 @@
           "7590032",
           "7591987",
           "7595236",
-          "7595237",
           "7598186",
+          "7599960",
           "7625213"
         ],
-        "2": [
-          "7599960"
-        ]
+        "2": []
       },
       "paginationPageRawNewIds": {
         "1": [
@@ -111,26 +109,24 @@
           "7590032",
           "7591987",
           "7595236",
-          "7595237",
           "7598186",
+          "7599960",
           "7625213"
         ],
-        "2": [
-          "7599960"
-        ]
+        "2": []
       },
-      "rawHouseIdCount": 36,
-      "rawExactAddressTextCount": 30,
+      "rawHouseIdCount": 35,
+      "rawExactAddressTextCount": 29,
       "paginationError": null,
-      "apiTotalCount": 34,
-      "apiTotalItemCount": 35,
-      "apiRawRowCount": 37,
-      "apiUniqueRowCount": 36,
+      "apiTotalCount": 33,
+      "apiTotalItemCount": 34,
+      "apiRawRowCount": 36,
+      "apiUniqueRowCount": 35,
       "emptyResultVerified": false,
       "skippedConfirmedEmpty": false,
       "transportEvidence": "official_api_v2_decrypted",
       "available": true,
-      "rawCountBeforeIdIntegrity": 30,
+      "rawCountBeforeIdIntegrity": 29,
       "idIntegrityRemoved": 0,
       "mode": "yungching_official_api",
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
@@ -522,7 +518,7 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     }
   },
-  "listingCount": 65,
+  "listingCount": 64,
   "listings": [
     {
       "id": "6996810",
@@ -549,33 +545,6 @@
         "fromFloor": 1,
         "toFloor": 1,
         "upFloor": 14
-      }
-    },
-    {
-      "id": "7595237",
-      "road": "板橋區中山路二段",
-      "title": "皇冠全新裝潢四房",
-      "price": 4718,
-      "area": 84.58,
-      "floor": "19/21樓",
-      "address": "新北市板橋區中山路二段",
-      "type": "住宅大樓",
-      "url": "https://buy.yungching.com.tw/house/7595237",
-      "sourceMode": "yungching_official_api",
-      "text": "皇冠全新裝潢四房 新北市板橋區中山路二段 住宅大樓 建坪84.58 19/21樓 4房(室)2廳2衛 4718萬",
-      "rawText": "皇冠全新裝潢四房 新北市板橋區中山路二段 住宅大樓 建坪84.58 19/21樓 4房(室)2廳2衛 4718萬",
-      "patternInfo": {
-        "room": 4,
-        "livingRoom": 2,
-        "bathRoom": 2,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 19,
-        "toFloor": 19,
-        "upFloor": 21
       }
     },
     {
@@ -2293,8 +2262,8 @@
   "paginationGuardVersion": "api-all-pages-v1",
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 65,
-    "afterCount": 65,
+    "beforeCount": 64,
+    "afterCount": 64,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -2310,7 +2279,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-06T11:18:06+00:00",
+    "generatedAt": "2026-12-06T11:32:58+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
