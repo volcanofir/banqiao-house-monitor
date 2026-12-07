@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-12-07T10:03:13+00:00",
+  "verifiedAt": "2026-12-07T10:18:47+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-07T10:02:31+00:00",
+  "sourceDataUpdatedAt": "2026-12-07T10:17:43+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-07T10:02:57+00:00",
+    "generatedAt": "2026-12-07T10:18:36+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-07T10:00:26+00:00",
+    "sourceRunCheckedAt": "2026-12-07T10:15:24+00:00",
     "activeSinyiCount": 67,
     "matchedOfficialCount": 67,
     "appliedCount": 67,
@@ -30,10 +30,10 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-07T07:45:31+00:00",
+    "updatedAt": "2026-12-07T10:18:21+00:00",
     "status": "ok",
-    "totalCount": 226,
-    "uniqueListingCount": 226,
+    "totalCount": 229,
+    "uniqueListingCount": 229,
     "roadCounts": [
       {
         "road": "中山路二段",
@@ -47,7 +47,7 @@
       },
       {
         "road": "三民路二段",
-        "count": 59,
+        "count": 62,
         "pages": 4
       },
       {
@@ -72,29 +72,32 @@
       }
     ],
     "changes": {
-      "newCount": 3,
+      "newCount": 6,
       "newIds": [
-        "0065e0348468427",
-        "009efd363220385",
-        "0dcaea36322130e"
+        "004942364887123",
+        "0273b5364887203",
+        "05575a36500450a",
+        "0e08c2365008010",
+        "0f9eee365014485",
+        "0fbe29365002981"
       ],
       "priceChangeCount": 0,
       "priceChanges": [],
       "removedCount": 3,
       "removedIds": [
-        "012d78363219305",
-        "0beb4c360144264",
-        "0d67b5363220346"
+        "0063c9364034467",
+        "02d2e8364042518",
+        "0be84d36403544b"
       ],
-      "currentChangeCount": 6
+      "currentChangeCount": 9
     },
     "complete": true
   },
   "rakuyaGrouping": {
-    "inputCount": 226,
+    "inputCount": 229,
     "regroupedCount": 129,
-    "mergedClusterCount": 46,
-    "absorbedCount": 97,
+    "mergedClusterCount": 48,
+    "absorbedCount": 100,
     "attachedToExistingGroupCount": 102,
     "standaloneGroupCount": 27,
     "ambiguousReviewCount": 0,
@@ -188,21 +191,21 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-07T10:03:13+00:00",
+    "auditedAt": "2026-12-07T10:18:47+00:00",
     "propertyGroupCount": 165,
     "companyListingCount": 66,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1162
+    "weakIdentityAlreadyMergedPairCount": 1161
   },
-  "snapshotCapturedAt": "2026-12-07T10:02:44+00:00",
-  "companySnapshotCapturedAt": "2026-12-07T10:02:44+00:00",
-  "companyGapGeneratedAt": "2026-12-07T10:03:07+00:00",
+  "snapshotCapturedAt": "2026-12-07T10:18:07+00:00",
+  "companySnapshotCapturedAt": "2026-12-07T10:18:07+00:00",
+  "companyGapGeneratedAt": "2026-12-07T10:18:42+00:00",
   "browserListingCount": 66,
   "companyListingCount": 66,
   "propertyGroupCount": 165,
-  "rawListingCount": 796,
+  "rawListingCount": 799,
   "comparisonCount": 165,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -352,7 +355,7 @@
   "candidatesWithFloor": 162,
   "candidatesWithYcCaseId": 2,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-07T10:02:57+00:00",
+    "generatedAt": "2026-12-07T10:18:20+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
