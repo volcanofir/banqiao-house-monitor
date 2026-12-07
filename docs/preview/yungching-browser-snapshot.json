@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-06T15:32:45+00:00",
+  "capturedAt": "2026-12-07T08:47:08+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -198,7 +198,7 @@
     },
     "板橋區三民路二段": {
       "mainHttp": 200,
-      "count": 23,
+      "count": 25,
       "primarySearchUrl": "https://buy.yungching.com.tw/list/%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80_c/%E4%B8%89%E6%B0%91%E8%B7%AF%E4%BA%8C%E6%AE%B5_kw?od=80",
       "confirmationUsed": false,
       "primaryHttp": 200,
@@ -207,10 +207,10 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 52460,
+      "primaryApiListDataLength": 56024,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
-      "roadTextCount": 23,
+      "roadTextCount": 25,
       "summary": [],
       "searchUrl": "https://buy.yungching.com.tw/api/v2/list?area=%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80&pinType=0&isAddRoom=true&keyword=%E4%B8%89%E6%B0%91%E8%B7%AF%E4%BA%8C%E6%AE%B5&filter=0&pg=1&ps=30",
       "loadRounds": 0,
@@ -249,7 +249,9 @@
           "7576495",
           "7591797",
           "7610651",
-          "7625803"
+          "7625803",
+          "7629464",
+          "7629795"
         ]
       },
       "paginationPageRawNewIds": {
@@ -276,21 +278,23 @@
           "7576495",
           "7591797",
           "7610651",
-          "7625803"
+          "7625803",
+          "7629464",
+          "7629795"
         ]
       },
-      "rawHouseIdCount": 25,
-      "rawExactAddressTextCount": 23,
+      "rawHouseIdCount": 27,
+      "rawExactAddressTextCount": 25,
       "paginationError": null,
-      "apiTotalCount": 23,
-      "apiTotalItemCount": 24,
-      "apiRawRowCount": 25,
-      "apiUniqueRowCount": 25,
+      "apiTotalCount": 25,
+      "apiTotalItemCount": 26,
+      "apiRawRowCount": 27,
+      "apiUniqueRowCount": 27,
       "emptyResultVerified": false,
       "skippedConfirmedEmpty": false,
       "transportEvidence": "official_api_v2_decrypted",
       "available": true,
-      "rawCountBeforeIdIntegrity": 23,
+      "rawCountBeforeIdIntegrity": 25,
       "idIntegrityRemoved": 0,
       "mode": "yungching_official_api",
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
@@ -518,7 +522,7 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     }
   },
-  "listingCount": 64,
+  "listingCount": 66,
   "listings": [
     {
       "id": "6996810",
@@ -1469,33 +1473,6 @@
       "floorEvidence": "verified cache 2026-09-15T05:19:42+00:00"
     },
     {
-      "id": "7591797",
-      "road": "板橋區三民路二段",
-      "title": "邊間通風採光好｜門口方便停車｜門寬7米｜巷寬7米",
-      "price": 2338,
-      "area": 27.32,
-      "floor": "1/5樓",
-      "address": "新北市板橋區三民路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7591797",
-      "sourceMode": "yungching_official_api",
-      "text": "邊間通風採光好｜門口方便停車｜門寬7米｜巷寬7米 新北市板橋區三民路二段 公寓 建坪27.32 1/5樓 3房(室)2廳1衛 2338萬",
-      "rawText": "邊間通風採光好｜門口方便停車｜門寬7米｜巷寬7米 新北市板橋區三民路二段 公寓 建坪27.32 1/5樓 3房(室)2廳1衛 2338萬",
-      "patternInfo": {
-        "room": 3,
-        "livingRoom": 2,
-        "bathRoom": 1,
-        "addRoom": 0,
-        "addLivingRoom": 0,
-        "addBathRoom": 1
-      },
-      "floorInfo": {
-        "fromFloor": 1,
-        "toFloor": 1,
-        "upFloor": 5
-      }
-    },
-    {
       "id": "7455299",
       "road": "板橋區三民路二段",
       "title": "國泰建設｜代收垃圾｜可抽車位｜天然瓦斯｜前後陽台",
@@ -1519,6 +1496,33 @@
       "floorInfo": {
         "fromFloor": 4,
         "toFloor": 4,
+        "upFloor": 5
+      }
+    },
+    {
+      "id": "7591797",
+      "road": "板橋區三民路二段",
+      "title": "邊間通風採光好｜門口方便停車｜門寬7米｜巷寬7米",
+      "price": 2338,
+      "area": 27.32,
+      "floor": "1/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7591797",
+      "sourceMode": "yungching_official_api",
+      "text": "邊間通風採光好｜門口方便停車｜門寬7米｜巷寬7米 新北市板橋區三民路二段 公寓 建坪27.32 1/5樓 3房(室)2廳1衛 2338萬",
+      "rawText": "邊間通風採光好｜門口方便停車｜門寬7米｜巷寬7米 新北市板橋區三民路二段 公寓 建坪27.32 1/5樓 3房(室)2廳1衛 2338萬",
+      "patternInfo": {
+        "room": 3,
+        "livingRoom": 2,
+        "bathRoom": 1,
+        "addRoom": 0,
+        "addLivingRoom": 0,
+        "addBathRoom": 1
+      },
+      "floorInfo": {
+        "fromFloor": 1,
+        "toFloor": 1,
         "upFloor": 5
       }
     },
@@ -1850,6 +1854,33 @@
       }
     },
     {
+      "id": "7629464",
+      "road": "板橋區三民路二段",
+      "title": "近北市邊間裝潢宅",
+      "price": 1358,
+      "area": 25.62,
+      "floor": "4/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7629464",
+      "sourceMode": "yungching_official_api",
+      "text": "近北市邊間裝潢宅 新北市板橋區三民路二段 公寓 建坪25.62 4/5樓 2房(室)2廳1衛 1358萬",
+      "rawText": "近北市邊間裝潢宅 新北市板橋區三民路二段 公寓 建坪25.62 4/5樓 2房(室)2廳1衛 1358萬",
+      "patternInfo": {
+        "room": 2,
+        "livingRoom": 2,
+        "bathRoom": 1,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 5
+      }
+    },
+    {
       "id": "6700174",
       "road": "板橋區三民路二段",
       "title": "三民路大馬路知名連鎖品牌穩定收租金店面",
@@ -2096,6 +2127,33 @@
       "floorEvidence": "verified cache 2026-11-26T04:19:12+00:00"
     },
     {
+      "id": "7629795",
+      "road": "板橋區三民路二段",
+      "title": "埔墘商圈黃金店面｜傳統市場旁人潮多｜近新板特區",
+      "price": 1350,
+      "area": 27.16,
+      "floor": "1/4樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "店面",
+      "url": "https://buy.yungching.com.tw/house/7629795",
+      "sourceMode": "yungching_official_api",
+      "text": "埔墘商圈黃金店面｜傳統市場旁人潮多｜近新板特區 新北市板橋區三民路二段 店面 建坪27.16 1/4樓 1房(室)1廳2衛 1350萬",
+      "rawText": "埔墘商圈黃金店面｜傳統市場旁人潮多｜近新板特區 新北市板橋區三民路二段 店面 建坪27.16 1/4樓 1房(室)1廳2衛 1350萬",
+      "patternInfo": {
+        "room": 1,
+        "livingRoom": 1,
+        "bathRoom": 2,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 1,
+        "toFloor": 1,
+        "upFloor": 4
+      }
+    },
+    {
       "id": "7623115",
       "road": "板橋區林森街",
       "title": "林森街靜巷｜四樓頂加｜前後陽台",
@@ -2262,8 +2320,8 @@
   "paginationGuardVersion": "api-all-pages-v1",
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 64,
-    "afterCount": 64,
+    "beforeCount": 66,
+    "afterCount": 66,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -2279,7 +2337,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-06T15:33:00+00:00",
+    "generatedAt": "2026-12-07T08:47:15+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
