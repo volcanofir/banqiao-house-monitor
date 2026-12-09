@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-09T14:47:49+00:00",
+  "capturedAt": "2026-12-09T15:03:19+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -207,7 +207,7 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 56064,
+      "primaryApiListDataLength": 56044,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
       "roadTextCount": 25,
@@ -1473,6 +1473,33 @@
       "floorEvidence": "verified cache 2026-09-15T05:19:42+00:00"
     },
     {
+      "id": "7450646",
+      "road": "板橋區三民路二段",
+      "title": "三面採光格局方正｜方正大四房｜近中原捷運站",
+      "price": 1238,
+      "area": 24.95,
+      "floor": "4/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7450646",
+      "sourceMode": "yungching_official_api",
+      "text": "三面採光格局方正｜方正大四房｜近中原捷運站 新北市板橋區三民路二段 公寓 建坪24.95 4/5樓 4房(室)2廳1衛 1238萬",
+      "rawText": "三面採光格局方正｜方正大四房｜近中原捷運站 新北市板橋區三民路二段 公寓 建坪24.95 4/5樓 4房(室)2廳1衛 1238萬",
+      "patternInfo": {
+        "room": 4,
+        "livingRoom": 2,
+        "bathRoom": 1,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 5
+      }
+    },
+    {
       "id": "7591797",
       "road": "板橋區三民路二段",
       "title": "邊間通風採光好｜門口方便停車｜門寬7米｜巷寬7米",
@@ -1661,33 +1688,6 @@
       "floorInfo": {
         "fromFloor": 5,
         "toFloor": 5,
-        "upFloor": 5
-      }
-    },
-    {
-      "id": "7450646",
-      "road": "板橋區三民路二段",
-      "title": "邊間明亮通風有天然瓦斯｜方正大四房｜近中原捷運站",
-      "price": 1238,
-      "area": 24.95,
-      "floor": "4/5樓",
-      "address": "新北市板橋區三民路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7450646",
-      "sourceMode": "yungching_official_api",
-      "text": "邊間明亮通風有天然瓦斯｜方正大四房｜近中原捷運站 新北市板橋區三民路二段 公寓 建坪24.95 4/5樓 4房(室)2廳1衛 1238萬",
-      "rawText": "邊間明亮通風有天然瓦斯｜方正大四房｜近中原捷運站 新北市板橋區三民路二段 公寓 建坪24.95 4/5樓 4房(室)2廳1衛 1238萬",
-      "patternInfo": {
-        "room": 4,
-        "livingRoom": 2,
-        "bathRoom": 1,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 4,
-        "toFloor": 4,
         "upFloor": 5
       }
     },
@@ -2337,7 +2337,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-09T14:48:00+00:00",
+    "generatedAt": "2026-12-09T15:03:35+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
