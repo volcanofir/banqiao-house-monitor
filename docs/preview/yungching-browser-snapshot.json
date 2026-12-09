@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-09T06:33:02+00:00",
+  "capturedAt": "2026-12-09T06:47:53+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -20,7 +20,7 @@
   "roadStatus": {
     "板橋區中山路二段": {
       "mainHttp": 200,
-      "count": 30,
+      "count": 29,
       "primarySearchUrl": "https://buy.yungching.com.tw/list/%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80_c/%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B5_kw?od=80",
       "confirmationUsed": false,
       "primaryHttp": 200,
@@ -29,10 +29,10 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 76612,
+      "primaryApiListDataLength": 74564,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
-      "roadTextCount": 30,
+      "roadTextCount": 29,
       "summary": [],
       "searchUrl": "https://buy.yungching.com.tw/api/v2/list?area=%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80&pinType=0&isAddRoom=true&keyword=%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B5&filter=0&pg=1&ps=30",
       "loadRounds": 0,
@@ -53,6 +53,7 @@
           "6195588",
           "6327691",
           "6482848",
+          "6521665",
           "6693666",
           "6705632",
           "6778412",
@@ -76,12 +77,9 @@
           "7595236",
           "7598186",
           "7599960",
-          "7625213",
-          "7631822"
+          "7625213"
         ],
-        "2": [
-          "6521665"
-        ]
+        "2": []
       },
       "paginationPageRawNewIds": {
         "1": [
@@ -89,6 +87,7 @@
           "6195588",
           "6327691",
           "6482848",
+          "6521665",
           "6693666",
           "6705632",
           "6778412",
@@ -112,25 +111,22 @@
           "7595236",
           "7598186",
           "7599960",
-          "7625213",
-          "7631822"
+          "7625213"
         ],
-        "2": [
-          "6521665"
-        ]
+        "2": []
       },
-      "rawHouseIdCount": 36,
-      "rawExactAddressTextCount": 30,
+      "rawHouseIdCount": 35,
+      "rawExactAddressTextCount": 29,
       "paginationError": null,
-      "apiTotalCount": 34,
-      "apiTotalItemCount": 35,
-      "apiRawRowCount": 37,
-      "apiUniqueRowCount": 36,
+      "apiTotalCount": 33,
+      "apiTotalItemCount": 34,
+      "apiRawRowCount": 36,
+      "apiUniqueRowCount": 35,
       "emptyResultVerified": false,
       "skippedConfirmedEmpty": false,
       "transportEvidence": "official_api_v2_decrypted",
       "available": true,
-      "rawCountBeforeIdIntegrity": 30,
+      "rawCountBeforeIdIntegrity": 29,
       "idIntegrityRemoved": 0,
       "mode": "yungching_official_api",
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
@@ -526,7 +522,7 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     }
   },
-  "listingCount": 67,
+  "listingCount": 66,
   "listings": [
     {
       "id": "6996810",
@@ -1255,33 +1251,6 @@
         "fromFloor": 1,
         "toFloor": 4,
         "upFloor": 4
-      }
-    },
-    {
-      "id": "7631822",
-      "road": "板橋區中山路二段",
-      "title": "中山民生三房車位",
-      "price": 3450,
-      "area": 51.06,
-      "floor": "12/13樓",
-      "address": "新北市板橋區中山路二段",
-      "type": "住宅大樓",
-      "url": "https://buy.yungching.com.tw/house/7631822",
-      "sourceMode": "yungching_official_api",
-      "text": "中山民生三房車位 新北市板橋區中山路二段 住宅大樓 建坪51.06 12/13樓 3房(室)2廳2衛 3450萬",
-      "rawText": "中山民生三房車位 新北市板橋區中山路二段 住宅大樓 建坪51.06 12/13樓 3房(室)2廳2衛 3450萬",
-      "patternInfo": {
-        "room": 3,
-        "livingRoom": 2,
-        "bathRoom": 2,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 12,
-        "toFloor": 12,
-        "upFloor": 13
       }
     },
     {
@@ -2351,8 +2320,8 @@
   "paginationGuardVersion": "api-all-pages-v1",
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 67,
-    "afterCount": 67,
+    "beforeCount": 66,
+    "afterCount": 66,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -2368,7 +2337,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-09T06:33:17+00:00",
+    "generatedAt": "2026-12-09T06:48:04+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
