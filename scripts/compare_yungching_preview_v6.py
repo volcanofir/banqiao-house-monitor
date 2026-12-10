@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import compare_yungching_preview_v5 as v5
+from yungching_empty_road import verified_empty_dom
 
 
 BROWSER_SNAPSHOT = Path("docs/preview/yungching-browser-snapshot.json")
@@ -108,8 +109,9 @@ def official_rendered_fetch_company():
         road_http = ost.get("mainHttp")
         pagination_ok = (not ost.get("paginationExpected")) or ost.get("paginationComplete") is True
         empty_verified = bool(official_count == 0 and ost.get("emptyResultVerified") is True)
+        verified_dom_zero = empty_verified and verified_empty_dom(ost, road)
         road_ok = bool(
-            fresh_snapshot and road_http == 200 and ost.get("available") and
+            fresh_snapshot and (road_http == 200 or verified_dom_zero) and ost.get("available") and
             (official_count > 0 or empty_verified) and pagination_ok
         )
 
@@ -117,7 +119,7 @@ def official_rendered_fetch_company():
             selected_company.extend(official_rows)
             selected_status[road] = {
                 "count": official_count,
-                "http": 200,
+                "http": road_http,
                 "available": True,
                 "mode": ost.get("mode") or "yungching_official_browser",
                 "officialCount": official_count,
@@ -126,6 +128,7 @@ def official_rendered_fetch_company():
                 "paginationComplete": ost.get("paginationComplete"),
                 "paginationActivePage": ost.get("paginationActivePage"),
                 "emptyResultVerified": empty_verified,
+                "emptyVerificationMode": ost.get("emptyVerificationMode"),
                 "primaryHttp": ost.get("primaryHttp"),
                 "confirmationUsed": ost.get("confirmationUsed"),
                 "confirmationHttp": ost.get("confirmationHttp"),
@@ -146,8 +149,8 @@ def official_rendered_fetch_company():
             }
             if empty_verified:
                 logs.append(
-                    f"永慶官方瀏覽器資料：{road} 原路段網址 HTTP 404；"
-                    "官方新北市關鍵字頁完整複查為 0 筆，已跳過此路段公司案件。"
+                    f"永慶官方瀏覽器資料：{road} 已驗證無公司庫存；"
+                    f"官方 HTTP {road_http}，證據模式 {ost.get('emptyVerificationMode') or ost.get('mode') or 'legacy'}。"
                 )
             else:
                 source_label = "官方 API" if ost.get("mode") == "yungching_official_api" else "官方渲染 DOM"
