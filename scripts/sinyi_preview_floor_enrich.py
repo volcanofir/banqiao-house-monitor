@@ -12,14 +12,123 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import track_price_changes as prices
+from check_preview_source_freshness import audit_source
+
 SOURCE = Path("docs/data/listings.json")
 OUT = Path("docs/preview/scheme-a-external-enriched.json")
 STATS = Path("docs/preview/sinyi-floor-enrichment.json")
 PROBE = Path("docs/preview/591-offmarket-probe.json")
+INDEPENDENT = Path("docs/preview/sinyi-source.json")
+PREVIOUS_PREVIEW = Path("docs/preview/preview-monitor-state.json")
+
+
+def _stamp(value):
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc) if dt.tzinfo else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def overlay_verified_sinyi(state, snapshot, previous=None, now=None):
+    """Use a newer verified observation only in Preview, never canonical history."""
+    result = copy.deepcopy(state)
+    now = now or datetime.now(timezone.utc)
+    source = "信義房屋"
+    run = (state.get("runs") or {}).get(source) or {}
+    checked = _stamp(run.get("checkedAt"))
+    report = audit_source(source, snapshot, now)
+    if report["status"] != "ok":
+        print("Sinyi independent overlay skipped:", report.get("reason"))
+        return result
+    stamp = snapshot["updatedAt"]
+    observed_at = _stamp(stamp)
+    if run.get("status") == "ok" and checked and checked >= observed_at:
+        return result
+    rows = snapshot["listings"]
+    if any(str(x.get("id")) != source + ":" + str(x.get("houseId") or "")
+           or not x.get("houseId") or x.get("sinyiApiSource") != "filterObject.php"
+           or _stamp(x.get("sinyiApiVerifiedAt")) != observed_at
+           or x.get("sinyiIsOff") is not False for x in rows):
+        print("Sinyi independent overlay skipped: invalid API identity/status")
+        return result
+    canonical = {x["id"]: x for x in result.get("listings", [])
+                 if x.get("source") == source and x.get("id")}
+    previous = previous or {}
+    prev_run = (previous.get("runs") or {}).get(source) or {}
+    prev_at = _stamp(prev_run.get("checkedAt"))
+    history = dict(canonical)
+    if prev_run.get("status") == "ok" and prev_at and prev_at <= observed_at and (not checked or prev_at > checked):
+        for item in previous.get("listings", []):
+            if item.get("source") == source and item.get("id"):
+                history[item["id"]] = item
+    current = []
+    ids = {row["id"] for row in rows}
+    for row in rows:
+        old = history.get(row["id"], {})
+        item = copy.deepcopy(old)
+        # The API feed has no reliable first-publication timestamp. Do not
+        # overwrite historical publish time with null or use discovery as publish time.
+        item.update({k: v for k, v in row.items() if k != "postTime" or v is not None})
+        item.setdefault("firstSeenAt", stamp)
+        item.setdefault("newAt", None)
+        item.update(active=True, removedAt=None, lastSeenAt=stamp)
+        item.pop("previewSinyiUnobserved", None)
+        price = prices.effective_price(item)
+        old_price = prices.effective_price(old) if old else None
+        if price is not None:
+            item["effectivePrice"] = prices.compact_price(price)
+            timeline = copy.deepcopy(old.get("priceHistory") or [])
+            if not timeline and old_price is not None:
+                timeline.append({"price": prices.compact_price(old_price), "at": old.get("lastSeenAt") or stamp})
+            if old_price is not None and abs(round(price - old_price, 1)) >= 0.1:
+                delta = round(price - old_price, 1)
+                direction = "down" if delta < 0 else "up"
+                amount = prices.compact_price(abs(delta))
+                item.update(previousEffectivePrice=prices.compact_price(old_price),
+                            priceChangeAmount=amount, priceChangeDirection=direction, priceChangedAt=stamp)
+                timeline.append({"price": prices.compact_price(price), "at": stamp,
+                                 "direction": direction, "change": amount})
+            elif not timeline:
+                timeline.append({"price": prices.compact_price(price), "at": stamp})
+            item["priceHistory"] = timeline[-12:]
+        current.append(item)
+    for key, old in history.items():
+        if key in ids:
+            continue
+        item = copy.deepcopy(old)
+        if item.get("active", True):
+            # Unobserved is not verified delisting. Retain the history and
+            # deliberately leave removedAt empty so offmarket confirmation fails closed.
+            item.update(active=False, removedAt=None, previewSinyiUnobserved=True)
+        current.append(item)
+    result["listings"] = [x for x in result.get("listings", []) if x.get("source") != source] + current
+    result.setdefault("runs", {})[source] = {
+        **run, "status": "ok", "checkedAt": stamp, "totalCount": len(rows),
+        "mode": "official_filterObject_api_browser_auth", "newCount": 0, "removedCount": 0,
+        "message": "信義獨立七路段驗證資料已匯入 Preview；未觀察不等於下架。",
+    }
+    result.setdefault("previewSources", {})[source] = {
+        "updatedAt": stamp, "complete": True, "mode": "independent_verified_preview",
+        "uniqueListingCount": len(rows), "noOffmarketDecision": True,
+        "noAutomaticNewPropertyDecision": True,
+    }
+    assert result.get("updatedAt") == state.get("updatedAt")
+    return result
 
 
 def main():
     state = json.loads(SOURCE.read_text(encoding="utf-8"))
+    try:
+        snapshot = json.loads(INDEPENDENT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        snapshot = None
+    try:
+        previous = json.loads(PREVIOUS_PREVIEW.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = None
+    state = overlay_verified_sinyi(state, snapshot, previous)
     active_sinyi = [
         x for x in state.get("listings", [])
         if x.get("active", True) and x.get("source") == "信義房屋" and x.get("houseId")
