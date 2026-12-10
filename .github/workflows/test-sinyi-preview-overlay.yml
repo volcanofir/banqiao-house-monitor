@@ -1,0 +1,29 @@
+name: Test independent Sinyi Preview overlay
+on:
+  pull_request:
+    paths:
+      - 'scripts/sinyi_preview_floor_enrich.py'
+      - 'scripts/validate_scheme_a_preview_v3.py'
+      - 'tests/test_sinyi_preview_overlay.py'
+      - '.github/workflows/test-sinyi-preview-overlay.yml'
+  push:
+    branches: ['fix/preview-independent-sinyi-sync']
+    paths:
+      - 'scripts/sinyi_preview_floor_enrich.py'
+      - 'tests/test_sinyi_preview_overlay.py'
+      - '.github/workflows/test-sinyi-preview-overlay.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Compile Preview-only scripts
+        run: python -m py_compile scripts/sinyi_preview_floor_enrich.py scripts/validate_scheme_a_preview_v3.py
+      - name: Verify exact IDs, history, no false lifecycle events and stale feeds
+        run: python -m unittest discover -s tests -p test_sinyi_preview_overlay.py -v
