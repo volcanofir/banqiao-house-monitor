@@ -1,0 +1,24 @@
+name: Verify official zero-inventory evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/yungching_empty_road.py'
+      - 'scripts/yungching_dom_snapshot.py'
+      - 'scripts/compare_yungching_preview_v6.py'
+      - 'scripts/validate_scheme_a_preview.py'
+      - 'tests/test_yungching_empty_road.py'
+      - '.github/workflows/test-yungching-empty-road.yml'
+  push:
+    branches: ['fix/preview-verified-empty-roads']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/yungching_empty_road.py scripts/yungching_dom_snapshot.py scripts/compare_yungching_preview_v6.py scripts/validate_scheme_a_preview.py
+      - run: python -m unittest discover -s tests -p test_yungching_empty_road.py -v

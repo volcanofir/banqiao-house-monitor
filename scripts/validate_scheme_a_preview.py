@@ -15,6 +15,7 @@ import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from yungching_empty_road import verified_empty_dom
 
 
 GAP = Path("docs/preview/company-gap.json")
@@ -135,7 +136,8 @@ def main():
 
     for road in EXPECTED_ROADS:
         st = road_status.get(road) or {}
-        assert st.get("mainHttp") == 200, (road, st)
+        dom_zero = verified_empty_dom(st, road)
+        assert st.get("mainHttp") == 200 or dom_zero, (road, st)
         assert st.get("available") is True, (road, st)
         assert st.get("paginationComplete") is True, (road, st)
         road_count = int(st.get("count") or 0)
@@ -156,6 +158,8 @@ def main():
                 assert int(st.get("apiTotalCount") or 0) == 0, (road, st)
                 assert int(st.get("apiTotalItemCount") or 0) == 0, (road, st)
                 assert st.get("confirmationUsed") is False, (road, st)
+            elif st.get("emptyVerificationMode") == "official_dom_double_zero_v1":
+                assert dom_zero, (road, st)
             else:
                 # Legacy DOM collector verifies empty roads by retrying the wider
                 # official New Taipei keyword page after a road-scoped 404.
@@ -238,6 +242,9 @@ def main():
     for road in EXPECTED_ROADS:
         pst = (p.get("roadStatus") or {}).get(road) or {}
         assert pst.get("available") is True and pst.get("mode") in {"yungching_official_browser", "yungching_official_api"}, (road, pst)
+        if verified_empty_dom(road_status[road], road):
+            assert pst.get("http") == road_status[road].get("mainHttp"), (road, pst)
+            assert pst.get("emptyResultVerified") is True and pst.get("emptyVerificationMode") == "official_dom_double_zero_v1", (road, pst)
         assert int(pst.get("count") or 0) == actual_road_counts[road], (road, pst, actual_road_counts[road])
         assert pst.get("browserCapturedAt") == s.get("capturedAt"), (road, pst.get("browserCapturedAt"), s.get("capturedAt"))
 
