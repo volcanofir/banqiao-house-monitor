@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
 from playwright.sync_api import sync_playwright
+from yungching_empty_road import valid_zero_evidence, verified_empty_dom
 
 
 OUT = Path("docs/preview/yungching-browser-snapshot.json")
@@ -460,6 +461,31 @@ def result_summary(page, road: str):
     return snippets
 
 
+def zero_dom_evidence(page, road, http, net):
+    """Inspect visible official result controls, not arbitrary page body text."""
+    try:
+        evidence = page.evaluate(r"""(address) => {
+          const result=document.querySelector('.search-result');
+          const empty=result?.querySelector('.not-found') || document.querySelector('.not-found');
+          const visible=x=>!!x && x.getClientRects().length>0 &&
+            getComputedStyle(x).visibility!=='hidden' && getComputedStyle(x).display!=='none';
+          const text=document.body?.innerText||'';
+          const next=document.querySelector('.paginationNext');
+          return {
+            resultVisible:visible(result),emptyVisible:visible(empty),
+            resultText:(result?.innerText||'').slice(0,1200),
+            emptyText:(empty?.innerText||'').slice(0,800),
+            exactAddressCount:text.split(address).length-1,
+            nextEnabled:!!next && !/disabled/i.test(String(next.className||'')) && next.getAttribute('aria-disabled')!=='true',
+            blocked:/access denied|verify you are human|captcha|服務暫停|系統維護|驗證您是人類/i.test(text.slice(0,3000))
+          };
+        }""", "新北市" + road)
+        return dict(evidence, url=page.url, title=page.title()[:160],
+                    http=http, navigationError=net.get("navigationError"))
+    except Exception:
+        return {}
+
+
 def main():
     captured = datetime.now(timezone.utc).isoformat(timespec="seconds")
     road_status = {}
@@ -490,8 +516,11 @@ def main():
                 info["primaryNavigationError"] = primary_net.get("navigationError")
                 info["mainHttp"] = info["primaryHttp"]
 
+                page.wait_for_timeout(3500)
+                info["primaryZeroEvidence"] = zero_dom_evidence(page, road, info["primaryHttp"], primary_net)
                 confirmation_url = road_404_confirmation_url(road)
-                if info["primaryHttp"] == 404 and confirmation_url:
+                if confirmation_url and (info["primaryHttp"] == 404 or
+                        valid_zero_evidence(info["primaryZeroEvidence"], road, "新北市-板橋區")):
                     info["confirmationUsed"] = True
                     info["confirmationUrl"] = confirmation_url
                     response, confirm_net = navigate_with_list_api(page, confirmation_url, road, 1)
@@ -501,6 +530,8 @@ def main():
                     info["confirmationApiListStatus"] = confirm_net.get("apiListStatus")
                     info["confirmationApiListDataLength"] = confirm_net.get("apiListDataLength")
                     info["mainHttp"] = info["confirmationHttp"]
+                    page.wait_for_timeout(3500)
+                    info["confirmationZeroEvidence"] = zero_dom_evidence(page, road, info["confirmationHttp"], confirm_net)
 
                 page.wait_for_timeout(3500)
                 info["title"] = page.title()[:160]
@@ -516,7 +547,9 @@ def main():
                 # empty, retry the same road with a fresh navigation. This specifically
                 # protects against the intermittent "HTTP None / 0 cards" condition.
                 retry_log = []
-                if info.get("primaryApiListSuccess") and not rows:
+                if info.get("primaryApiListSuccess") and not rows and not (
+                        valid_zero_evidence(info.get("primaryZeroEvidence"), road, "新北市-板橋區") and
+                        valid_zero_evidence(info.get("confirmationZeroEvidence"), road, "新北市-")):
                     for retry_no in range(1, 3):
                         _, retry_net = navigate_with_list_api(page, primary_url, road, 1)
                         page.wait_for_timeout(4500)
@@ -539,29 +572,18 @@ def main():
                     listings[(road, row["id"])] = row
                 info["count"] = len(rows)
 
-                # Accept an empty road only after the normal route returned 404 and
-                # the official wider search completed every page with no raw exact
-                # Banqiao address. Any parser mismatch or incomplete page remains red.
-                info["emptyResultVerified"] = bool(
-                    info.get("primaryHttp") == 404
-                    and info.get("confirmationUsed") is True
-                    and info.get("confirmationHttp") == 200
-                    and info["count"] == 0
-                    and "永慶" in str(info.get("title") or "")
-                    and int(info.get("roadTextCount") or 0) > 0
-                    and info.get("paginationCompleteAllPages") is True
-                    and int(info.get("rawExactAddressTextCount") or 0) == 0
-                )
+                # Accept zero only with two independent official scoped navigations.
+                # Preserve the actual HTTP status (including 404); do not spoof 200.
+                info["emptyVerificationMode"] = "official_dom_double_zero_v1"
+                info["emptyResultVerified"] = verified_empty_dom(info, road)
                 info["skippedConfirmedEmpty"] = info["emptyResultVerified"]
                 if info["skippedConfirmedEmpty"]:
-                    info["skipReason"] = (
-                        "原板橋路段網址 HTTP 404；官方新北市關鍵字頁完整複查後，"
-                        "確認沒有新北市板橋區精確地址案件"
-                    )
+                    info["skipReason"] = "永慶官方板橋及新北市關鍵字頁均明確顯示0筆；精確地址及分頁複查通過"
                 transport_ok = bool(
                     info["mainHttp"] == 200
                     or info.get("primaryApiListSuccess") is True
                     or info.get("confirmationApiListSuccess") is True
+                    or info["emptyResultVerified"]
                 )
                 info["transportEvidence"] = (
                     "official_api_v2_list_success"
