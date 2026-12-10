@@ -1,19 +1,20 @@
 {
-  "generatedAt": "2026-12-10T08:20:19+00:00",
-  "sourceDataUpdatedAt": "2026-12-10T08:02:53+00:00",
+  "generatedAt": "2026-12-10T08:42:38+00:00",
+  "sourceDataUpdatedAt": "2026-12-10T08:33:06+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
   "company": "永慶房屋",
   "companyDataSource": "永慶房仲網官方公開搜尋頁：Surfshark → Chromium → 實際渲染 DOM；缺樓層時同路徑開官方案件頁補值",
   "companyListingCount": 66,
-  "companySnapshotCapturedAt": "2026-12-10T08:16:57+00:00",
+  "companySnapshotCapturedAt": "2026-12-10T08:38:49+00:00",
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
     "板橋區光復街",
     "板橋區萬安街",
     "板橋區林森街",
-    "板橋區三民路一段"
+    "板橋區三民路一段",
+    "板橋區翠華街"
   ],
   "externalActiveCount": 462,
   "propertyGroupCount": 166,
@@ -24,8 +25,8 @@
   "counts": {
     "company_match": 40,
     "review": 4,
-    "missing": 119,
-    "unavailable": 3
+    "missing": 122,
+    "unavailable": 0
   },
   "roadStatus": {
     "板橋區中山路二段": {
@@ -34,11 +35,12 @@
       "available": true,
       "mode": "yungching_official_browser",
       "officialCount": 29,
-      "browserCapturedAt": "2026-12-10T08:16:57+00:00",
+      "browserCapturedAt": "2026-12-10T08:38:49+00:00",
       "paginationExpected": true,
       "paginationComplete": true,
       "paginationActivePage": 2,
       "emptyResultVerified": false,
+      "emptyVerificationMode": "official_dom_double_zero_v1",
       "primaryHttp": 200,
       "confirmationUsed": false,
       "confirmationHttp": null,
@@ -51,11 +53,12 @@
       "available": true,
       "mode": "yungching_official_browser",
       "officialCount": 25,
-      "browserCapturedAt": "2026-12-10T08:16:57+00:00",
+      "browserCapturedAt": "2026-12-10T08:38:49+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
       "emptyResultVerified": false,
+      "emptyVerificationMode": "official_dom_double_zero_v1",
       "primaryHttp": 200,
       "confirmationUsed": false,
       "confirmationHttp": null,
@@ -68,11 +71,12 @@
       "available": true,
       "mode": "yungching_official_browser",
       "officialCount": 2,
-      "browserCapturedAt": "2026-12-10T08:16:57+00:00",
+      "browserCapturedAt": "2026-12-10T08:38:49+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
       "emptyResultVerified": false,
+      "emptyVerificationMode": "official_dom_double_zero_v1",
       "primaryHttp": 200,
       "confirmationUsed": false,
       "confirmationHttp": null,
@@ -85,11 +89,12 @@
       "available": true,
       "mode": "yungching_official_browser",
       "officialCount": 3,
-      "browserCapturedAt": "2026-12-10T08:16:57+00:00",
+      "browserCapturedAt": "2026-12-10T08:38:49+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
       "emptyResultVerified": false,
+      "emptyVerificationMode": "official_dom_double_zero_v1",
       "primaryHttp": 200,
       "confirmationUsed": false,
       "confirmationHttp": null,
@@ -102,11 +107,12 @@
       "available": true,
       "mode": "yungching_official_browser",
       "officialCount": 1,
-      "browserCapturedAt": "2026-12-10T08:16:57+00:00",
+      "browserCapturedAt": "2026-12-10T08:38:49+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
       "emptyResultVerified": false,
+      "emptyVerificationMode": "official_dom_double_zero_v1",
       "primaryHttp": 200,
       "confirmationUsed": false,
       "confirmationHttp": null,
@@ -119,11 +125,12 @@
       "available": true,
       "mode": "yungching_official_browser",
       "officialCount": 6,
-      "browserCapturedAt": "2026-12-10T08:16:57+00:00",
+      "browserCapturedAt": "2026-12-10T08:38:49+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
       "emptyResultVerified": false,
+      "emptyVerificationMode": "official_dom_double_zero_v1",
       "primaryHttp": 200,
       "confirmationUsed": false,
       "confirmationHttp": null,
@@ -133,14 +140,20 @@
     "板橋區翠華街": {
       "count": 0,
       "http": 404,
-      "available": false,
-      "mode": "yungching_official_browser_unavailable",
+      "available": true,
+      "mode": "yungching_official_browser",
       "officialCount": 0,
-      "browserCapturedAt": "2026-12-10T08:16:57+00:00",
+      "browserCapturedAt": "2026-12-10T08:38:49+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": null,
-      "error": "官方頁不可用（HTTP 404 / 0 筆）"
+      "emptyResultVerified": true,
+      "emptyVerificationMode": "official_dom_double_zero_v1",
+      "primaryHttp": 404,
+      "confirmationUsed": true,
+      "confirmationHttp": 404,
+      "skippedConfirmedEmpty": true,
+      "source": "永慶房仲網官方公開搜尋資料"
     }
   },
   "propertyGroups": [
@@ -310,10 +323,10 @@
           "effectivePrice": 1800,
           "size": "20.46坪",
           "address": "新北市板橋區三民路二段",
-          "sourcePublishedAt": 1796832000,
+          "sourcePublishedAt": 1796659200,
           "postTime": null,
-          "sourcePublishedAtType": "housepriceRelativeTagInferred",
-          "newAt": "2026-12-10T06:01:03+00:00",
+          "sourcePublishedAtType": "housepriceGroupNewKeyInDate",
+          "newAt": null,
           "active": true,
           "mergedListingCount": 1,
           "mergedActiveListingCount": 1,
@@ -328,14 +341,15 @@
               "effectivePrice": 1800,
               "size": "20.46坪",
               "address": "新北市板橋區三民路二段",
-              "sourcePublishedAt": 1796832000,
+              "sourcePublishedAt": 1796659200,
               "postTime": null,
               "active": true,
               "structuredFloor": "1/3樓",
               "floor": "1/3樓",
               "structuredTotalFloor": 3,
               "floorSourceMode": "5168-app-detail",
-              "housepriceGroupSid": 30885497
+              "housepriceGroupSid": 30885497,
+              "housepriceGroupId": "107af78c-2070-40aa-9e39-b33f98a39b6e"
             }
           ],
           "structuredFloor": "1/3樓",
@@ -343,12 +357,19 @@
           "structuredTotalFloor": 3,
           "floorSourceMode": "5168-app-detail",
           "housepriceGroupSid": 30885497,
+          "housepriceGroupId": "107af78c-2070-40aa-9e39-b33f98a39b6e",
           "monitorFirstSeenAt": "2026-12-10T06:01:03+00:00",
-          "housepriceSourcePublishedDate": "2026-12-10",
-          "housepriceSourcePublishedRaw": "今天新上架",
-          "housepriceSourcePublishedEvidence": "5168 APP publishDaysTag converted to Asia/Taipei calendar date; date-level inference, not exact timestamp",
+          "housepriceSourcePublishedDate": "2026-12-08",
+          "housepriceSourcePublishedRaw": "2026-12-08T00:00:00Z",
+          "housepriceSourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
           "housepricePublishDaysTag": "今天新上架",
-          "housepriceGroupPriceHistory": [],
+          "housepriceGroupNewKeyInDate": "2026-12-08T00:00:00Z",
+          "housepriceGroupPriceHistory": [
+            {
+              "priceChgDate": "2026/12",
+              "priceChg": 1800.0
+            }
+          ],
           "housepriceUnitPrice": 88,
           "housepriceBuildingAge": "58.0年",
           "housepriceCaseType": "住宅、店面/公寓",
@@ -415,9 +436,9 @@
         }
       ],
       "rawListingCount": 5,
-      "propertyFirstPublishedAt": "2026-12-08T10:53:39+00:00",
-      "propertyFirstPublishedSource": "信義房屋",
-      "propertyFirstPublishedListingId": null,
+      "propertyFirstPublishedAt": "2026-12-07T16:00:00+00:00",
+      "propertyFirstPublishedSource": "5168",
+      "propertyFirstPublishedListingId": "5168:39899093",
       "propertyFirstPublishedEvidence": "source_field",
       "propertyFirstPublishedBasis": "earliest_known_source_timestamp"
     },
@@ -7088,7 +7109,7 @@
           "housepriceMainArea": 17.49,
           "housepriceBuildingAge": "5.0年",
           "housepriceCaseType": "華廈",
-          "housepriceAgentCount": 194
+          "housepriceAgentCount": 195
         }
       ],
       "crossPlatformMerged": true,
@@ -7861,7 +7882,7 @@
           "housepriceMainArea": 19.96,
           "housepriceBuildingAge": "5.0年",
           "housepriceCaseType": "華廈",
-          "housepriceAgentCount": 194
+          "housepriceAgentCount": 195
         }
       ],
       "crossPlatformMerged": true,
@@ -8131,7 +8152,7 @@
           "housepriceMainArea": 17.48,
           "housepriceBuildingAge": "5.0年",
           "housepriceCaseType": "華廈",
-          "housepriceAgentCount": 194
+          "housepriceAgentCount": 195
         }
       ],
       "crossPlatformMerged": true,
@@ -8393,7 +8414,7 @@
           "housepriceMainArea": 17.49,
           "housepriceBuildingAge": "5.0年",
           "housepriceCaseType": "華廈",
-          "housepriceAgentCount": 194
+          "housepriceAgentCount": 195
         }
       ],
       "crossPlatformMerged": true,
@@ -14866,7 +14887,7 @@
           "housepriceMainArea": 17.49,
           "housepriceBuildingAge": "5.0年",
           "housepriceCaseType": "大樓",
-          "housepriceAgentCount": 194
+          "housepriceAgentCount": 195
         }
       ],
       "crossPlatformMerged": true,
@@ -22248,7 +22269,7 @@
           "housepriceMainArea": 19.96,
           "housepriceBuildingAge": "5.0年",
           "housepriceCaseType": "華廈",
-          "housepriceAgentCount": 194
+          "housepriceAgentCount": 195
         }
       ],
       "crossPlatformMerged": true,
@@ -22661,7 +22682,7 @@
           "housepriceMainArea": 19.96,
           "housepriceBuildingAge": "5.0年",
           "housepriceCaseType": "華廈",
-          "housepriceAgentCount": 194
+          "housepriceAgentCount": 195
         }
       ],
       "crossPlatformMerged": true,
@@ -34408,12 +34429,12 @@
       "primaryId": "591:20737473",
       "primarySource": "591",
       "road": "板橋區翠華街",
-      "status": "unavailable",
-      "statusLabel": "尚未比對",
+      "status": "missing",
+      "statusLabel": "未接回",
       "score": 0,
       "companyCandidate": null,
       "matchInfo": {
-        "reason": "此路段公開代理資料目前不可用",
+        "reason": "此路段公開代理資料中沒有永慶房屋直營案件",
         "evidenceSource": "591",
         "evidenceListingId": "591:20737473"
       }
@@ -36054,12 +36075,12 @@
       "primaryId": "591:21224800",
       "primarySource": "591",
       "road": "板橋區翠華街",
-      "status": "unavailable",
-      "statusLabel": "尚未比對",
+      "status": "missing",
+      "statusLabel": "未接回",
       "score": 0,
       "companyCandidate": null,
       "matchInfo": {
-        "reason": "此路段公開代理資料目前不可用",
+        "reason": "此路段公開代理資料中沒有永慶房屋直營案件",
         "evidenceSource": "591",
         "evidenceListingId": "591:21224800"
       }
@@ -38020,12 +38041,12 @@
       "primaryId": "樂屋:0fc448336819545",
       "primarySource": "樂屋網",
       "road": "板橋區翠華街",
-      "status": "unavailable",
-      "statusLabel": "尚未比對",
+      "status": "missing",
+      "statusLabel": "未接回",
       "score": 0,
       "companyCandidate": null,
       "matchInfo": {
-        "reason": "此路段公開代理資料目前不可用",
+        "reason": "此路段公開代理資料中沒有永慶房屋直營案件",
         "evidenceSource": "樂屋網",
         "evidenceListingId": "樂屋:0fc448336819545"
       }
@@ -39701,7 +39722,7 @@
     "永慶官方資料：板橋區萬安街 採用官方渲染 DOM 3 筆。",
     "永慶官方資料：板橋區林森街 採用官方渲染 DOM 1 筆。",
     "永慶官方資料：板橋區三民路一段 採用官方渲染 DOM 6 筆。",
-    "永慶官方瀏覽器資料：板橋區翠華街 本輪不採用；官方頁不可用（HTTP 404 / 0 筆）。不回退 HAR、代理或前次快照。",
+    "永慶官方瀏覽器資料：板橋區翠華街 已驗證無公司庫存；官方 HTTP 404，證據模式 official_dom_double_zero_v1。",
     "PREVIEW v6：HAR fallback 已停用；公司資料僅允許本輪永慶官方 Chromium DOM。"
   ],
   "note": "PREVIEW v11：591先重新分組，信義維持優先主資料；樂屋與5168七路段各自先站內去重，再依坪數、價格、案名與樓層證據依序併入既有房屋群組，最後整組比對永慶官方資料（API主抓、DOM fallback）。5168另使用其APP API groupSid作站內直接同群證據；任何樓層衝突或多組近似且無唯一證據都不硬合併。",
@@ -39724,10 +39745,10 @@
   },
   "officialBrowserCompany": {
     "enabled": true,
-    "capturedAt": "2026-12-10T08:16:57+00:00",
-    "snapshotAgeMinutes": 3.3,
-    "acceptedRoadCount": 6,
-    "unavailableRoadCount": 1,
+    "capturedAt": "2026-12-10T08:38:49+00:00",
+    "snapshotAgeMinutes": 3.8,
+    "acceptedRoadCount": 7,
+    "unavailableRoadCount": 0,
     "roads": {
       "板橋區中山路二段": {
         "mode": "official_dom",
@@ -39796,10 +39817,15 @@
         "skippedConfirmedEmpty": false
       },
       "板橋區翠華街": {
-        "mode": "unavailable",
+        "mode": "official_dom",
         "officialCount": 0,
         "http": 404,
-        "reason": "官方頁不可用（HTTP 404 / 0 筆）"
+        "paginationComplete": true,
+        "emptyResultVerified": true,
+        "primaryHttp": 404,
+        "confirmationUsed": true,
+        "confirmationHttp": 404,
+        "skippedConfirmedEmpty": true
       }
     }
   },
@@ -39814,12 +39840,12 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-10T08:20:09+00:00",
+    "generatedAt": "2026-12-10T08:42:33+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-10T08:00:29+00:00",
+    "sourceRunCheckedAt": "2026-12-10T08:30:27+00:00",
     "activeSinyiCount": 69,
     "matchedOfficialCount": 69,
     "appliedCount": 69,
@@ -39844,7 +39870,7 @@
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2026-12-10T08:20:20+00:00",
+  "recentOffMarketGeneratedAt": "2026-12-10T08:42:38+00:00",
   "recentOffMarketCount": 7,
   "recentOffMarketGroups": [
     {
@@ -40688,7 +40714,7 @@
     "complete": true
   },
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-10T06:01:03+00:00",
+    "updatedAt": "2026-12-10T08:31:10+00:00",
     "status": "ok",
     "totalCount": 57,
     "uniqueListingCount": 57,
@@ -40730,14 +40756,10 @@
       }
     ],
     "changes": {
-      "newIds": [
-        "39899093"
-      ],
-      "newCount": 1,
-      "removedIds": [
-        "22734264"
-      ],
-      "removedCount": 1,
+      "newIds": [],
+      "newCount": 0,
+      "removedIds": [],
+      "removedCount": 0,
       "priceChanges": [],
       "priceChangeCount": 0
     },
