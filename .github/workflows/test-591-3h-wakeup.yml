@@ -37,16 +37,19 @@ jobs:
           m=Path(".github/workflows/monitor-clean.yml").read_text()
           f=Path(".github/workflows/591-warelist-preview.yml").read_text()
           p=Path("docs/preview/index.html").read_text()
-          assert "Wake 591 wareList Preview if three-hour refresh is overdue" in m
-          assert "--limit 12 --json createdAt,status,conclusion" in m
-          assert "minutes >= 180" in m
+          assert "Wake independent sale-source checks (3h normal, 30m failed retry)" in m
+          assert "python scripts/preview_source_retry_gate.py" in m
+          assert "PREVIEW_SOURCE_RUNS" in m
+          assert "gh workflow run preview-source-refresh.yml --ref main" in m
           assert "gh workflow run 591-warelist-preview.yml --ref main" in m
           assert "cron: \"23 */3 * * *\"" in f
           assert "only_591(read" in f
-          assert '已超過4小時未成功更新' in p
-          assert "outdated?'stale':" in p
+          assert "超過4小時未成功檢查" in p
+          assert "age>=240*60000" in p
+          assert "資料過期" in p
           print("Verified existing GitHub heartbeat fallback, 3-hour attempt gating, safe history guard and stale badge.")
           PY
+          python -m unittest discover -s tests -p test_preview_source_retry_gate.py -v
       - name: Verify Python syntax
         run: python -m py_compile scripts/smoke_test_preview_ui.py
       - name: Test ORIGINAL mobile Preview UI, status freshness and source safety
