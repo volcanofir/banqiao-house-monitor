@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: The ONE Preview source to refresh; no full property regrouping
+        description: The ONE Preview source to refresh; regroup after verified publication
         type: choice
         required: true
         options:
@@ -25,6 +25,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 
 concurrency:
   group: banqiao-preview-source-${{ inputs.source || 'sinyi' }}
@@ -50,6 +51,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_preview_source_retry_gate.py -v
           python -m unittest discover -s tests -p test_sinyi_independent_preview.py -v
+          python -m unittest discover -s tests -p test_sinyi_preview_overlay.py -v
           python -m py_compile scripts/refresh_sinyi_preview_source.py scripts/preview_source_retry_gate.py
 
       - name: Skip redundant scheduled Sinyi crawl when the feed is recent
@@ -179,6 +181,33 @@ jobs:
           done
           echo "::error::Could not publish $SOURCE after three retries."
           exit 1
+
+      - name: Request original Preview regroup after verified independent source
+        if: success() && (github.event_name != 'schedule' || steps.backup_gate.outputs.due == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git show origin/main:docs/preview/yungching-browser-snapshot.json > /tmp/regroup-company.json
+          git show origin/main:docs/preview/scheme-a-verification.json > /tmp/regroup-verification.json
+          if python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          s=json.loads(Path('/tmp/regroup-company.json').read_text())
+          v=json.loads(Path('/tmp/regroup-verification.json').read_text())
+          t=datetime.fromisoformat(s['capturedAt'].replace('Z','+00:00'))
+          age=(datetime.now(timezone.utc)-t).total_seconds()/60
+          assert 0 <= age <= 65 and s.get('previewOnly') is True
+          assert v.get('valid') is True and v.get('snapshotCapturedAt')==s['capturedAt']
+          PY
+          then
+            gh workflow run rebuild-original-preview-from-verified-snapshot.yml --ref main
+          else
+            echo "::warning::Independent feed saved; await next verified company snapshot before regrouping."
+          fi
 
       # Every successful source-file commit already triggers branch-based GitHub Pages.
       # Do not call /pages/builds a second time: duplicate builds can pile up and

@@ -55,6 +55,15 @@ def main():
     assert embedded.get("complete") is True, embedded
     for key in ("activeSinyiCount", "matchedOfficialCount", "appliedCount"):
         assert int(stats.get(key) or 0) == int(embedded.get(key) or 0), (key, stats.get(key), embedded.get(key))
+    sinyi_overlay = (overlaid.get("previewSources") or {}).get("信義房屋")
+    if sinyi_overlay:
+        run = (overlaid.get("runs") or {}).get("信義房屋") or {}
+        assert run.get("checkedAt") == sinyi_overlay["updatedAt"] == stats.get("sourceRunCheckedAt") == embedded.get("sourceRunCheckedAt")
+        observed_ids = {x["id"] for x in overlaid.get("listings", []) if x.get("source") == "信義房屋" and x.get("active", True)}
+        independent = json.loads(Path("docs/preview/sinyi-source.json").read_text(encoding="utf-8"))
+        assert independent.get("updatedAt") == sinyi_overlay["updatedAt"], "Sinyi feed changed during build"
+        assert observed_ids == {x["id"] for x in independent["listings"]}
+        assert len(observed_ids) == sinyi_overlay["uniqueListingCount"]
     active = int(stats.get("activeSinyiCount") or 0)
     matched = int(stats.get("matchedOfficialCount") or 0)
     applied = int(stats.get("appliedCount") or 0)

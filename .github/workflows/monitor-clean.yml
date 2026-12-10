@@ -498,7 +498,7 @@ jobs:
           fi
           # In-flight old jobs must not overwrite a newer Preview UI/status
           # patch or the 5168 heartbeat semantics with stale generated files.
-          for p in scripts/patch_rakuya_integrated_ui.py .github/workflows/monitor-clean.yml; do
+          for p in scripts/patch_rakuya_integrated_ui.py scripts/sinyi_preview_floor_enrich.py scripts/validate_scheme_a_preview_v3.py docs/preview/sinyi-source.json .github/workflows/monitor-clean.yml; do
             if [[ "$(git rev-parse "HEAD:$p")" != "$(git rev-parse "origin/main:$p")" ]]; then
               echo "::warning::Preview/5168 refresh logic changed during CLEAN; skip stale output publish ($p)."
               exit 0
