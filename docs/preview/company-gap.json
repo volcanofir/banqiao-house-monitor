@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-11T10:03:02+00:00",
-  "sourceDataUpdatedAt": "2026-12-11T10:02:30+00:00",
+  "generatedAt": "2026-12-11T10:17:34+00:00",
+  "sourceDataUpdatedAt": "2026-12-11T10:17:13+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
   "company": "永慶房屋",
   "companyDataSource": "永慶房仲網官方公開搜尋頁：Surfshark → Chromium → 實際渲染 DOM；缺樓層時同路徑開官方案件頁補值",
-  "companyListingCount": 66,
-  "companySnapshotCapturedAt": "2026-12-11T10:02:43+00:00",
+  "companyListingCount": 67,
+  "companySnapshotCapturedAt": "2026-12-11T10:17:19+00:00",
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -23,9 +23,9 @@
   "crossSourceReviewCount": 9,
   "companyConflictDowngradedCount": 4,
   "counts": {
-    "company_match": 40,
+    "company_match": 41,
     "review": 4,
-    "missing": 121,
+    "missing": 120,
     "unavailable": 0
   },
   "roadStatus": {
@@ -35,7 +35,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 29,
-      "browserCapturedAt": "2026-12-11T10:02:43+00:00",
+      "browserCapturedAt": "2026-12-11T10:17:19+00:00",
       "paginationExpected": true,
       "paginationComplete": true,
       "paginationActivePage": 2,
@@ -48,12 +48,12 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     },
     "板橋區三民路二段": {
-      "count": 25,
+      "count": 26,
       "http": 200,
       "available": true,
       "mode": "yungching_official_api",
-      "officialCount": 25,
-      "browserCapturedAt": "2026-12-11T10:02:43+00:00",
+      "officialCount": 26,
+      "browserCapturedAt": "2026-12-11T10:17:19+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -71,7 +71,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 2,
-      "browserCapturedAt": "2026-12-11T10:02:43+00:00",
+      "browserCapturedAt": "2026-12-11T10:17:19+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -89,7 +89,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 3,
-      "browserCapturedAt": "2026-12-11T10:02:43+00:00",
+      "browserCapturedAt": "2026-12-11T10:17:19+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -107,7 +107,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 1,
-      "browserCapturedAt": "2026-12-11T10:02:43+00:00",
+      "browserCapturedAt": "2026-12-11T10:17:19+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -125,7 +125,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 6,
-      "browserCapturedAt": "2026-12-11T10:02:43+00:00",
+      "browserCapturedAt": "2026-12-11T10:17:19+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -143,7 +143,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 0,
-      "browserCapturedAt": "2026-12-11T10:02:43+00:00",
+      "browserCapturedAt": "2026-12-11T10:17:19+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -31378,29 +31378,29 @@
       "primaryId": "信義房屋:1145UW",
       "primarySource": "信義房屋",
       "road": "板橋區三民路二段",
-      "status": "missing",
-      "statusLabel": "未接回",
-      "score": 14,
+      "status": "company_match",
+      "statusLabel": "庫存",
+      "score": 22,
       "companyCandidate": {
-        "id": "YC:7122798",
-        "title": "板橋大空間好停車",
+        "id": "YC:7625539",
+        "title": "埔墘人潮金店面｜周邊商圈客源多｜近市場發展空間大",
         "address": "新北市板橋區三民路二段",
-        "area": 20.62,
-        "price": 1680,
-        "url": "https://buy.yungching.com.tw/house/7122798",
+        "area": 20.46,
+        "price": 1800,
+        "url": "https://buy.yungching.com.tw/house/7625539",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7122798",
+        "officialId": "7625539",
         "officialCaseId": null,
-        "floor": "1/4樓",
+        "floor": "1/3樓",
         "floorSourceMode": null,
         "floorEvidence": null,
         "type": "公寓"
       },
       "matchInfo": {
-        "areaDelta": 0.16,
-        "priceDelta": 120.0,
+        "areaDelta": 0.0,
+        "priceDelta": 0.0,
         "shared": [],
-        "titleRatio": 0.0,
+        "titleRatio": 0.25,
         "companySourceMode": "yungching_official_browser",
         "floorRelation": "match",
         "externalFloors": [
@@ -31411,10 +31411,11 @@
         ],
         "floorMatch": true,
         "evidenceSource": "信義房屋",
-        "evidenceListingId": "信義房屋:1145UW",
-        "reason": "有相似公司候選，但未達庫存判定門檻，因此列為未接回",
-        "weakCompanyCandidate": true
-      }
+        "evidenceListingId": "信義房屋:1145UW"
+      },
+      "companyStrongCandidateCount": 1,
+      "companyTopStrongScore": 25,
+      "companyNearTieStrong": false
     },
     {
       "groupId": "GROUP:信義房屋:7809WP",
@@ -39733,6 +39734,35 @@
       "captureSourceMode": "yungching_official_api"
     },
     {
+      "id": "YC:7625539",
+      "road": "板橋區三民路二段",
+      "title": "埔墘人潮金店面｜周邊商圈客源多｜近市場發展空間大",
+      "price": 1800,
+      "area": 20.46,
+      "floor": "1/3樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7625539",
+      "sourceMode": "yungching_official_browser",
+      "text": "埔墘人潮金店面｜周邊商圈客源多｜近市場發展空間大 新北市板橋區三民路二段 公寓 建坪20.46 1/3樓 1房(室)1廳1衛 1800萬",
+      "rawText": "埔墘人潮金店面｜周邊商圈客源多｜近市場發展空間大 新北市板橋區三民路二段 公寓 建坪20.46 1/3樓 1房(室)1廳1衛 1800萬",
+      "patternInfo": {
+        "room": 1,
+        "livingRoom": 1,
+        "bathRoom": 1,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 1,
+        "toFloor": 1,
+        "upFloor": 3
+      },
+      "officialId": "7625539",
+      "captureSourceMode": "yungching_official_api"
+    },
+    {
       "id": "YC:7516413",
       "road": "板橋區三民路二段",
       "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜打通戶",
@@ -40263,7 +40293,7 @@
   ],
   "logs": [
     "永慶官方資料：板橋區中山路二段 採用官方 API 29 筆。",
-    "永慶官方資料：板橋區三民路二段 採用官方 API 25 筆。",
+    "永慶官方資料：板橋區三民路二段 採用官方 API 26 筆。",
     "永慶官方資料：板橋區光復街 採用官方 API 2 筆。",
     "永慶官方資料：板橋區萬安街 採用官方 API 3 筆。",
     "永慶官方資料：板橋區林森街 採用官方 API 1 筆。",
@@ -40291,8 +40321,8 @@
   },
   "officialBrowserCompany": {
     "enabled": true,
-    "capturedAt": "2026-12-11T10:02:43+00:00",
-    "snapshotAgeMinutes": 0.3,
+    "capturedAt": "2026-12-11T10:17:19+00:00",
+    "snapshotAgeMinutes": 0.2,
     "acceptedRoadCount": 7,
     "unavailableRoadCount": 0,
     "roads": {
@@ -40309,7 +40339,7 @@
       },
       "板橋區三民路二段": {
         "mode": "official_api",
-        "officialCount": 25,
+        "officialCount": 26,
         "http": 200,
         "paginationComplete": true,
         "emptyResultVerified": false,
@@ -40386,12 +40416,12 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-11T10:02:57+00:00",
+    "generatedAt": "2026-12-11T10:17:28+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-11T10:00:24+00:00",
+    "sourceRunCheckedAt": "2026-12-11T10:15:29+00:00",
     "activeSinyiCount": 69,
     "matchedOfficialCount": 69,
     "appliedCount": 69,
@@ -40410,13 +40440,13 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 40,
+    "examinedCompanyMatchCount": 41,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2026-12-11T10:03:03+00:00",
+  "recentOffMarketGeneratedAt": "2026-12-11T10:17:34+00:00",
   "recentOffMarketCount": 4,
   "recentOffMarketGroups": [
     {
