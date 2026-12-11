@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-11T06:46:07+00:00",
+  "verifiedAt": "2026-12-11T06:46:58+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,7 +8,7 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-11T06:45:55+00:00",
+    "generatedAt": "2026-12-11T06:46:49+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
@@ -105,8 +105,8 @@
     "regroupedCount": 130,
     "mergedClusterCount": 49,
     "absorbedCount": 104,
-    "attachedToExistingGroupCount": 103,
-    "standaloneGroupCount": 27,
+    "attachedToExistingGroupCount": 104,
+    "standaloneGroupCount": 26,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -200,22 +200,22 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-11T06:46:07+00:00",
-    "propertyGroupCount": 163,
+    "auditedAt": "2026-12-11T06:46:58+00:00",
+    "propertyGroupCount": 166,
     "companyListingCount": 66,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1090
+    "weakIdentityAlreadyMergedPairCount": 1107
   },
   "snapshotCapturedAt": "2026-12-11T06:32:52+00:00",
   "companySnapshotCapturedAt": "2026-12-11T06:32:52+00:00",
-  "companyGapGeneratedAt": "2026-12-11T06:46:02+00:00",
+  "companyGapGeneratedAt": "2026-12-11T06:46:55+00:00",
   "browserListingCount": 66,
   "companyListingCount": 66,
-  "propertyGroupCount": 163,
-  "rawListingCount": 807,
-  "comparisonCount": 163,
+  "propertyGroupCount": 166,
+  "rawListingCount": 829,
+  "comparisonCount": 166,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -281,14 +281,14 @@
   "counts": {
     "company_match": 40,
     "review": 4,
-    "missing": 119,
+    "missing": 122,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 104,
+  "crossPlatformMergedGroupCount": 106,
   "crossSourceReviewCount": 10,
   "preview591Regroup": {
-    "original591TopLevel": 99,
-    "regrouped591TopLevel": 84,
+    "original591TopLevel": 103,
+    "regrouped591TopLevel": 88,
     "regrouped591ClusterCount": 12,
     "regrouped591AbsorbedCount": 15,
     "clusterFloorConflictBlocked": 0
@@ -297,22 +297,22 @@
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-11T03:31:19+00:00",
-    "totalCount": 219,
-    "uniqueListingCount": 219,
-    "groupCount": 99,
+    "updatedAt": "2026-12-11T06:46:35+00:00",
+    "totalCount": 228,
+    "uniqueListingCount": 228,
+    "groupCount": 103,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 117
+        "count": 124
       },
       {
         "road": "三民路二段",
-        "count": 65
+        "count": 66
       },
       {
         "road": "光復街",
-        "count": 4
+        "count": 5
       },
       {
         "road": "萬安街",
@@ -332,17 +332,17 @@
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 210,
-      "layout": 219,
-      "community": 131,
-      "houseAge": 219,
-      "parkingFlag": 219,
-      "unverifiedFloor": 9,
-      "total": 219
+      "floor": 220,
+      "layout": 228,
+      "community": 135,
+      "houseAge": 228,
+      "parkingFlag": 228,
+      "unverifiedFloor": 8,
+      "total": 228
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 59,
-    "historyNotPresentUnconfirmed": 454,
+    "historyMatchedIdCount": 67,
+    "historyNotPresentUnconfirmed": 446,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -360,8 +360,8 @@
     "removed": [],
     "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
   },
-  "candidateCount": 160,
-  "candidatesWithFloor": 160,
+  "candidateCount": 163,
+  "candidatesWithFloor": 163,
   "candidatesWithYcCaseId": 4,
   "detailFloorEnrichment": {
     "generatedAt": "2026-12-11T06:33:05+00:00",
