@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-11T14:01:20+00:00",
+  "verifiedAt": "2026-12-11T14:02:15+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,7 +8,7 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-11T14:01:06+00:00",
+    "generatedAt": "2026-12-11T14:01:58+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
@@ -184,22 +184,22 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-11T14:01:20+00:00",
-    "propertyGroupCount": 167,
+    "auditedAt": "2026-12-11T14:02:15+00:00",
+    "propertyGroupCount": 168,
     "companyListingCount": 67,
     "companyMatchCount": 41,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1133
+    "weakIdentityAlreadyMergedPairCount": 1137
   },
   "snapshotCapturedAt": "2026-12-11T13:47:45+00:00",
   "companySnapshotCapturedAt": "2026-12-11T13:47:45+00:00",
-  "companyGapGeneratedAt": "2026-12-11T14:01:14+00:00",
+  "companyGapGeneratedAt": "2026-12-11T14:02:08+00:00",
   "browserListingCount": 67,
   "companyListingCount": 67,
-  "propertyGroupCount": 167,
-  "rawListingCount": 833,
-  "comparisonCount": 167,
+  "propertyGroupCount": 168,
+  "rawListingCount": 841,
+  "comparisonCount": 168,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -264,35 +264,35 @@
   },
   "counts": {
     "company_match": 41,
-    "review": 4,
+    "review": 5,
     "missing": 122,
     "unavailable": 0
   },
   "crossPlatformMergedGroupCount": 106,
-  "crossSourceReviewCount": 10,
+  "crossSourceReviewCount": 11,
   "preview591Regroup": {
-    "original591TopLevel": 106,
-    "regrouped591TopLevel": 88,
-    "regrouped591ClusterCount": 14,
-    "regrouped591AbsorbedCount": 18,
+    "original591TopLevel": 105,
+    "regrouped591TopLevel": 89,
+    "regrouped591ClusterCount": 12,
+    "regrouped591AbsorbedCount": 16,
     "clusterFloorConflictBlocked": 0
   },
   "preview591Warelist": {
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-11T10:46:29+00:00",
-    "totalCount": 235,
-    "uniqueListingCount": 235,
-    "groupCount": 106,
+    "updatedAt": "2026-12-11T14:01:38+00:00",
+    "totalCount": 237,
+    "uniqueListingCount": 237,
+    "groupCount": 105,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 125
+        "count": 131
       },
       {
         "road": "三民路二段",
-        "count": 71
+        "count": 66
       },
       {
         "road": "光復街",
@@ -300,7 +300,7 @@
       },
       {
         "road": "萬安街",
-        "count": 10
+        "count": 11
       },
       {
         "road": "林森街",
@@ -316,17 +316,17 @@
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 227,
-      "layout": 235,
-      "community": 136,
-      "houseAge": 235,
-      "parkingFlag": 235,
-      "unverifiedFloor": 8,
-      "total": 235
+      "floor": 228,
+      "layout": 237,
+      "community": 141,
+      "houseAge": 237,
+      "parkingFlag": 237,
+      "unverifiedFloor": 9,
+      "total": 237
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 65,
-    "historyNotPresentUnconfirmed": 448,
+    "historyMatchedIdCount": 64,
+    "historyNotPresentUnconfirmed": 449,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -344,8 +344,8 @@
     "removed": [],
     "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
   },
-  "candidateCount": 164,
-  "candidatesWithFloor": 164,
+  "candidateCount": 165,
+  "candidatesWithFloor": 165,
   "candidatesWithYcCaseId": 4,
   "detailFloorEnrichment": {
     "generatedAt": "2026-12-11T13:47:59+00:00",
