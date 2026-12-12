@@ -1,7 +1,7 @@
 {
   "source": "5168",
   "apiSource": "https://app.houseprice.tw/api/Case/List",
-  "updatedAt": "2026-12-12T08:00:59+00:00",
+  "updatedAt": "2026-12-12T10:31:02+00:00",
   "baseline": false,
   "baselineAt": "2026-10-02T01:40:33+00:00",
   "roads": [
@@ -16,7 +16,7 @@
   "roadCounts": [
     {
       "road": "中山路二段",
-      "count": 25,
+      "count": 26,
       "pages": 3
     },
     {
@@ -50,11 +50,11 @@
       "pages": 1
     }
   ],
-  "placementCount": 58,
-  "uniqueListingCount": 58,
+  "placementCount": 59,
+  "uniqueListingCount": 59,
   "detailSummary": {
-    "requestedCount": 58,
-    "completeCount": 58,
+    "requestedCount": 59,
+    "completeCount": 59,
     "failedCount": 0,
     "allComplete": true
   },
@@ -67,9 +67,9 @@
     "monitorFirstSeenUsedAsSourceTime": false
   },
   "sourcePublishedAtSummary": {
-    "exactGroupDateCount": 58,
+    "exactGroupDateCount": 59,
     "inferredRelativeTagCount": 0,
-    "availableCount": 58,
+    "availableCount": 59,
     "unavailableCount": 0,
     "noFirstSeenFallback": true,
     "note": "Priority: APP PriceAnalyze.newKeyInDate (grouped-property first-listing date). If unavailable, recent publishDaysTag is converted to a Taipei calendar date. Monitor firstSeenAt is never substituted."
@@ -124,7 +124,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-16T03:01:21+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -184,7 +184,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -244,7 +244,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -304,13 +304,73 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
         {
           "at": "2026-10-02T01:40:33+00:00",
           "price": 1588
+        }
+      ],
+      "priceChange": null
+    },
+    {
+      "listingId": "34911539",
+      "groupSid": 9040398,
+      "groupId": "b5634b11-e9df-40f0-8e9d-0b70d463d536",
+      "groupNewKeyInDate": "2026-10-26T00:00:00Z",
+      "groupPriceHistory": [
+        {
+          "priceChgDate": "2026/10",
+          "priceChg": 7600.0
+        }
+      ],
+      "road": "中山路二段",
+      "name": "B01板橋中山路百坪1樓+車位",
+      "url": "https://buy.houseprice.tw/house/34911539_696762",
+      "price": 7800,
+      "unitPrice": 0,
+      "areaBuilding": 136.79,
+      "mainArea": 80.37,
+      "attachedArea": 15.69,
+      "publicArea": 25.51,
+      "landArea": 29.99,
+      "floor": "1/7樓",
+      "floorNumber": "1",
+      "totalFloor": 7,
+      "buildingAge": "29.0年",
+      "caseType": "華廈",
+      "rooms": null,
+      "livingRooms": null,
+      "bathrooms": null,
+      "balconies": null,
+      "hasParkingLot": false,
+      "parkingLotType": "",
+      "parkingLotArea": null,
+      "city": "新北市",
+      "district": "板橋區",
+      "lng": 121.483182736906,
+      "lat": 25.0200832195653,
+      "agentCount": 44,
+      "sourcePublishText": "今天新上架",
+      "detailComplete": true,
+      "roads": [
+        "中山路二段"
+      ],
+      "sourcePublishedDate": "2026-10-26",
+      "sourcePublishedAt": 1792944000,
+      "sourcePublishedAtType": "housepriceGroupNewKeyInDate",
+      "sourcePublishedRaw": "2026-10-26T00:00:00Z",
+      "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
+      "firstSeenAt": "2026-12-12T10:31:02+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
+      "newAt": "2026-12-12T10:31:02+00:00",
+      "active": true,
+      "priceHistory": [
+        {
+          "at": "2026-12-12T10:31:02+00:00",
+          "price": 7800
         }
       ],
       "priceChange": null
@@ -352,8 +412,8 @@
       "district": "板橋區",
       "lng": 121.483182736906,
       "lat": 25.0200832195653,
-      "agentCount": 37,
-      "sourcePublishText": "7天前新上架",
+      "agentCount": 44,
+      "sourcePublishText": "今天新上架",
       "detailComplete": true,
       "roads": [
         "中山路二段"
@@ -364,7 +424,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-09T05:30:51+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -424,7 +484,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -484,7 +544,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -548,7 +608,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -616,7 +676,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -684,7 +744,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-12-05T04:46:00+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -752,7 +812,7 @@
       "sourcePublishedRaw": "2026-10-13T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-12-01T04:46:03+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -800,8 +860,8 @@
       "district": "板橋區",
       "lng": 121.483182736906,
       "lat": 25.0200832195653,
-      "agentCount": 37,
-      "sourcePublishText": "7天前新上架",
+      "agentCount": 44,
+      "sourcePublishText": "今天新上架",
       "detailComplete": true,
       "roads": [
         "中山路二段"
@@ -812,7 +872,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -872,7 +932,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-12-02T09:46:23+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -936,7 +996,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-12-03T07:16:00+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1000,7 +1060,7 @@
       "sourcePublishedRaw": "2026-10-13T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-05T11:01:07+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1060,7 +1120,7 @@
       "sourcePublishedRaw": "2026-11-24T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-24T12:30:44+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1124,7 +1184,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-22T17:36:52+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1184,7 +1244,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1244,7 +1304,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1304,7 +1364,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1368,7 +1428,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-18T10:30:30+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1432,7 +1492,7 @@
       "sourcePublishedRaw": "2026-10-13T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-29T10:00:55+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1492,7 +1552,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1552,7 +1612,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1612,7 +1672,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1672,7 +1732,7 @@
       "sourcePublishedRaw": "2026-07-27T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1732,7 +1792,7 @@
       "sourcePublishedRaw": "2026-06-07T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-18T02:16:04+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1792,7 +1852,7 @@
       "sourcePublishedRaw": "2026-11-20T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-24T12:30:44+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1852,7 +1912,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1912,7 +1972,7 @@
       "sourcePublishedRaw": "2026-10-27T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-27T11:46:06+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -1972,7 +2032,7 @@
       "sourcePublishedRaw": "2026-07-10T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-04T10:30:57+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2056,7 +2116,7 @@
       "sourcePublishedRaw": "2024-07-04T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-03T07:31:00+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2132,7 +2192,7 @@
       "sourcePublishedRaw": "2026-03-20T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-02T12:30:58+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2192,7 +2252,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2256,7 +2316,7 @@
       "sourcePublishedRaw": "2025-10-29T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2316,7 +2376,7 @@
       "sourcePublishedRaw": "2026-12-08T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-12-10T06:01:03+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2396,7 +2456,7 @@
       "sourcePublishedRaw": "2025-03-21T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2476,7 +2536,7 @@
       "sourcePublishedRaw": "2025-03-21T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2536,7 +2596,7 @@
       "sourcePublishedRaw": "2026-11-13T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-13T09:16:03+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2608,7 +2668,7 @@
       "district": "板橋區",
       "lng": 121.479137757,
       "lat": 25.0130344032,
-      "agentCount": 197,
+      "agentCount": 198,
       "sourcePublishText": "今天新上架",
       "detailComplete": true,
       "roads": [
@@ -2620,7 +2680,7 @@
       "sourcePublishedRaw": "2024-06-15T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-22T04:00:58+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2692,7 +2752,7 @@
       "district": "板橋區",
       "lng": 121.479137757,
       "lat": 25.0130344032,
-      "agentCount": 197,
+      "agentCount": 198,
       "sourcePublishText": "今天新上架",
       "detailComplete": true,
       "roads": [
@@ -2704,7 +2764,7 @@
       "sourcePublishedRaw": "2024-06-17T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-22T02:31:02+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2780,7 +2840,7 @@
       "district": "板橋區",
       "lng": 121.479140564,
       "lat": 25.0130821685,
-      "agentCount": 197,
+      "agentCount": 198,
       "sourcePublishText": "今天新上架",
       "detailComplete": true,
       "roads": [
@@ -2792,7 +2852,7 @@
       "sourcePublishedRaw": "2024-06-17T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-21T07:01:19+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2840,7 +2900,7 @@
       "district": "板橋區",
       "lng": 121.479137757,
       "lat": 25.0130344032,
-      "agentCount": 197,
+      "agentCount": 198,
       "sourcePublishText": "今天新上架",
       "detailComplete": true,
       "roads": [
@@ -2852,7 +2912,7 @@
       "sourcePublishedRaw": "2026-11-25T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-25T08:00:32+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -2928,7 +2988,7 @@
       "district": "板橋區",
       "lng": 121.479140564,
       "lat": 25.0130821685,
-      "agentCount": 197,
+      "agentCount": 198,
       "sourcePublishText": "今天新上架",
       "detailComplete": true,
       "roads": [
@@ -2940,7 +3000,7 @@
       "sourcePublishedRaw": "2024-06-15T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-21T08:30:56+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3016,7 +3076,7 @@
       "district": "板橋區",
       "lng": 121.479137757,
       "lat": 25.0130344032,
-      "agentCount": 197,
+      "agentCount": 198,
       "sourcePublishText": "今天新上架",
       "detailComplete": true,
       "roads": [
@@ -3028,7 +3088,7 @@
       "sourcePublishedRaw": "2024-06-17T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-22T03:16:03+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3104,7 +3164,7 @@
       "district": "板橋區",
       "lng": 121.479140564,
       "lat": 25.0130821685,
-      "agentCount": 197,
+      "agentCount": 198,
       "sourcePublishText": "今天新上架",
       "detailComplete": true,
       "roads": [
@@ -3116,7 +3176,7 @@
       "sourcePublishedRaw": "2024-06-19T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-21T06:00:58+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3176,7 +3236,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3252,7 +3312,7 @@
       "sourcePublishedRaw": "2025-10-25T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-12-11T05:16:19+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3320,7 +3380,7 @@
       "sourcePublishedRaw": "2025-11-28T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-12-08T09:16:05+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3380,7 +3440,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-06T01:36:16+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3440,7 +3500,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3508,7 +3568,7 @@
       "sourcePublishedRaw": "2025-09-23T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-27T03:01:18+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3568,7 +3628,7 @@
       "sourcePublishedRaw": "2026-10-26T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-12-08T09:16:05+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3636,7 +3696,7 @@
       "sourcePublishedRaw": "2025-09-23T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-17T03:46:14+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3704,7 +3764,7 @@
       "sourcePublishedRaw": "2025-09-23T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-11-12T07:15:55+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3768,7 +3828,7 @@
       "sourcePublishedRaw": "2025-05-14T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3836,7 +3896,7 @@
       "sourcePublishedRaw": "2025-04-03T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -3900,7 +3960,7 @@
       "sourcePublishedRaw": "2025-05-14T00:00:00Z",
       "sourcePublishedEvidence": "5168 APP PriceAnalyze.newKeyInDate; grouped-property first-listing date",
       "firstSeenAt": "2026-10-02T01:40:33+00:00",
-      "lastSeenAt": "2026-12-12T08:00:59+00:00",
+      "lastSeenAt": "2026-12-12T10:31:02+00:00",
       "newAt": null,
       "active": true,
       "priceHistory": [
@@ -4362,8 +4422,10 @@
     }
   ],
   "changes": {
-    "newIds": [],
-    "newCount": 0,
+    "newIds": [
+      "34911539"
+    ],
+    "newCount": 1,
     "removedIds": [],
     "removedCount": 0,
     "priceChanges": [],
