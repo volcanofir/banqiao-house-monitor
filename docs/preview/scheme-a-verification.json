@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-13T07:18:26+00:00",
+  "verifiedAt": "2026-12-13T07:32:15+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,12 +8,12 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-13T07:18:09+00:00",
+    "generatedAt": "2026-12-13T07:32:04+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-13T07:15:23+00:00",
+    "sourceRunCheckedAt": "2026-12-13T07:30:37+00:00",
     "activeSinyiCount": 70,
     "matchedOfficialCount": 70,
     "appliedCount": 70,
@@ -96,8 +96,8 @@
     "regroupedCount": 130,
     "mergedClusterCount": 49,
     "absorbedCount": 103,
-    "attachedToExistingGroupCount": 103,
-    "standaloneGroupCount": 27,
+    "attachedToExistingGroupCount": 104,
+    "standaloneGroupCount": 26,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -183,27 +183,27 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 41,
+    "examinedCompanyMatchCount": 40,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-13T07:18:26+00:00",
+    "auditedAt": "2026-12-13T07:32:15+00:00",
     "propertyGroupCount": 166,
     "companyListingCount": 67,
-    "companyMatchCount": 41,
+    "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1090
+    "weakIdentityAlreadyMergedPairCount": 1071
   },
   "snapshotCapturedAt": "2026-12-13T07:17:54+00:00",
   "companySnapshotCapturedAt": "2026-12-13T07:17:54+00:00",
-  "companyGapGeneratedAt": "2026-12-13T07:18:19+00:00",
+  "companyGapGeneratedAt": "2026-12-13T07:32:10+00:00",
   "browserListingCount": 67,
   "companyListingCount": 67,
   "propertyGroupCount": 166,
-  "rawListingCount": 817,
+  "rawListingCount": 811,
   "comparisonCount": 166,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -268,36 +268,36 @@
     }
   },
   "counts": {
-    "company_match": 41,
+    "company_match": 40,
     "review": 3,
-    "missing": 122,
+    "missing": 123,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 104,
-  "crossSourceReviewCount": 11,
+  "crossPlatformMergedGroupCount": 106,
+  "crossSourceReviewCount": 12,
   "preview591Regroup": {
-    "original591TopLevel": 104,
+    "original591TopLevel": 99,
     "regrouped591TopLevel": 86,
-    "regrouped591ClusterCount": 14,
-    "regrouped591AbsorbedCount": 18,
+    "regrouped591ClusterCount": 11,
+    "regrouped591AbsorbedCount": 13,
     "clusterFloorConflictBlocked": 0
   },
   "preview591Warelist": {
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-13T04:16:18+00:00",
-    "totalCount": 229,
-    "uniqueListingCount": 229,
-    "groupCount": 104,
+    "updatedAt": "2026-12-13T07:31:15+00:00",
+    "totalCount": 227,
+    "uniqueListingCount": 227,
+    "groupCount": 99,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 120
+        "count": 127
       },
       {
         "road": "三民路二段",
-        "count": 72
+        "count": 63
       },
       {
         "road": "光復街",
@@ -321,17 +321,17 @@
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 221,
-      "layout": 229,
+      "floor": 219,
+      "layout": 227,
       "community": 133,
-      "houseAge": 229,
-      "parkingFlag": 229,
+      "houseAge": 227,
+      "parkingFlag": 227,
       "unverifiedFloor": 8,
-      "total": 229
+      "total": 227
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 53,
-    "historyNotPresentUnconfirmed": 460,
+    "historyMatchedIdCount": 57,
+    "historyNotPresentUnconfirmed": 456,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
