@@ -27,4 +27,26 @@ def fetch(q):
     return len(rows), hashlib.sha256(raw).hexdigest()
 
 if __name__ == '__main__':
-    fetch('112S1')
+    from concurrent.futures import ThreadPoolExecutor
+    def process(q):
+        for attempt in range(3):
+            try:
+                return q, *fetch(q)
+            except Exception as e:
+                print(q, repr(e))
+                if attempt == 2 or isinstance(e, (ValueError, zipfile.BadZipFile)):
+                    return q, 0, repr(e)
+                time.sleep(4)
+    quarters = [f'{i//4}S{i%4+1}' for i in range(404,464)]
+    with ThreadPoolExecutor(3) as pool:
+        results = list(pool.map(process, quarters))
+    with (out/'summary.csv').open('w', newline='') as f:
+        csv.writer(f).writerows([['season','rows','sha256_or_error'], *results])
+    seen = {}
+    for q,n,h in results:
+        if n and h in seen:
+            raise ValueError((q,seen[h]))
+        seen[h] = q
+    print('TOTAL', sum(n for q,n,h in results))
+    if any(not n for q,n,h in results if '101S3' <= q <= '115S3'):
+        sys.exit(1)
