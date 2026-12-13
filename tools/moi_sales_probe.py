@@ -9,9 +9,17 @@ def fetch(q):
         url = f"https://plvr.land.moi.gov.tw/DownloadHistory?fileName={q}&type=history"
     with urllib.request.urlopen(url, timeout=90) as response:
         data = response.read()
-    print(q, len(data), data[:4], flush=True)
+    if q == '20261211' and not data.startswith(b'PK'):
+        with urllib.request.urlopen('https://plvr.land.moi.gov.tw/Download?fileName=lvr_landcsv.zip&type=zip', timeout=90) as response:
+            data = response.read()
+        digest = hashlib.sha256(data).hexdigest()
+        print('CURRENT', digest)
+        if digest != 'bb915bf39a42644bd50c4475757eb99a328248775ec3790619fbce0be56945f7':
+            raise ValueError('unverified current edition')
     with zipfile.ZipFile(io.BytesIO(data)) as z:
-        print(q, [x for x in z.namelist() if "f_lvr_land_a" in x.lower()][:6])
+        if q in ('101S1','101S2') and not any(s.lower().endswith('f_lvr_land_a.csv') for s in z.namelist()):
+            print(q, 'No New Taipei file', z.namelist()[:10])
+            return 0, 'no_city_file'
         name, = [s for s in z.namelist() if s.split('/')[-1].lower() == 'f_lvr_land_a.csv']
         raw = z.read(name)
     try:
@@ -41,7 +49,7 @@ if __name__ == '__main__':
                 if attempt == 2 or isinstance(e, (ValueError, zipfile.BadZipFile)):
                     return q, 0, repr(e)
                 time.sleep(4)
-    quarters = [f'{i//4}S{i%4+1}' for i in range(404,407)]
+    quarters = [f'{i//4}S{i%4+1}' for i in range(404,463)]
     quarters += [f"2026{m}{d}" for m in (10,11,12) for d in ("01","11","21") if (m,d)<=(12,"11")]
     with ThreadPoolExecutor(3) as pool:
         results = list(pool.map(process, quarters))
@@ -52,6 +60,26 @@ if __name__ == '__main__':
         if n and h in seen:
             raise ValueError((q,seen[h]))
         seen[h] = q
+    fields = []
+    records = []
+    ids = set()
+    for q,n,h in results:
+        if not n:
+            continue
+        with (out/(q+'.csv')).open(encoding='utf-8-sig', newline='') as f:
+            reader = csv.DictReader(f)
+            for field in reader.fieldnames:
+                if field not in fields:
+                    fields.append(field)
+            for row in reader:
+                records.append(dict(row,公布期別=q))
+                if row.get('編號'):
+                    ids.add(row['編號'])
+    print('UNIQUE IDS',len(ids),'ROWS',len(records))
+    with (out/'banqiao_sales.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        writer = csv.DictWriter(f, ['公布期別']+fields)
+        writer.writeheader()
+        writer.writerows(records)
     print('TOTAL', sum(n for q,n,h in results))
-    if any(not n for q,n,h in results if q > '101S3' or len(h)!=64):
+    if any(not n for q,n,h in results if q > '101S3' or (len(h)!=64 and h!='no_city_file')):
         sys.exit(1)
