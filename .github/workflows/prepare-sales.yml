@@ -1,0 +1,45 @@
+name: Prepare validated Banqiao import
+on:
+  push:
+    branches: ['test/banqiao-moisales-112s1']
+    paths: ['.github/workflows/prepare-sales.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49142538916
+          name: banqiao-sales
+          path: source
+      - run: |
+          python3 - <<'PY'
+          import csv,json,hashlib
+          with open('source/banqiao_sales.csv',encoding='utf-8-sig',newline='') as f:
+              reader=csv.reader(f)
+              head=next(reader)
+              rows=list(reader)
+          print(head)
+          assert len(rows)==84592 and all(len(r)==len(head) for r in rows)
+          rows.sort(key=lambda r:r[0]!='112S1')
+          assert sum(r[0]=='112S1' for r in rows)==1577
+          with open('data.ndjson','wb') as f:
+              for r in rows:
+                  f.write((json.dumps(r,ensure_ascii=False,separators=(',',':'))+'\n').encode())
+          b=open('data.ndjson','rb').read()
+          print('PAYLOAD',len(b),hashlib.sha256(b).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sales-transfer
+          path: data.ndjson
+          compression-level: 0
+          retention-days: 1
