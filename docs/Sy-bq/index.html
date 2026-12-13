@@ -126,6 +126,7 @@ main{width:min(1180px,calc(100% - 24px));margin:auto;padding:22px 0 60px}
 .summary{margin-top:13px;color:var(--muted);font-size:13px}.district-summary{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.district-chip{border:1px solid #e3ca73;background:#fff4c8;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:850;color:var(--green)}.district-chip.primary{background:#dcefe7;border-color:#b9d8ca}.list{margin-top:12px}.group{border:1px solid var(--line);border-radius:18px;background:#fff;margin:10px 0;overflow:hidden}.group>summary{list-style:none;cursor:pointer;padding:14px 16px;background:#fff4c8;display:flex;justify-content:space-between;gap:10px;font-weight:900;color:var(--green)}.group>summary::-webkit-details-marker{display:none}.group.new-group{border-color:#a8d7c3}.group.new-group>summary{background:#dff3e9;color:#176347}.group.removed-group{border-color:#e6a8ae}.group.removed-group>summary{background:#fbe1e3;color:#9c2833}.items{padding:0 14px}
 .item{padding:15px 0;border-bottom:1px solid #eee3bd}.item:last-child{border-bottom:0}.item-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.title{font-weight:900;color:var(--green);text-decoration:none;line-height:1.5}.price{font-size:20px;font-weight:950;color:#a52d39;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:7px 10px;margin-top:8px;color:#665f54;font-size:13px}.listing-details>div{display:block;min-width:0}.listing-details>div+div,.listing-details>div+span{margin-top:7px}.listing-details>span{display:block}.pill{display:inline-block;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:850}.store{background:#dcefe7;color:#14503c}.id{background:#fff0bd;color:#755600}.comm{background:var(--blue);color:#35577d}.empty{padding:28px;text-align:center;color:var(--muted)}.error{background:#f7dadd;color:#972a35;padding:12px 14px;border-radius:14px;margin-top:12px}
 @media(max-width:900px){.store-grid{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){main{width:min(100% - 14px,1180px)}.hero{padding:22px 18px}.inside{padding:15px}.filters{grid-template-columns:1fr}.store-grid{grid-template-columns:1fr 1fr}.item-head{display:block}.price{margin-top:6px}.section-title-row{align-items:flex-start}.updated-top{width:100%;margin-top:-4px}}
+.door-wrap{margin-top:10px}.door-btn,.door-form button,.door-auth button{border:1px solid #a8d7c3;background:#e4f3eb;color:#14503c;border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;font-weight:850;cursor:pointer}.door-box{margin-top:8px;padding:12px;background:#f7faf7;border:1px solid #c8dfd1;border-radius:10px;font-size:13px;color:#304c3f}.door-form{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:9px 0}.door-form label{font-size:12px;display:flex;flex-direction:column;gap:3px}.door-form .door-check{flex-direction:row;align-items:center}.door-form input[type=number]{width:102px;max-width:100%;padding:6px;border:1px solid #c8dfd1;border-radius:6px}.door-result>div{padding:7px 0;border-top:1px solid #d7e4dc}.door-result small{display:block;line-height:1.6;color:#56695c}.door-auth{width:min(400px,calc(100% - 32px));border:1px solid #c8dfd1;border-radius:14px;padding:20px;color:#193d30;background:#fff}.door-auth::backdrop{background:#0007}.door-auth form{display:grid;gap:10px}.door-auth input{padding:10px;border:1px solid #b9cfc3;border-radius:7px;width:100%;box-sizing:border-box}.door-auth p{font-size:13px;margin:0}.door-error{color:#a52d39}
 </style>
 </head>
 <body>
@@ -157,6 +158,77 @@ main{width:min(1180px,calc(100% - 24px));margin:auto;padding:22px 0 60px}
 </div></section>
 </main>
 <script>
+(()=>{
+'use strict';
+const BASE='https://ebamqlnchakpwyuxzmnk.supabase.co',KEY='sb_publishable_38LhI3s8eZNKkfMz4ID98A_JgR2SpJR';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let session=null,loginPending=null;
+function roadOf(a){
+ a=String(a||'').normalize('NFKC').replace(/\s/g,'');
+ if(!/^(?:新北市)?板橋區/.test(a))return '';
+ return a.replace(/^(?:新北市)?板橋區/,'').match(/^(.+?(?:大道|路|街)(?:[一二三四五六七八九十0-9]+段)?(?:[0-9]+巷)?(?:[0-9]+弄)?)/)?.[1]||'';
+}
+window.doorHtml=x=>{
+ const road=roadOf(x.address),total=Number(x.areaBuilding);
+ if(!road||!Number.isFinite(total)||total<=0)return '';
+ const floor=v=>/^\d+(?:樓|層)?$/.test(String(v||''))?String(v):'';
+ return '<div class="door-wrap" data-road="'+esc(road)+'" data-total="'+esc(total)+'" data-floor="'+esc(floor(x.floor))+'" data-height="'+esc(floor(x.totalfloor))+'"><button type="button" class="door-btn" aria-expanded="false">比對可能門牌</button><div class="door-box" hidden><div>板橋區 '+esc(road)+'｜總坪 '+esc(total)+' 坪</div><form class="door-form"><label>主建物（選填）<input name="main" type="number" min="0.01" max="10000" step="0.01" placeholder="坪"></label><label>附屬建物（選填）<input name="aux" type="number" min="0.01" max="10000" step="0.01" placeholder="坪"></label><label class="door-check"><input type="checkbox" name="net">坪數不含車位</label><button type="submit">重新比對</button></form><div class="door-result" role="status" aria-live="polite"></div></div></div>';
+};
+function token(){
+ if(session&&session.until>Date.now()+30000)return Promise.resolve(session.token);
+ if(loginPending)return loginPending;
+ loginPending=new Promise(resolve=>{
+  const d=document.createElement('dialog');d.className='door-auth';d.innerHTML='<form><strong>門牌資料庫登入</strong><p>使用已授權的 Supabase 帳號；密碼不會儲存於網站。</p><label>電子郵件<input name="email" type="email" autocomplete="username" required></label><label>密碼<input name="password" type="password" autocomplete="current-password" required></label><p role="alert" class="door-error"></p><div><button type="button" class="door-cancel">取消</button> <button type="submit">登入</button></div></form>';
+  document.body.append(d);const form=d.querySelector('form'),submit=form.querySelector('[type=submit]');let done=false;
+  const finish=t=>{if(done)return;done=true;form.elements.password.value='';d.close();d.remove();resolve(t)};
+  d.addEventListener('cancel',e=>{e.preventDefault();finish(null)});
+  d.querySelector('.door-cancel').onclick=()=>finish(null);
+  form.onsubmit=async e=>{
+   e.preventDefault();submit.disabled=true;const error=d.querySelector('.door-error');error.textContent='';
+   try{
+    const res=await fetch(BASE+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:form.elements.email.value.trim(),password:form.elements.password.value}),cache:'no-store'});
+    const data=await res.json();if(!res.ok||!data.access_token)throw Error('登入失敗，請確認資料庫帳號與密碼。');
+    if(done)return;session={token:data.access_token,until:Date.now()+Number(data.expires_in||3600)*1000};finish(session.token);
+   }catch(e){if(!done)error.textContent=e.message==='Failed to fetch'?'無法連線資料庫。':e.message;}
+   finally{submit.disabled=false;form.elements.password.value=''}
+  };d.showModal();
+ }).finally(()=>{loginPending=null});
+ return loginPending;
+}
+async function run(w){
+ const form=w.querySelector('.door-form'),out=w.querySelector('.door-result'),b=form.querySelector('button');
+ if(b.disabled)return;b.disabled=true;out.textContent='比對中…';
+ try{
+  const t=await token();if(!t){out.textContent='尚未登入，可按重新比對。';return}
+  const opt=n=>form.elements[n].value===''?null:Number(form.elements[n].value);
+  const payload={p_road:w.dataset.road,p_total:Number(w.dataset.total),p_main:opt('main'),p_aux:opt('aux'),p_floor:w.dataset.floor||null,p_height:w.dataset.height||null,p_without_parking:form.elements.net.checked};
+  const res=await fetch(BASE+'/rest/v1/rpc/banqiao_sinyi_door_lookup',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
+  if(res.status===401){session=null;throw Error('登入失效，請重新比對。')}
+  if(res.status===403)throw Error('此帳號尚未取得板橋門牌查詢授權。');
+  if(!res.ok)throw Error('資料庫查詢失敗（HTTP '+res.status+'）。');
+  const rows=await res.json();if(!Array.isArray(rows))throw Error('資料庫結果格式異常。');
+  out.textContent=rows.length?'候選 '+rows.length+' 筆（最多顯示 20 筆；非確認門牌）':'無符合歷史成交門牌，不代表物件不存在。';
+  const close=v=>v!=null&&Number(v)<=0.050001;
+  const ok=x=>x.floor_match!==false&&x.height_match!==false&&(x.main_gap==null||close(x.main_gap))&&(x.accessory_gap==null||close(x.accessory_gap));
+  const strong=rows.filter(x=>close(x.total_gap)&&ok(x));
+  for(const x of rows){
+   const div=document.createElement('div'),title=document.createElement('b'),small=document.createElement('small');
+   const rank=close(x.total_gap)&&ok(x)?(rows.length<20&&strong.length===1&&x.floor_match===true&&x.height_match===true&&(close(x.main_gap)||close(x.accessory_gap))?'較高':'中'):'低';
+   title.textContent=x.candidate+'｜可信程度：'+rank;
+   const notes=[x.stage,'總坪差 '+Number(x.total_gap).toFixed(2)+' 坪'];
+   if(x.main_gap!=null)notes.push('主建物差 '+Number(x.main_gap).toFixed(2)+' 坪');
+   if(x.accessory_gap!=null)notes.push('附屬建物差 '+Number(x.accessory_gap).toFixed(2)+' 坪');
+   if(payload.p_floor)notes.push(x.floor_match===true?'樓層符合':x.floor_match===false?'樓層不同':'樓層待查');
+   if(payload.p_height)notes.push(x.height_match===true?'總樓層符合':x.height_match===false?'總樓層不同':'總樓層待查');
+   if(x.deal_date)notes.push('歷史成交 '+x.deal_date);
+   small.textContent=notes.filter(Boolean).join(' · ');div.append(title,small);out.append(div);
+  }
+ }catch(e){out.textContent=e.message||'比對失敗。'}finally{b.disabled=false}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.door-btn');if(!b)return;const w=b.closest('.door-wrap'),box=w.querySelector('.door-box');box.hidden=!box.hidden;b.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden&&!w.querySelector('.door-result').textContent)run(w)});
+document.addEventListener('submit',e=>{if(!e.target.matches('.door-form'))return;e.preventDefault();run(e.target.closest('.door-wrap'))});
+window.addEventListener('pagehide',()=>{session=null});
+})();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>v==null?'—':Number(v).toLocaleString('zh-TW')+' 萬';
 const area=v=>v==null?'—':Number(v).toLocaleString('zh-TW')+' 坪';
@@ -189,7 +261,7 @@ function itemHtml(x){
   '<div class="meta"><span class="pill store">'+esc(x.storeName)+'</span><span class="pill id">'+esc(x.houseNo)+'</span>'+
   (x.community?'<span class="pill comm">'+esc(x.community)+'</span>':'')+
   '<span>'+area(x.areaBuilding)+'</span><span>'+esc(x.layout||'格局未取得')+'</span><span>'+esc(floor(x))+'</span><span>'+esc(x.age||'屋齡未取得')+'</span></div>'+
-  '<div class="meta listing-details" style="display:block"><div>'+esc(x.address||'地址未取得')+'</div>'+(x.firstDisplay?'<div class="original-listed">原始上架：'+esc(String(x.firstDisplay).replace(/-/g,'/'))+'</div>':'')+'</div></article>';
+  '<div class="meta listing-details" style="display:block"><div>'+esc(x.address||'地址未取得')+'</div>'+(x.firstDisplay?'<div class="original-listed">原始上架：'+esc(String(x.firstDisplay).replace(/-/g,'/'))+'</div>':'')+'</div>'+doorHtml(x)+'</article>';
 }
 
 function newItemHtml(x){
@@ -197,7 +269,7 @@ function newItemHtml(x){
   '<div class="meta"><span class="pill store">'+esc(x.storeName)+'</span><span class="pill id">'+esc(x.houseNo)+'</span>'+
   (x.community?'<span class="pill comm">'+esc(x.community)+'</span>':'')+
   '<span>'+area(x.areaBuilding)+'</span><span>'+esc(x.layout||'格局未取得')+'</span><span>'+esc(floor(x))+'</span><span>'+esc(x.age||'屋齡未取得')+'</span></div>'+
-  '<div class="meta listing-details" style="display:block"><div>'+esc(x.address||'地址未取得')+'</div>'+(x.firstDisplay?'<div class="original-listed">原始上架：'+esc(String(x.firstDisplay).replace(/-/g,'/'))+'</div>':'')+'<span style="color:#19724f;font-weight:900">偵測新上架：'+(x.newAt?new Date(x.newAt).toLocaleString('zh-TW',{hour12:false}):'—')+'</span></div></article>';
+  '<div class="meta listing-details" style="display:block"><div>'+esc(x.address||'地址未取得')+'</div>'+(x.firstDisplay?'<div class="original-listed">原始上架：'+esc(String(x.firstDisplay).replace(/-/g,'/'))+'</div>':'')+'<span style="color:#19724f;font-weight:900">偵測新上架：'+(x.newAt?new Date(x.newAt).toLocaleString('zh-TW',{hour12:false}):'—')+'</span></div>'+doorHtml(x)+'</article>';
 }
 
 function removedItemHtml(x){
@@ -205,7 +277,7 @@ function removedItemHtml(x){
   '<div class="meta"><span class="pill store">'+esc(x.storeName)+'</span><span class="pill id">'+esc(x.houseNo)+'</span>'+
   (x.community?'<span class="pill comm">'+esc(x.community)+'</span>':'')+
   '<span>'+area(x.areaBuilding)+'</span><span>'+esc(x.layout||'格局未取得')+'</span><span>'+esc(floor(x))+'</span><span>'+esc(x.age||'屋齡未取得')+'</span></div>'+
-  '<div class="meta listing-details" style="display:block"><div>'+esc(x.address||'地址未取得')+'</div>'+(x.firstDisplay?'<div class="original-listed">原始上架：'+esc(String(x.firstDisplay).replace(/-/g,'/'))+'</div>':'')+'<span style="color:#a52d39;font-weight:900">下架：'+(x.removedAt?new Date(x.removedAt).toLocaleString('zh-TW',{hour12:false}):'—')+'</span></div></article>';
+  '<div class="meta listing-details" style="display:block"><div>'+esc(x.address||'地址未取得')+'</div>'+(x.firstDisplay?'<div class="original-listed">原始上架：'+esc(String(x.firstDisplay).replace(/-/g,'/'))+'</div>':'')+'<span style="color:#a52d39;font-weight:900">下架：'+(x.removedAt?new Date(x.removedAt).toLocaleString('zh-TW',{hour12:false}):'—')+'</span></div>'+doorHtml(x)+'</article>';
 }
 
 function render(){
