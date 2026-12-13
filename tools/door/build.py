@@ -18,7 +18,12 @@ with source.open(encoding="utf-8-sig", newline="") as f:
                      park,"車位" in r["交易標的"] or bool(park),r["交易年月日"],r["總價元"],
                      r["建築完成年月"],r["編號"],r["建物型態"],r["公布期別"]])
 assert len(ids)==84592 and len(rows)==74908
-payload = base64.b64encode(gzip.compress(json.dumps(rows,ensure_ascii=False,separators=(",",":")).encode(),mtime=0)).decode()
+feeds=[]
+for p in ['591-preview/snapshot','preview/sinyi-source','preview/rakuya-seven-roads','preview/houseprice-seven-roads']:
+    f=json.loads((P('docs')/(p+'.json')).read_text(encoding='utf-8-sig'))
+    keys='houseId listingId road address title name structuredCommunity sinyiCommName communityName url price areaBuilding size mainArea attachedArea floorNumber floor structuredFloor totalFloor structuredTotalFloor hasParkingLot sourceParkingFlag parkingLotArea sourcePublishedAt postTime sourcePublishedDate active sinyiIsOff'.split()
+    feeds.append(dict(updatedAt=f['updatedAt'],listings=[{k:v for k,v in x.items() if k in keys} for x in f['listings']]))
+payload = base64.b64encode(gzip.compress(json.dumps([rows,feeds],ensure_ascii=False,separators=(",",":")).encode(),mtime=0)).decode()
 page = P(__file__).with_name("lookup.html").read_text(encoding="utf-8")
 assert page.count("__DATA__")==1
 P("banqiao.html").write_text(page.replace("__DATA__",payload),encoding="utf-8")
