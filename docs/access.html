@@ -94,6 +94,33 @@ button:disabled{opacity:.65;cursor:wait}
         pass.focus();
         return;
       }
+      // Only for the standalone Sinyi monitor: reuse a server-verified session
+      // if the original website password is also the authorized database password.
+      // A failed optional sign-in never prevents normal website access.
+      if (/^\/banqiao-house-monitor\/Sy-bq(?:\/|$)/.test(new URL(next, location.origin).pathname)) {
+        try {
+          const key = 'bqm-sinyi-scoped-session-v1';
+          const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+          if (!saved || typeof saved.token !== 'string' || Number(saved.until) <= Date.now() + 30000) {
+            const ctrl = new AbortController();
+            const timeout = setTimeout(() => ctrl.abort(), 4500);
+            try {
+              const res = await fetch('https://ebamqlnchakpwyuxzmnk.supabase.co/functions/v1/sinyi-door-session', {
+                method: 'POST',
+                headers: {apikey:'sb_publishable_38LhI3s8eZNKkfMz4ID98A_JgR2SpJR','Content-Type':'application/json'},
+                body: JSON.stringify({action:'login',password}),
+                cache:'no-store',signal:ctrl.signal
+              });
+              if (res.ok) {
+                const data = await res.json();
+                if (typeof data.session === 'string' && Number(data.expires) > Date.now()) {
+                  sessionStorage.setItem(key, JSON.stringify({token:data.session,until:Number(data.expires)}));
+                }
+              }
+            } finally { clearTimeout(timeout); }
+          }
+        } catch (_) { /* keep original website sign-in independent */ }
+      }
       try { sessionStorage.removeItem(LOCK_KEY); } catch (_) {}
       sessionStorage.setItem(GRANT_KEY, JSON.stringify({
         hash: AUTH_HASH,
