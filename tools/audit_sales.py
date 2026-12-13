@@ -118,7 +118,7 @@ for y,batch in batches.items():
         if not m:why.append('僅市府')
         else:
             if field(row[7])!=field(m['交易年月日']):why.append('日期')
-            if num(row[21])!=num(m['總價元']):why.append('總價')
+            if num(norm(row[21]).replace(',',''))!=num(m['總價元']):why.append('總價')
         c.update(why)
         if why:dif.append([y,k,row[2],row[7],row[21],'/'.join(why),m and m['交易年月日'],m and m['總價元']])
     stats.append([y,len(batch),len(seen),len(seen&ids.keys()),c['僅市府'],c['日期'],c['總價']])
@@ -128,3 +128,9 @@ print('MISSING',C(year(ids[k]['公布期別']) for k in ids.keys()-city.keys()))
 save('city_stats',['市府年度(115為現行檔)','列數','不同編號','內政部匹配','僅市府','日期異','總價異'],stats)
 save('city_diff',['市府資料集','編號','位置','市府日期','市府總價','差異','內政部日期','內政部總價'],dif)
 save('moi_only',['編號','公布期別','交易日期','總價'],[[k,ids[k]['公布期別'],ids[k]['交易年月日'],ids[k]['總價元']] for k in sorted(ids.keys()-city.keys())])
+
+print('PRICES',[x[3:] for x in dif if x[0]==110 and x[5]=='總價'][:10])
+print('REST',[x[3:] for x in dif if x[0]!=110 and x[5]!='僅市府'][:12])
+print('103GAP',C(ids[k]['公布期別'] for k in ids.keys()-city.keys() if ids[k]['公布期別'].startswith('103')))
+print('BYQ',C(ids[k]['公布期別'] for k in ids.keys()-city.keys()))
+print('REPEAT',C((y,len(batch)-len({norm(r[27]) for r in batch}),len(batch)-len({tuple(r) for r in batch})) for y,batch in batches.items() if y in (103,115)))
