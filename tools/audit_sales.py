@@ -82,30 +82,49 @@ print('TARGET',C(r['交易標的'] for r in rows))
 print('SPECIAL', [x for x in issues if x[-1] not in ('建物單價缺或非正','含建物未見號')])
 print('ADDR', [x[3] for x in issues if '未見號' in x[-1]])
 save('annual',['民國年','公布筆數','交易筆數'],[[y,pub[y],tr[y]] for y in range(96,116)]+[['日期無效',0,flags['日期無效']]])
+def get(path):
+    return json.load(urllib.request.urlopen('https://data.ntpc.gov.tw'+path,timeout=60))
+sources={110: '54106a91-711a-435f-aa74-600c904ff629', 115: 'd40e091a-0b82-4755-8e9a-534365254501', 102: '9fbfe5c2-eba6-4ee7-9341-d7b84f95ea1a', 103: '3dd85bcf-6067-4a4c-b30c-c0b04369ce4e', 104: 'd3016401-8548-46c7-a7bd-98a5636b3f9c', 105: '323c9cc6-33aa-4385-aeb8-4a900ba88984', 106: 'a04104e0-9887-418c-b683-c1ac3398f20f', 107: '2b2208c9-e2de-4b2b-8c7e-c69459af14be', 108: 'db45a0ca-c407-4618-8791-8dcb4984b492', 109: '6ff1a0b1-18e3-4b26-9aa6-e5767103cb9d', 111: '19c71481-c090-4c29-8424-10228bf1e5fd'}
+sources[101]='662f54a2-53a5-4406-b684-348ac9154511'
+import io
 from concurrent.futures import ThreadPoolExecutor
-import zipfile,io,xml.etree.ElementTree as ET
-def xmlcheck(q):
-    if 'S' in q:
-        url=f'https://plvr.land.moi.gov.tw/DownloadSeason?fileName=lvr_landxml.zip&season={q}&type=zip'
-    elif q=='20261211':
-        url='https://plvr.land.moi.gov.tw/Download?fileName=lvr_landxml.zip&type=zip'
-    else:
-        url=f'https://plvr.land.moi.gov.tw/DownloadHistory?fileName={q}&type=history'
-    for i in range(2):
+def fetchcity(pair):
+    y,uid=pair
+    for trial in range(3):
         try:
-            data=urllib.request.urlopen(url,timeout=90).read()
-            z=zipfile.ZipFile(io.BytesIO(data))
-            rawxml=z.read(next(s for s in z.namelist() if s.lower().endswith('f_lvr_land_a.xml')))
-            root=ET.fromstring(rawxml)
-            if q in ('101S4','112S1','20261211'): print('STRUCT',q,str(ET.tostring(root[0],encoding='unicode'))[:250])
-            group=[e for e in root if '板橋區' in [t.text for t in e] or '板橋區' in e.attrib.values()]
-            keys=C(r['編號'] for r in rows if r['公布期別']==q)
-            check=C(s for e in group for s in [t.text for t in e]+list(e.attrib.values()) if s in keys)
-            return q,len(keys),len(group),sum((keys-check).values()),keys==check and len(group)==len(keys)
-        except Exception as e:
-            print('XMLERR',q,repr(e))
-    return q,0,0,0,False
+            buf=urllib.request.urlopen(f'https://data.ntpc.gov.tw/api/datasets/{uid}/csv/file',timeout=70).read()
+            data=csv.reader(io.StringIO(buf.decode('utf-8-sig')))
+            h=next(data)
+            print('HEADER',y,len(h),h[:1],h[7:8],h[21:22],h[27:28])
+            return y,[row for row in data if len(row)>=28 and norm(row[0])=='板橋區']
+        except Exception as e: print('ERROR',y,repr(e))
+    return y,[]
 with ThreadPoolExecutor(3) as pool:
-    xmlresults=list(pool.map(xmlcheck,sorted(set(r['公布期別'] for r in rows))))
-print('XML',len(xmlresults),[i for i in xmlresults if not i[-1]][:10])
-save('xml',['公布期','CSV筆數','XML筆數','CSV未匹配','一致'],xmlresults)
+    batches=dict(pool.map(fetchcity,sorted(sources.items())))
+def field(x):return re.sub('[^0-9]','',norm(x)).lstrip('0')
+city={}
+dif=[]
+stats=[]
+for y,batch in batches.items():
+    seen=set()
+    c=C()
+    for row in batch:
+        k=norm(row[27])
+        if not k or k in seen:continue
+        seen.add(k)
+        city[k]=y
+        m=ids.get(k)
+        why=[]
+        if not m:why.append('僅市府')
+        else:
+            if field(row[7])!=field(m['交易年月日']):why.append('日期')
+            if num(row[21])!=num(m['總價元']):why.append('總價')
+        c.update(why)
+        if why:dif.append([y,k,row[2],row[7],row[21],'/'.join(why),m and m['交易年月日'],m and m['總價元']])
+    stats.append([y,len(batch),len(seen),len(seen&ids.keys()),c['僅市府'],c['日期'],c['總價']])
+print('STATS',stats)
+print('CHECK',len(city),len(city.keys()&ids.keys()),C(x[5] for x in dif),dif[:2])
+print('MISSING',C(year(ids[k]['公布期別']) for k in ids.keys()-city.keys()))
+save('city_stats',['市府年度(115為現行檔)','列數','不同編號','內政部匹配','僅市府','日期異','總價異'],stats)
+save('city_diff',['市府資料集','編號','位置','市府日期','市府總價','差異','內政部日期','內政部總價'],dif)
+save('moi_only',['編號','公布期別','交易日期','總價'],[[k,ids[k]['公布期別'],ids[k]['交易年月日'],ids[k]['總價元']] for k in sorted(ids.keys()-city.keys())])
