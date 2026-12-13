@@ -18,7 +18,7 @@
   const GRACE_KEY = 'bqm-access-grace-v6';
   const GRACE_MS = 3 * 60 * 1000;
   const BASE = '/banqiao-house-monitor/';
-  const LOGIN = BASE + 'access.html?v=20261214-sinyi';
+  const LOGIN = BASE + 'access.html?v=20261214-sinyi-v2';
   const shield = document.getElementById('bqm-auth-shield');
 
   if (['127.0.0.1','localhost','::1'].includes(location.hostname)) {
@@ -163,7 +163,7 @@ main{width:min(1180px,calc(100% - 24px));margin:auto;padding:22px 0 60px}
 'use strict';
 const BASE='https://ebamqlnchakpwyuxzmnk.supabase.co',KEY='sb_publishable_38LhI3s8eZNKkfMz4ID98A_JgR2SpJR';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SESSION_KEY='bqm-sinyi-scoped-session-v1';
+const SESSION_KEY='bqm-sinyi-scoped-session-v2';
 let session=null,loginPending=null;
 try{const saved=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');if(saved&&typeof saved.token==='string'&&Number(saved.until)>Date.now()+30000)session=saved;else sessionStorage.removeItem(SESSION_KEY)}catch{}
 function clearSession(){session=null;try{sessionStorage.removeItem(SESSION_KEY)}catch{}}
@@ -181,35 +181,24 @@ window.doorHtml=x=>{
  return '<div class="door-wrap" data-road="'+esc(road)+'" data-total="'+esc(total)+'" data-floor="'+esc(floor(x.floor))+'" data-height="'+esc(floor(x.totalfloor))+'"><button type="button" class="door-btn" aria-expanded="false">比對可能門牌</button><div class="door-box" hidden><div>板橋區 '+esc(road)+'｜總坪 '+esc(total)+' 坪</div><form class="door-form"><label>主建物（選填）<input name="main" type="number" min="0.01" max="10000" step="0.01" placeholder="坪"></label><label>附屬建物（選填）<input name="aux" type="number" min="0.01" max="10000" step="0.01" placeholder="坪"></label><label class="door-check"><input type="checkbox" name="net">坪數不含車位</label><button type="submit">重新比對</button></form><div class="door-result" role="status" aria-live="polite"></div></div></div>';
 };
 function token(){
- if(session&&session.until>Date.now()+30000)return Promise.resolve(session.token);
- if(loginPending)return loginPending;
- loginPending=new Promise(resolve=>{
-  const d=document.createElement('dialog');d.className='door-auth';d.innerHTML='<form><strong>門牌查詢驗證</strong><p>原網站登入已完成。若資料庫密碼不同，首次查詢需輸入資料庫密碼；帳號已預設。</p><label>密碼<input name="password" type="password" autocomplete="current-password" required></label><p role="alert" class="door-error"></p><div><button type="button" class="door-cancel">取消</button> <button type="submit">登入</button></div></form>';
-  document.body.append(d);const form=d.querySelector('form'),submit=form.querySelector('[type=submit]');let done=false;
-  const finish=t=>{if(done)return;done=true;form.elements.password.value='';d.close();d.remove();resolve(t)};
-  d.addEventListener('cancel',e=>{e.preventDefault();finish(null)});
-  d.querySelector('.door-cancel').onclick=()=>finish(null);
-  form.onsubmit=async e=>{
-   e.preventDefault();submit.disabled=true;const error=d.querySelector('.door-error');error.textContent='';
-   try{
-    const res=await doorRequest({action:'login',password:form.elements.password.value});
-    const data=await res.json();if(!res.ok||!data.session)throw Error(res.status===429?'嘗試次數過多，請稍後再試。':'登入失敗，請確認資料庫帳號密碼。');
-    if(done)return;saveSession(data);finish(session.token);
-   }catch(e){if(!done)error.textContent=e.message==='Failed to fetch'?'無法連線資料庫。':e.message;}
-   finally{submit.disabled=false;form.elements.password.value=''}
-  };d.showModal();
- }).finally(()=>{loginPending=null});
- return loginPending;
+ return session&&session.until>Date.now()+30000 ? session.token : null;
+}
+function showOriginalLogin(out){
+ out.textContent='請由原網站登入頁更新授權，之後即可直接查詢。';
+ const a=document.createElement('a');
+ a.textContent='原網站登入';
+ a.href='/banqiao-house-monitor/access.html?v=20261214-sinyi-v2&next='+encodeURIComponent(location.pathname+location.search+location.hash);
+ a.style.display='block';a.style.marginTop='8px';out.append(a);
 }
 async function run(w){
  const form=w.querySelector('.door-form'),out=w.querySelector('.door-result'),b=form.querySelector('button');
  if(b.disabled)return;b.disabled=true;out.textContent='比對中…';
  try{
-  const t=await token();if(!t){out.textContent='尚未登入，可按重新比對。';return}
+  const t=await token();if(!t){showOriginalLogin(out);return}
   const opt=n=>form.elements[n].value===''?null:Number(form.elements[n].value);
   const payload={p_road:w.dataset.road,p_total:Number(w.dataset.total),p_main:opt('main'),p_aux:opt('aux'),p_floor:w.dataset.floor||null,p_height:w.dataset.height||null,p_without_parking:form.elements.net.checked};
   const res=await doorRequest({action:'query',session:t,payload});
-  if(res.status===401){clearSession();throw Error('登入失效，請重新比對。')}
+  if(res.status===401){clearSession();showOriginalLogin(out);return}
   if(res.status===403)throw Error('此帳號尚未取得板橋門牌查詢授權。');
   if(!res.ok)throw Error('資料庫查詢失敗（HTTP '+res.status+'）。');
   const rows=await res.json();if(!Array.isArray(rows))throw Error('資料庫結果格式異常。');
