@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>板橋｜同業門牌比對</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#172e30;font:15px/1.55 system-ui,sans-serif}header{background:#123c39;color:white;padding:22px max(4%,calc((100% - 1150px)/2))}main{max-width:1190px;padding:18px;margin:auto}h1,h2,h3,p{margin:0 0 8px}h1{font-size:25px}h2{font-size:20px}h3{font-size:16px}small,.sub{color:#526766;font-size:13px}header small{color:#bbe1d3}button,select,input{font:inherit;color:inherit;border:1px solid #c9d4d0;border-radius:8px;padding:10px;background:white;max-width:100%;min-width:0}button,summary{cursor:pointer}button:hover{border-color:#10705b}button.go{background:#087261;color:white;border:0;padding:11px 17px}#refresh{float:right}nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}#search{flex:1;min-width:160px}.grid{display:grid;grid-template-columns:36% 1fr;gap:18px}#list{max-height:73vh;overflow:auto}.card,article,aside{padding:16px;background:white;border-radius:12px;border:1px solid #dce2de;margin-bottom:9px}.card{display:block;width:100%;text-align:left}.active{border:2px solid #0d7763;background:#ecf8f3}.tag{font-size:12px;display:inline-block;padding:3px 8px;background:#e5f3ed;color:#076451;border-radius:6px}.warn{background:#fff1db;color:#87480c}b{font-weight:650}a{color:#006956}label{display:grid;gap:4px;font-size:13px}form{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}form label:first-child{grid-column:span 2}input{width:100%;font-size:16px}.stats{padding:12px;background:#e2efea;border-radius:10px;margin:10px 0}details{padding:9px 0;border-top:1px solid #e4e9e6}summary{font-weight:600}.right{float:right}#status{margin:5px 0}#back{display:none} @media(max-width:740px){.grid{display:block}#list{max-height:none}body.open #list,body.open nav,body:not(.open) aside{display:none}body.open #back{display:block;margin-bottom:12px}form{grid-template-columns:repeat(2,1fr)}header{padding:15px}main{padding:12px}h1{font-size:21px}.right{float:none;display:block}}
+</style>
+<header><button class="go" id="refresh" disabled>更新刊登</button><small>板橋區　／　七路段監控</small><h1>同業門牌比對</h1><small>實價登錄截至 115/12/11 · 74,908 筆含建物交易</small></header>
+<main><div id="status" class="sub">正在載入歷史成交資料…</div>
+<nav><input type="search" placeholder="搜尋案名、社區、巷弄或編號" id="search"><select id="platform"><option value="">全部平台</option></select><select id="road"><option value="">全部路段</option></select><select id="mode"><option value="">全部結果</option><option>有候選</option><option>僅有範圍</option><option>缺少線索</option></select></nav>
+<div class="grid"><section><div id="count"></div><div id="list"></div></section><aside id="detail"></aside></div><small>來源為內政部實價登錄及板橋監控公開刊登快照。每則廣告分開比對，可能重複刊登。結果僅供查證，未經人工確認。</small></main>
+<script>
+const el=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';'),fmt=n=>n==null?'—':Number(n).toFixed(2),num=s=>Number(String(s??'').replaceAll(',','').match(/[0-9]+(?:\.[0-9]+)?/)?.[0])||null;
+function cn(s){let d='零一二三四五六七八九';return s.includes('十')?(s[0]=='十'?1:d.indexOf(s[0]))*10+Math.max(0,d.indexOf(s.at(-1))):d.indexOf(s)}
+function norm(s){return String(s||'').normalize('NFKC').replace(/\s/g,'').replace(/^(新北市)?板橋區/,'').replace(/[一二三四五六七八九十]+(?=[段巷弄樓層])/g,cn).replaceAll('層','樓')}
+function fl(x){let m=norm(x).match(/^(\d+)(?:樓|F)?$/i);return m?+m[1]:null}
+function date(v){return /^\d{6,7}$/.test(v)?String(v).slice(0,-4)+'/'+v.slice(-4,-2)+'/'+v.slice(-2):'日期待查'}
+const sources=['591','信義房屋','樂屋網','5168'],paths=['591-preview/snapshot','preview/sinyi-source','preview/rakuya-seven-roads','preview/houseprice-seven-roads'];
+let feeds,rows=[],index=new Map,items=[],chosen;
+function listing(x,i){
+ let road=norm(x.road),addr=norm(x.address),lane=addr.startsWith(road)?addr.match(/^.*?(?:\d+巷(?:\d+弄)?|\d+弄)/)?.[0]:null;
+ let parts=String(x.floor||x.structuredFloor||'').split('/'),d=x.sourcePublishedAt||x.postTime||x.sourcePublishedDate;
+ let when=Number(d)>0?Number(d)*1000:Date.parse(d)||0;
+ return {source:sources[i],id:x.houseId||x.listingId,road,scope:lane||road,title:x.title||x.name,community:x.structuredCommunity||x.sinyiCommName||x.communityName||'',url:x.url,price:num(x.price),total:num(x.areaBuilding||x.size),main:num(x.mainArea),extra:num(x.attachedArea),floor:fl(x.floorNumber||parts[0]),height:fl(x.totalFloor||x.structuredTotalFloor||parts[1]),when,park:x.hasParkingLot||x.sourceParkingFlag||num(x.parkingLotArea),tol:0.05}
+}
+function match(q){
+ let scope=norm(q.scope),pool=index.get(q.road)||[],a=new Map,b=new Map,blocks=new Map;
+ if(!scope||!scope.startsWith(q.road)||!q.total)return {hits:[],areas:[],kind:'缺少線索'};
+ for(let r of pool){
+  if(!r.addr.startsWith(scope)||!r[1])continue;
+  let delta=Math.abs(r[1]-q.total),net=r[7]>0&&r[1]>r[7]?Math.abs(r[1]-r[7]-q.total):Infinity;
+  let deduct=net<delta&&!q.park, gap=deduct?net:delta,within=gap<=q.tol+1e-7;
+  let main=q.main&&r[2]>0?Math.abs(q.main-r[2])<=q.tol+1e-7:null;
+  if(!within&&main!==true)continue;
+  let why=[],missing=[],conflict=[];
+  function test(name,x,y){if(!x)return;if(!y)missing.push(name);else if(x===y)why.push(name);else conflict.push(name)}
+  test('總樓層',q.height,r.h);test('所在樓層',q.floor,r.f);
+  if(q.main)(main===null?missing:main?why:conflict).push('主建物');
+  if(q.extra){if(Math.abs(q.extra-r[3])<=q.tol)why.push('附屬');else if(Math.abs(q.extra-r[3]-r[4])<=q.tol)why.push('附屬含陽台');else (r[3]>0?conflict:missing).push('附屬')}
+  if(q.park&&!r[8])missing.push('車位口徑');
+  if(conflict.length){
+    if(within&&conflict.length===1&&conflict[0]==='所在樓層'&&q.height===r.h&&r.h&&r.addr.includes('巷')){let area=r.addr.split('巷')[0]+'巷';blocks.set(area,(blocks.get(area)||0)+1)}
+    continue
+  }
+  let map=within?a:b,score=why.length*3-missing.length-(deduct?1:0),old=map.get(r.addr);
+  if(!old||score>old.score||score===old.score&&gap<old.gap)map.set(r.addr,{r,why,missing,score,gap,deduct,within});
+ }
+ let hits=[...(a.size?a:b).values()].sort((x,y)=>y.score-x.score||x.gap-y.gap),areas=[...blocks.keys()];
+ return {hits,areas,kind:hits.length?'有候選':areas.length||scope.includes('巷')?'僅有範圍':'缺少線索'}
+}
+function render(){
+ let visible=items.filter(x=>(!el('platform').value||x.source===el('platform').value)&&(!el('road').value||x.road===el('road').value)&&(!el('mode').value||x.res.kind===el('mode').value)&&norm([x.title,x.scope,x.id,x.community].join(' ')).includes(norm(el('search').value)));
+ el('count').innerHTML='<p><b>'+visible.length+' 則刊登</b>　'+visible.filter(x=>x.res.hits.length).length+' 則有候選</p>';
+ el('list').innerHTML=visible.map(x=>'<button class="card" data-id="'+x.i+'"><span class="tag '+(x.res.hits.length?'':'warn')+'">'+(x.res.hits.length?x.res.hits.length+' 個候選':x.res.kind)+'</span> <small>'+esc(x.source)+' · '+(x.when?new Date(x.when).toLocaleDateString('zh-TW'):'刊登日未知')+'</small><h3>'+esc(x.title)+'</h3>'+esc(x.scope)+' · '+fmt(x.total)+' 坪 · '+(x.price||'—')+' 萬</button>').join('')||'沒有符合的刊登';
+ if(visible.length)select(visible[0],false);else el('detail').textContent='請放寬篩選條件';
+}
+function select(x,open=true){
+ chosen=x;document.querySelector('.active')?.classList.remove('active');document.querySelector('[data-id="'+x.i+'"]')?.classList.add('active');
+ if(open){document.body.classList.add('open');if(innerWidth<=740)scrollTo(0,0)}
+ let fields={scope:'路段或巷弄',total:'總坪數',main:'主建物坪數',extra:'附屬坪數',floor:'所在樓層',height:'總樓層',tol:'容許誤差（坪）'};
+ el('detail').innerHTML='<button id="back">← 返回刊登清單</button><small>'+esc(x.source)+' · '+esc(x.id)+'　'+esc(x.community)+'</small><h2>'+esc(x.title)+'</h2>'+(/^https:\/\//.test(x.url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">開啟原刊登 ↗</a>':'')+'　'+(x.park?'刊登含車位，優先核對總坪':'車位資訊依刊登為準')+
+ '<form id="edit">'+Object.entries(fields).map(([k,v])=>'<label>'+v+'<input name="'+k+'" '+(k==='scope'?'required':'type="number" min="0" step="any" '+(k==='tol'?'required max="1"':k==='total'?'required':''))+' value="'+esc(x[k]??'')+'"></label>').join('')+'<button class="go">重新比對</button></form><div id="result"></div>';
+ el('back').onclick=()=>document.body.classList.remove('open');
+ el('edit').onsubmit=e=>{e.preventDefault();let q={...x};for(let [k,v] of new FormData(e.target))q[k]=k==='scope'?v:v===''?null:+v;show(q,match(q))};show(x,x.res)
+}
+function show(q,res){
+ let h=res.hits;
+ el('result').innerHTML='<div class="stats"><b>'+h.length+' 個候選門牌</b>　'+(h.length?(h[0].within?'總坪符合':'僅主建物回查，總坪有落差'):'沒有足夠相符的歷史門牌')+'</div>'+
+ (q.scope.includes('巷')?'<p>刊登範圍 · '+esc(q.scope)+'</p>':'')+
+ (res.areas.length?'<p class="sub">同坪同總樓層、不同樓層的歷史線索（非確定範圍） · '+esc(res.areas.join('、'))+'</p>':'')+
+ (!h.length?'<p>可能從未交易、坪數口徑不同或條件不足。可補主建物坪數或檢查車位。</p>':'')+
+ h.map(({r,why,missing,deduct,within,gap},i)=>'<details '+(i<3?'open':'')+'><summary>'+esc(r.addr)+' <span class="tag '+(!within||why.length<2?'warn':'')+'">'+(within?(deduct?'扣車位':'總坪')+'差 '+fmt(gap)+' 坪':'主建物回查')+'</span></summary><p>'+esc(why.length?why.join('、')+'相符':'尚無其他條件佐證')+(missing.length?' · 待查 '+esc(missing.join('、')):'')+'</p><p>總坪 '+fmt(r[1])+'　主建物 '+fmt(r[2])+'　附屬 '+fmt(r[3])+'　陽台 '+fmt(r[4])+'　車位 '+fmt(r[7])+'</p><p>'+esc(r[5]||'未知')+' / '+esc(r[6]||'未知')+' · '+esc(date(r[9]))+' 成交 · '+(Number(r[10])>0?Number(r[10])/10000+' 萬':'價格待查')+'</p><small>原始門牌 '+esc(r[0])+'<br>交易編號 '+esc(r[12])+'</small></details>').join('')+
+ '<p class="sub">先查同路段總坪，再核對有填寫的欄位。缺值不算相符，附屬可含陽台。樓層不同不列門牌。無合適總坪才用主建物回查。單一候選仍需核對。</p>'
+}
+function loadAll(){
+ items=feeds.flatMap((feed,i)=>feed.listings.filter(x=>x.active!==false&&!x.sinyiIsOff).map(x=>listing(x,i))).sort((a,b)=>b.when-a.when);
+ items.forEach((x,i)=>{x.i=i;x.res=match(x)});
+ el('status').textContent=feeds.map((x,i)=>sources[i]+' '+new Date(x.updatedAt).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Taipei'})).join('　');
+ render()
+}
+async function refresh(){
+ el('refresh').disabled=true;el('status').textContent='更新公開刊登中…';
+ let failed=[];
+ await Promise.all(paths.map(async(p,i)=>{try{
+ let response=await fetch('https://volcanofir.github.io/banqiao-house-monitor/'+p+'.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
+ if(!response.ok)throw Error();let v=await response.json();if(!v.listings?.length||v.complete===false||!Date.parse(v.updatedAt)||Date.parse(v.updatedAt)<Date.parse(feeds[i].updatedAt))throw Error();feeds[i]=v
+ }catch{failed.push(sources[i])}}));
+ document.body.classList.remove('open');loadAll();if(failed.length)el('status').textContent+='　沿用快照：'+failed.join('、');el('refresh').disabled=false
+}
+async function boot(){
+ let data=Uint8Array.from(atob('__DATA__'),c=>c.charCodeAt(0));
+ [rows,feeds]=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ for(let s of sources)el('platform').add(new Option(s,s));
+ for(let road of new Set(feeds.flatMap(f=>f.listings.map(x=>norm(x.road))).filter(Boolean))){
+ el('road').add(new Option(road,road));index.set(road,[])}
+ for(let r of rows){
+ r.addr=norm(r[0]);if(!r.addr.includes('號')||/[~至]/.test(r.addr))continue;
+ r.f=fl(r[5]);r.h=fl(r[6]);for(let [k,v] of index)if(r.addr.startsWith(k))v.push(r)}
+ el('list').onclick=e=>{let node=e.target.closest('button');if(node)select(items[+node.dataset.id])};
+ for(let x of ['search','road','mode','platform'])el(x).oninput=render;
+ el('refresh').onclick=refresh;loadAll();el('refresh').disabled=false;
+}
+boot().catch(e=>{el('status').textContent='載入失敗，請以新版 Chrome 或 Edge 開啟。';console.error(e)})
+</script></html>
