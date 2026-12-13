@@ -1,0 +1,22 @@
+name: Banqiao MOI sales probe
+on:
+  push:
+    branches: ['test/banqiao-moisales-112s1']
+    paths: ['tools/moi_sales_probe.py', '.github/workflows/moi-sales-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -u tools/moi_sales_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: banqiao-sales
+          path: results/
+          retention-days: 30
