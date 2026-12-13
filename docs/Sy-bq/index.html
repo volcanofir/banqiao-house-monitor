@@ -6,110 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<style id="bqm-auth-shield">html{visibility:hidden!important}</style>
-<script>
-/* BQM_INLINE_AUTH_V5 */
-(() => {
-  'use strict';
-  const AUTH_HASH = 'd75acd6fee3ae85d59dcbb0383178e1b8d670c8fcfe0ea5cb099a23911efe75a';
-  const GRANT_KEY = 'bqm-one-time-grant-v5';
-  const LOCK_KEY = 'bqm-relock-required-v5';
-  const GRACE_KEY = 'bqm-access-grace-v6';
-  const GRACE_MS = 3 * 60 * 1000;
-  const BASE = '/banqiao-house-monitor/';
-  const LOGIN = BASE + 'access.html?v=20261009h';
-  const shield = document.getElementById('bqm-auth-shield');
 
-  if (['127.0.0.1','localhost','::1'].includes(location.hostname)) {
-    if (shield) shield.remove();
-    return;
-  }
-
-  const nextUrl = () => location.pathname + location.search + location.hash;
-  const clearGrace = () => {
-    try { localStorage.removeItem(GRACE_KEY); } catch (_) {}
-  };
-  const writeGrace = () => {
-    try {
-      localStorage.setItem(GRACE_KEY, JSON.stringify({
-        hash: AUTH_HASH,
-        expiresAt: Date.now() + GRACE_MS
-      }));
-    } catch (_) {}
-  };
-  const hasGrace = () => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(GRACE_KEY) || 'null');
-      const ok = !!(saved && saved.hash === AUTH_HASH && Number(saved.expiresAt) > Date.now());
-      if (!ok) localStorage.removeItem(GRACE_KEY);
-      return ok;
-    } catch (_) {
-      clearGrace();
-      return false;
-    }
-  };
-  const goLogin = () => {
-    try { sessionStorage.removeItem(GRANT_KEY); } catch (_) {}
-    try { sessionStorage.removeItem(LOCK_KEY); } catch (_) {}
-    clearGrace();
-    location.replace(LOGIN + '&next=' + encodeURIComponent(nextUrl()));
-  };
-
-  let grantOk = false;
-  try {
-    const grant = JSON.parse(sessionStorage.getItem(GRANT_KEY) || 'null');
-    grantOk = !!(
-      grant &&
-      grant.hash === AUTH_HASH &&
-      grant.path === location.pathname &&
-      Number(grant.expiresAt) > Date.now()
-    );
-  } catch (_) {}
-  try { sessionStorage.removeItem(GRANT_KEY); } catch (_) {}
-
-  if (!grantOk && !hasGrace()) {
-    goLogin();
-    return;
-  }
-
-  if (grantOk) writeGrace();
-  try { sessionStorage.removeItem(LOCK_KEY); } catch (_) {}
-  if (shield) shield.remove();
-
-  /* BQM_FOREGROUND_RELOCK_V5 */
-  const markAway = () => {
-    const now = Date.now();
-    try { sessionStorage.setItem(LOCK_KEY, String(now)); } catch (_) {}
-    try {
-      localStorage.setItem(GRACE_KEY, JSON.stringify({
-        hash: AUTH_HASH,
-        expiresAt: now + GRACE_MS
-      }));
-    } catch (_) {}
-  };
-  const relockIfExpired = () => {
-    let awayAt = 0;
-    try { awayAt = Number(sessionStorage.getItem(LOCK_KEY) || 0); } catch (_) {}
-    if (!awayAt) return;
-    if (Date.now() - awayAt >= GRACE_MS || !hasGrace()) {
-      goLogin();
-      return;
-    }
-    try { sessionStorage.removeItem(LOCK_KEY); } catch (_) {}
-  };
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) markAway();
-    else relockIfExpired();
-  });
-  window.addEventListener('pagehide', markAway);
-  window.addEventListener('blur', markAway);
-  window.addEventListener('pageshow', () => relockIfExpired());
-  window.addEventListener('focus', () => setTimeout(relockIfExpired, 0));
-  document.addEventListener('freeze', markAway);
-  document.addEventListener('resume', relockIfExpired);
-})();
-</script>
 <meta name="robots" content="noindex,nofollow,noarchive" />
 <meta name="theme-color" content="#f5d331" />
 <title>信義相對店資料｜板橋 16 店</title>
@@ -130,8 +27,8 @@ main{width:min(1180px,calc(100% - 24px));margin:auto;padding:22px 0 60px}
 </style>
 </head>
 <body>
-<div class="top">Banqiao House Monitor · 信義相對店</div>
-<main>
+<div class="top">Banqiao House Monitor · 信義相對店 <button id="door-login-state" class="door-btn" type="button">登入</button></div>
+<main id="sinyi-protected-content" hidden>
 <section class="hero">
   <div class="eyebrow">COMPETITOR STORE TRACKING</div>
   <h1>信義房屋｜板橋 16 店</h1>
@@ -162,7 +59,12 @@ main{width:min(1180px,calc(100% - 24px));margin:auto;padding:22px 0 60px}
 'use strict';
 const BASE='https://ebamqlnchakpwyuxzmnk.supabase.co',KEY='sb_publishable_38LhI3s8eZNKkfMz4ID98A_JgR2SpJR';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SESSION_KEY='bqm-sinyi-scoped-session-v1';
 let session=null,loginPending=null;
+try{const saved=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');if(saved&&typeof saved.token==='string'&&Number(saved.until)>Date.now()+30000)session=saved;else sessionStorage.removeItem(SESSION_KEY)}catch{}
+function clearSession(){session=null;try{sessionStorage.removeItem(SESSION_KEY)}catch{}}
+function saveSession(data){session={token:data.session,until:Number(data.expires)};try{sessionStorage.setItem(SESSION_KEY,JSON.stringify(session))}catch{}}
+async function doorRequest(body){return fetch(BASE+'/functions/v1/sinyi-door-session',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})}
 function roadOf(a){
  a=String(a||'').normalize('NFKC').replace(/\s/g,'');
  if(!/^(?:新北市)?板橋區/.test(a))return '';
@@ -178,7 +80,7 @@ function token(){
  if(session&&session.until>Date.now()+30000)return Promise.resolve(session.token);
  if(loginPending)return loginPending;
  loginPending=new Promise(resolve=>{
-  const d=document.createElement('dialog');d.className='door-auth';d.innerHTML='<form><strong>門牌資料庫登入</strong><p>使用已授權的 Supabase 帳號；密碼不會儲存於網站。</p><label>電子郵件<input name="email" type="email" autocomplete="username" required></label><label>密碼<input name="password" type="password" autocomplete="current-password" required></label><p role="alert" class="door-error"></p><div><button type="button" class="door-cancel">取消</button> <button type="submit">登入</button></div></form>';
+  const d=document.createElement('dialog');d.className='door-auth';d.innerHTML='<form><strong>信義板橋 16 店｜登入</strong><p>帳號已預設。輸入一次資料庫帳號密碼，即可直接瀏覽及查詢門牌，不必再輸入電子郵件。</p><label>密碼<input name="password" type="password" autocomplete="current-password" required></label><p role="alert" class="door-error"></p><div><button type="button" class="door-cancel">取消</button> <button type="submit">登入</button></div></form>';
   document.body.append(d);const form=d.querySelector('form'),submit=form.querySelector('[type=submit]');let done=false;
   const finish=t=>{if(done)return;done=true;form.elements.password.value='';d.close();d.remove();resolve(t)};
   d.addEventListener('cancel',e=>{e.preventDefault();finish(null)});
@@ -186,9 +88,9 @@ function token(){
   form.onsubmit=async e=>{
    e.preventDefault();submit.disabled=true;const error=d.querySelector('.door-error');error.textContent='';
    try{
-    const res=await fetch(BASE+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:form.elements.email.value.trim(),password:form.elements.password.value}),cache:'no-store'});
-    const data=await res.json();if(!res.ok||!data.access_token)throw Error('登入失敗，請確認資料庫帳號與密碼。');
-    if(done)return;session={token:data.access_token,until:Date.now()+Number(data.expires_in||3600)*1000};finish(session.token);
+    const res=await doorRequest({action:'login',password:form.elements.password.value});
+    const data=await res.json();if(!res.ok||!data.session)throw Error(res.status===429?'嘗試次數過多，請稍後再試。':'登入失敗，請確認資料庫帳號密碼。');
+    if(done)return;saveSession(data);finish(session.token);
    }catch(e){if(!done)error.textContent=e.message==='Failed to fetch'?'無法連線資料庫。':e.message;}
    finally{submit.disabled=false;form.elements.password.value=''}
   };d.showModal();
@@ -202,8 +104,8 @@ async function run(w){
   const t=await token();if(!t){out.textContent='尚未登入，可按重新比對。';return}
   const opt=n=>form.elements[n].value===''?null:Number(form.elements[n].value);
   const payload={p_road:w.dataset.road,p_total:Number(w.dataset.total),p_main:opt('main'),p_aux:opt('aux'),p_floor:w.dataset.floor||null,p_height:w.dataset.height||null,p_without_parking:form.elements.net.checked};
-  const res=await fetch(BASE+'/rest/v1/rpc/banqiao_sinyi_door_lookup',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
-  if(res.status===401){session=null;throw Error('登入失效，請重新比對。')}
+  const res=await doorRequest({action:'query',session:t,payload});
+  if(res.status===401){clearSession();throw Error('登入失效，請重新比對。')}
   if(res.status===403)throw Error('此帳號尚未取得板橋門牌查詢授權。');
   if(!res.ok)throw Error('資料庫查詢失敗（HTTP '+res.status+'）。');
   const rows=await res.json();if(!Array.isArray(rows))throw Error('資料庫結果格式異常。');
@@ -227,7 +129,7 @@ async function run(w){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.door-btn');if(!b)return;const w=b.closest('.door-wrap'),box=w.querySelector('.door-box');box.hidden=!box.hidden;b.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden&&!w.querySelector('.door-result').textContent)run(w)});
 document.addEventListener('submit',e=>{if(!e.target.matches('.door-form'))return;e.preventDefault();run(e.target.closest('.door-wrap'))});
-window.addEventListener('pagehide',()=>{session=null});
+window.sinyiDoorAuth={token,clearSession,hasSession:()=>!!(session&&session.until>Date.now()+30000),check:async()=>{if(!session)return false;try{const r=await doorRequest({action:'check',session:session.token});if(r.ok)return true;if(r.status===401||r.status===403)clearSession();return false}catch{return false}}};
 })();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>v==null?'—':Number(v).toLocaleString('zh-TW')+' 萬';
@@ -407,7 +309,27 @@ async function load(){
     console.error(e);
   }
 }
-load();
+let sinyiPageStarted=false,sinyiStartPending=false;
+async function enterSinyi(){
+ if(sinyiStartPending)return;
+ sinyiStartPending=true;
+ const btn=document.getElementById('door-login-state');
+ try{
+  btn.disabled=true;
+  const auth=window.sinyiDoorAuth;
+  let authorized=auth.hasSession()&&await auth.check();
+  if(!authorized)authorized=!!(await auth.token());
+  if(!authorized)return;
+  document.getElementById('sinyi-protected-content').hidden=false;
+  btn.textContent='登出';
+  if(!sinyiPageStarted){sinyiPageStarted=true;load();}
+ }finally{btn.disabled=false;sinyiStartPending=false;}
+}
+document.getElementById('door-login-state').addEventListener('click',()=>{
+ if(!document.getElementById('sinyi-protected-content').hidden){window.sinyiDoorAuth.clearSession();location.reload();return}
+ enterSinyi();
+});
+enterSinyi();
 </script>
 </body>
 </html>
