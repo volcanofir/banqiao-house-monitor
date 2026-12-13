@@ -79,10 +79,23 @@ print('LOW',sorted((months[m],m) for m in ms)[:6])
 ds=sorted(d for d in dates if d>=dt.date(2012,8,1))
 print('GAPS',sorted(((b-a).days-1,str(a),str(b)) for a,b in zip(ds,ds[1:]))[-5:])
 print('TARGET',C(r['交易標的'] for r in rows))
-for path in ['openapi/v3/api-docs','openapi/swagger-config','openapi/v3/api-docs/swagger-config','api/datasets','openapi/v2/api-docs']:
-    try:
-        b=urllib.request.urlopen('https://data.ntpc.gov.tw/'+path,timeout=20).read().decode()
-        print(path,len(b),b[:130],b.count('板橋區'))
-        for m in re.finditer('歷年不動產實價登錄資訊-買賣案件-...年-板橋區',b):
-            print(b[m.start()-135:m.end()+50])
-    except Exception as e: print(path,repr(e))
+print('SPECIAL', [x for x in issues if x[-1] not in ('建物單價缺或非正','含建物未見號')])
+print('ADDR', [x[3] for x in issues if '未見號' in x[-1]])
+save('annual',['民國年','公布筆數','交易筆數'],[[y,pub[y],tr[y]] for y in range(96,116)]+[['日期無效',0,flags['日期無效']]])
+def get(path):
+    return json.load(urllib.request.urlopen('https://data.ntpc.gov.tw'+path,timeout=60))
+config=get('/api/v1/openapi/swagger/config')
+print('CONFIG',str(config)[:400])
+sources={110:'54106A91-711A-435F-AA74-600C904FF629',115:'d40e091a-0b82-4755-8e9a-534365254501'}
+for entry in config.get('urls',[config]):
+    if len(config.get('urls',[]))>3 and not re.search('地政|不動產|實價',str(entry)):continue
+    print('ENTRY',entry)
+    spec=get(entry['url'].replace('https://data.ntpc.gov.tw',''))
+    for path,info in spec['paths'].items():
+        s=str(info)
+        if '板橋區' in s and '買賣案件' in s:
+            print('MATCH',path,s[:160])
+            y=re.search(r'(1\d\d)年',s)
+            oid=re.search('[A-Fa-f0-9-]{36}',path)
+            if y and oid:sources[int(y[1])]=oid[0]
+print('SOURCES',sources)
