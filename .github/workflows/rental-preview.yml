@@ -13,8 +13,12 @@ on:
       - "trigger/rental-preview-wakeup.txt"
 
 permissions:
+  actions: read
   contents: write
   pages: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
 
 concurrency:
   group: banqiao-rental-preview-v4
@@ -24,7 +28,7 @@ concurrency:
 jobs:
   rental-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -218,7 +222,12 @@ jobs:
             echo "No rental Preview changes."
           else
             git commit -m "Update rental Preview data"
-            git push
+            for attempt in 1 2 3; do
+              if git pull --rebase && python scripts/wait_for_pages_deploy.py && git push; then exit 0; fi
+              git rebase --abort >/dev/null 2>&1 || true
+              sleep 3
+            done
+            exit 1
           fi
 
       - name: Fail if rental data did not build

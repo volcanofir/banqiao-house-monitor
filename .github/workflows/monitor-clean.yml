@@ -42,6 +42,9 @@ permissions:
   actions: write
   pages: write
 
+env:
+  GH_TOKEN: ${{ github.token }}
+
 concurrency:
   group: banqiao-house-monitor-clean
   cancel-in-progress: ${{ github.event_name == 'push' }}
@@ -49,7 +52,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -524,7 +527,7 @@ jobs:
           fi
           git commit -m "Update monitored listings and canonical Preview"
           for attempt in 1 2 3; do
-            if git pull --rebase && git push; then exit 0; fi
+            if git pull --rebase && python scripts/wait_for_pages_deploy.py && git push; then exit 0; fi
             git rebase --abort >/dev/null 2>&1 || true
             sleep 3
           done
@@ -556,7 +559,7 @@ jobs:
               exit 0
             fi
             git commit -m "Record verified Preview source ID history"
-            if git push origin HEAD:main; then exit 0; fi
+            if python scripts/wait_for_pages_deploy.py && git push origin HEAD:main; then exit 0; fi
             sleep 3
           done
           exit 1

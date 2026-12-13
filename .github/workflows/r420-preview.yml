@@ -12,21 +12,23 @@ on:
       - ".github/workflows/r420-preview.yml"
       - "scripts/fetch_sinyi_banqiao_stores.py"
       - "scripts/enrich_sinyi_company_first_display.py"
-      - "docs/company/index.html"
-      - "docs/Sy-bq/index.html"
 
 permissions:
+  actions: read
   contents: write
   pages: write
 
+env:
+  GH_TOKEN: ${{ github.token }}
+
 concurrency:
   group: sinyi-banqiao-company
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -89,7 +91,7 @@ jobs:
           fi
           git commit -m "Update 16-store Sinyi competitor data"
           for attempt in 1 2 3; do
-            if git pull --rebase && git push; then exit 0; fi
+            if git pull --rebase && python scripts/wait_for_pages_deploy.py && git push; then exit 0; fi
             git rebase --abort >/dev/null 2>&1 || true
             sleep 3
           done
@@ -129,7 +131,7 @@ jobs:
               exit 0
             fi
             git commit -m "Record Sinyi runner IP sample ${GITHUB_RUN_ID} attempt ${GITHUB_RUN_ATTEMPT}"
-            if git push origin HEAD:main; then
+            if python scripts/wait_for_pages_deploy.py && git push origin HEAD:main; then
               exit 0
             fi
             sleep 3

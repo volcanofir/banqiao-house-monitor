@@ -158,6 +158,7 @@ def persist():
             print("Schedule already current; no changes to commit.")
             return
         run(["git", "commit", "-m", "Record monitor attempt cadence and validated outcome"])
+        run([sys.executable, "scripts/wait_for_pages_deploy.py"])
         if subprocess.run(["git", "push", "origin", "HEAD:main"]).returncode == 0:
             print(f"Schedule saved; attempt verified={verified}; no listing data changed.")
             return
