@@ -1,0 +1,62 @@
+name: Build and verify Banqiao listing lookup
+on:
+  push:
+    branches: ['feature/banqiao-door-lookup']
+    paths: ['tools/door/**', '.github/workflows/door-lookup.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49142538916
+          name: banqiao-sales
+          path: source
+      - run: python3 tools/door/build.py source/banqiao_sales.csv
+      - run: |
+          npm install --no-save --ignore-scripts puppeteer-core@24.16.0
+          node --input-type=module <<'JS'
+          import puppeteer from 'puppeteer-core'
+          import assert from 'node:assert/strict'
+          const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
+          const p=await browser.newPage()
+          p.on('pageerror',e=>console.log('BUG',e.message))
+          await p.goto('file://'+process.cwd()+'/banqiao.html')
+          await p.waitForSelector('.card',{timeout:15000})
+          let stats=await p.evaluate(()=>sources.map(source=>{
+            let group=items.filter(x=>x.source===source)
+            return [source,group.length,group.filter(x=>x.res.hits.length).length,group.filter(x=>x.res.kind==='僅有範圍').length,group.filter(x=>x.res.hits.length===1).length,group.filter(x=>x.main).length]
+          }))
+          console.log('STATS',JSON.stringify(stats))
+          assert(stats.every(x=>x[1]>0))
+          const test=await p.evaluate(()=>{
+           let q={road:'三民路2段',scope:'三民路2段',total:32.26,main:25.95,extra:0.32,floor:3,height:5,tol:.05}
+           return [match(q).hits.length,match({...q,scope:q.scope+'居仁巷28號'}).hits.length,match({...q,total:999}).hits.length,items.reduce((n,x)=>n+x.res.hits.filter(y=>!y.within).length,0)]
+          })
+          console.log('TEST',JSON.stringify(test))
+          assert(test[0]>=4&&test[1]===1&&test[2]>=4)
+          await p.setViewport({width:390,height:844})
+          await p.select('#mode','有候選')
+          await p.click('.card')
+          await p.click('#edit button')
+          assert(await p.evaluate(()=>document.querySelectorAll('details').length>0&&document.documentElement.scrollWidth<=390))
+          await p.click('#back')
+          await p.setViewport({width:1360,height:850})
+          await p.click('#refresh')
+          await p.waitForFunction(()=>!document.querySelector('#refresh').disabled)
+          console.log('REFRESH',await p.$eval('#status',x=>x.textContent))
+          await browser.close()
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banqiao-door
+          path: banqiao.html
+          retention-days: 90
