@@ -1,0 +1,46 @@
+name: Estimate PostgreSQL 17 sales footprint
+on:
+  push:
+    branches: ['test/banqiao-moisales-112s1']
+    paths: ['.github/workflows/size-sales.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49142538916
+          name: banqiao-sales
+          path: source
+      - run: |
+          docker run -d --name sizing --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17
+          docker cp source/banqiao_sales.csv sizing:/tmp/data.csv
+          for n in {1..40}; do docker exec sizing pg_isready -U postgres && break; sleep 1; done
+          sleep 3
+          python3 - <<'PY' | docker exec -i sizing psql -U postgres -v ON_ERROR_STOP=1
+          import csv
+          h=next(csv.reader(open('source/banqiao_sales.csv',encoding='utf-8-sig')))
+          print('CREATE TABLE sales ('+', '.join('"'+x.replace('"','""')+'" text' for x in h)+');')
+          PY
+          docker exec -i sizing psql -U postgres -v ON_ERROR_STOP=1 <<'SQL'
+          COPY sales FROM '/tmp/data.csv' CSV HEADER;
+          CREATE TABLE raw AS SELECT "編號", to_jsonb(s) AS payload FROM sales s;
+          ALTER TABLE raw ADD PRIMARY KEY ("編號");
+          ALTER TABLE sales ADD PRIMARY KEY ("編號");
+          CREATE INDEX ON sales ("土地位置建物門牌" text_pattern_ops);
+          CREATE INDEX ON sales ("交易年月日");
+          CREATE INDEX ON sales ("公布期別");
+          CREATE INDEX ON sales ("建物型態","交易年月日");
+          SELECT 'MEASURE',relname,pg_table_size(oid),pg_indexes_size(oid),pg_total_relation_size(oid) FROM pg_class WHERE relname IN ('sales','raw');
+          CREATE EXTENSION pg_trgm;
+          CREATE INDEX addr_gin ON sales USING gin ("土地位置建物門牌" gin_trgm_ops);
+          SELECT 'MEASURE',count(*),pg_relation_size('addr_gin'),pg_total_relation_size('sales')+pg_total_relation_size('raw') FROM sales;
+          SQL
