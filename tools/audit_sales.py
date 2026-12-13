@@ -82,48 +82,30 @@ print('TARGET',C(r['交易標的'] for r in rows))
 print('SPECIAL', [x for x in issues if x[-1] not in ('建物單價缺或非正','含建物未見號')])
 print('ADDR', [x[3] for x in issues if '未見號' in x[-1]])
 save('annual',['民國年','公布筆數','交易筆數'],[[y,pub[y],tr[y]] for y in range(96,116)]+[['日期無效',0,flags['日期無效']]])
-def get(path):
-    return json.load(urllib.request.urlopen('https://data.ntpc.gov.tw'+path,timeout=60))
-sources={110: '54106a91-711a-435f-aa74-600c904ff629', 115: 'd40e091a-0b82-4755-8e9a-534365254501', 102: '9fbfe5c2-eba6-4ee7-9341-d7b84f95ea1a', 103: '3dd85bcf-6067-4a4c-b30c-c0b04369ce4e', 104: 'd3016401-8548-46c7-a7bd-98a5636b3f9c', 105: '323c9cc6-33aa-4385-aeb8-4a900ba88984', 106: 'a04104e0-9887-418c-b683-c1ac3398f20f', 107: '2b2208c9-e2de-4b2b-8c7e-c69459af14be', 108: 'db45a0ca-c407-4618-8791-8dcb4984b492', 109: '6ff1a0b1-18e3-4b26-9aa6-e5767103cb9d', 111: '19c71481-c090-4c29-8424-10228bf1e5fd'}
-spec=get('/api/v1/openapi/units/1110000')
-for path,info in spec['paths'].items():
-    title=info['get']['summary']
-    if '買賣' in title and path.endswith('/json') and (('板橋' in title) or ('區' not in title and len(title)<32)): print('TITLE',title,path)
-city={}
-diff=[]
-def collect(pair):
-    y,uid=pair
-    batch=[]
-    for i in range(20):
-        for t in range(3):
-            try:
-                part=get(f'/api/datasets/{uid.lower()}/json?page={i}&size=1000')
-                if not isinstance(part,list): raise ValueError(str(part)[:80])
-                break
-            except Exception as e:
-                if t==2:
-                    print('FAIL',y,i,repr(e))
-                    return y,[]
-        batch.extend(part)
-        if len(part)<1000:break
-    return y,batch
 from concurrent.futures import ThreadPoolExecutor
+import zipfile,io,xml.etree.ElementTree as ET
+def xmlcheck(q):
+    if 'S' in q:
+        url=f'https://plvr.land.moi.gov.tw/DownloadSeason?fileName=lvr_landxml.zip&season={q}&type=zip'
+    elif q=='20261211':
+        url='https://plvr.land.moi.gov.tw/Download?fileName=lvr_landxml.zip&type=zip'
+    else:
+        url=f'https://plvr.land.moi.gov.tw/DownloadHistory?fileName={q}&type=history'
+    for i in range(2):
+        try:
+            data=urllib.request.urlopen(url,timeout=90).read()
+            z=zipfile.ZipFile(io.BytesIO(data))
+            rawxml=z.read(next(s for s in z.namelist() if s.lower().endswith('f_lvr_land_a.xml')))
+            root=ET.fromstring(rawxml)
+            if q in ('101S4','112S1','20261211'): print('STRUCT',q,str(ET.tostring(root[0],encoding='unicode'))[:250])
+            group=[e for e in root if '板橋區' in [t.text for t in e] or '板橋區' in e.attrib.values()]
+            keys=C(r['編號'] for r in rows if r['公布期別']==q)
+            check=C(s for e in group for s in [t.text for t in e]+list(e.attrib.values()) if s in keys)
+            return q,len(keys),len(group),sum((keys-check).values()),keys==check and len(group)==len(keys)
+        except Exception as e:
+            print('XMLERR',q,repr(e))
+    return q,0,0,0,False
 with ThreadPoolExecutor(3) as pool:
-    for y,batch in pool.map(collect,sorted(sources.items())):
-        if not batch:continue
-        print('CITY',y,len(batch),len(set(norm(r.get('rps27')) for r in batch)),list(batch[0])[:3],str(batch[0].get('rps07_yyymmddroc')))
-        for r in batch:
-            k=norm(r.get('rps27'))
-            if not k:continue
-            city[k]=y
-            m=ids.get(k)
-            d=r.get('rps07_yyymmddroc',r.get('rps07'))
-            a=r.get('rps21_amountsunitdollars',r.get('rps21'))
-            if not m:reason='僅市府'
-            elif num(d)!=num(m['交易年月日']) or num(a)!=num(m['總價元']):reason='日期或總價不同'
-            else:continue
-            diff.append([k,y,d,a,reason,m and m['交易年月日'],m and m['總價元']])
-print('CHECK',len(city),len(city.keys()&ids.keys()),C(x[4] for x in diff),diff[:2])
-print('MISSING',C(year(ids[k]['公布期別']) for k in ids.keys()-city.keys()))
-save('city_diff',['編號','市府資料集','市府日期','市府總價','差異','內政部日期','內政部總價'],diff)
-save('moi_only',['編號','公布期別','交易日期','總價'],[[k,ids[k]['公布期別'],ids[k]['交易年月日'],ids[k]['總價元']] for k in sorted(ids.keys()-city.keys())])
+    xmlresults=list(pool.map(xmlcheck,sorted(set(r['公布期別'] for r in rows))))
+print('XML',len(xmlresults),[i for i in xmlresults if not i[-1]][:10])
+save('xml',['公布期','CSV筆數','XML筆數','CSV未匹配','一致'],xmlresults)
