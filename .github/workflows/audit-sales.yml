@@ -1,0 +1,29 @@
+name: Audit Banqiao snapshot
+on:
+  push:
+    branches: ['test/banqiao-moisales-112s1']
+    paths: ['tools/audit_sales.py', '.github/workflows/audit-sales.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49142538916
+          name: banqiao-sales
+          path: source
+      - run: python3 -u tools/audit_sales.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit
+          path: audit/
+          retention-days: 30
