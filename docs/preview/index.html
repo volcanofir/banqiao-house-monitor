@@ -10943,7 +10943,7 @@
   const GRACE_KEY = 'bqm-access-grace-v6';
   const GRACE_MS = 3 * 60 * 1000;
   const BASE = '/banqiao-house-monitor/';
-  const LOGIN = BASE + 'access.html?v=20261009h';
+  const LOGIN = BASE + 'access.html?v=20261009h&door=3';
   const shield = document.getElementById('bqm-auth-shield');
 
   if (['127.0.0.1','localhost','::1'].includes(location.hostname)) {
@@ -15929,6 +15929,6 @@ function bindCompanyMetricFilters(){
 }
 bindCompanyMetricFilters();
 </script>
-<script src="door-lookup.js?v=2" defer></script>
+<script src="door-lookup.js?v=3" defer></script>
 </body>
 </html>
