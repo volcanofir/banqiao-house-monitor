@@ -173,48 +173,115 @@ function roadOf(a){
  if(!/^(?:新北市)?板橋區/.test(a))return '';
  return a.replace(/^(?:新北市)?板橋區/,'').match(/^(.+?(?:大道|路|街)(?:[一二三四五六七八九十0-9]+段)?(?:[0-9]+巷)?(?:[0-9]+弄)?)/)?.[1]||'';
 }
-const resultCache=new Map();
-const pending=new WeakMap();
-const positive=v=>{const n=Number(v);return Number.isFinite(n)&&n>0?n:null};
-const floorLabel=v=>/^[0-9]+(?:樓|層)?$/.test(String(v??'').trim())?String(v).trim():'';
+const resultCache=new Map(),pending=new WeakMap();
+const near=(a,b)=>Math.abs(a-b)<=.050001;
+const numeric=v=>{const m=String(v??'').trim().replaceAll(',','').match(/^(\d+(?:\.\d+)?)\s*(?:坪|年)?$/);return m&&Number.isFinite(+m[1])?+m[1]:null};
+const positive=v=>{const n=numeric(v);return n>0?n:null};
+const ageOf=v=>{const n=numeric(v);return n!==null&&n>=0&&n<=120?n:null};
+const floorLabel=v=>{const a=String(v??'').trim().replace(/[樓層F]$/i,'');return /^\d{1,3}$/.test(a)&&+a>0?String(+a):''};
+const normRoad=v=>String(v??'').normalize('NFKC').replace(/\s/g,'').replace(/^(新北市)?板橋區/,'').replace(/[一二三四五六七八九](?=段)/g,c=>String('一二三四五六七八九'.indexOf(c)+1));
+const baseRoad=v=>normRoad(v).match(/^(.+?(?:大道|路|街)(?:\d+段)?)/)?.[1]||'';
+const seven=/^(三民路[12]段|中山路2段|光復街|林森街|翠華街|萬安街)$/;
+const flag=v=>typeof v==='boolean'?v:null;
+const boolAttr=v=>v==='1'?true:v==='0'?false:null;
+let previewPromise=null;
+async function loadPreview(){
+ const read=async f=>{const r=await fetch('../preview/'+f,{cache:'no-cache',credentials:'omit'});if(!r.ok)throw Error('unavailable');return r.json()};
+ const [gap,rakuya,houseprice]=await Promise.all([read('company-gap.json'),read('rakuya-seven-roads.json').catch(()=>null),read('houseprice-seven-roads.json').catch(()=>null)]);
+ const extras=new Map(),ids=new Map();
+ const fresh=t=>Number.isFinite(Date.parse(t))&&Date.now()-Date.parse(t)<24*60*60*1000&&Date.parse(t)<Date.now()+60000;
+ if(!fresh(gap.generatedAt))return {extras,ids};
+ for(const [prefix,feed] of [['樂屋:',rakuya],['5168:',houseprice]]){
+  if(!fresh(feed?.updatedAt))continue;
+  for(const x of feed.listings||[])if(x.active!==false)extras.set(prefix+x.listingId,x);
+ }
+ for(const g of gap.propertyGroups||[]){
+  if(g.active===false||g.offMarket)continue;
+  const members=(g.sourceListings||[]).flatMap(x=>[x,...(x.mergedListings||[])]).filter(x=>x.active!==false);
+  for(const m of members)if(m.source==='信義房屋'&&m.houseId){
+   const k=String(m.houseId);if(!ids.has(k))ids.set(k,[]);
+   const a=ids.get(k);if(!a.some(x=>x.g===g))a.push({g,members,sinyi:m});
+  }
+ }
+ return {extras,ids};
+}
 window.doorHtml=x=>{
  const road=roadOf(x.address),total=positive(x.areaBuilding);
  if(!road||total===null)return '';
- const f=String(x.floor??'').trim(),complex=!!f&&!floorLabel(f)&&/[-~～至、/]|地下|B[0-9]/i.test(f);
- const attrs={'road':road,'total':total,'floor':floorLabel(f),'height':floorLabel(x.totalfloor),'complex':complex?'1':'0','main':positive(x.mainArea)??'','aux':positive(x.attachedArea)??'','net':x.withoutParking===true?'1':'0'};
+ const f=String(x.floor??'').trim(),complex=!!f&&!floorLabel(f);
+ const parking=positive(x.parkingLotArea);
+ const has=flag(x.hasParkingLot);
+ const attrs={road,total,floor:floorLabel(f),height:floorLabel(x.totalfloor),complex:complex?'1':'0',main:positive(x.mainArea)??'',aux:positive(x.attachedArea)??'',age:ageOf(x.age)??'',parking:parking&&parking<total?parking:'',has:has===null?'':has?'1':'0',net:x.withoutParking===true?'1':'0',id:String(x.houseNo??'')};
  const data=Object.entries(attrs).map(([k,v])=>' data-'+k+'="'+esc(v)+'"').join('');
  return '<div class="sinyi-door" style="margin:8px 0"><button type="button" class="bqDoor" aria-expanded="false" style="border:1px solid #87b8ac;background:#edf8f4;color:#135b50;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600"'+data+'>比對門牌</button><div hidden style="padding:10px 0;font-size:14px;max-height:320px;overflow:auto" aria-live="polite"></div></div>';
 };
-function token(){
- return session&&session.until>Date.now()+30000 ? session.token : null;
-}
+function token(){return session&&session.until>Date.now()+30000?session.token:null}
 function showOriginalLogin(out){
  out.textContent='原網站登入授權已失效，請重新登入原網站。';
- const a=document.createElement('a');
- a.textContent='原網站登入';
+ const a=document.createElement('a');a.textContent='原網站登入';
  a.href='/banqiao-house-monitor/access.html?v=20261214-sinyi-v2&next='+encodeURIComponent(location.pathname+location.search+location.hash);
  a.style.display='block';a.style.marginTop='8px';out.append(a);
 }
-const close=v=>v!=null&&Number.isFinite(Number(v))&&Number(v)<=0.050001;
-function renderHits(box,rows,payload){
+async function queryClues(btn){
+ const d=btn.dataset,total=Number(d.total);
+ const payload={p_road:normRoad(d.road),p_total:total,p_main:positive(d.main),p_aux:positive(d.aux),p_floor:d.floor||null,p_height:d.height||null,p_age:ageOf(d.age),p_parking:positive(d.parking),p_has_parking:boolAttr(d.has),p_without_parking:d.net==='1'};
+ const road=baseRoad(payload.p_road);
+ if(!d.id||!seven.test(road))return {payload};
+ let context;
+ try{context=await(previewPromise??=loadPreview())}catch{previewPromise=null;return {payload}}
+ const groups=context.ids.get(d.id)||[];
+ if(groups.length!==1)return {payload};
+ const {g,members,sinyi}=groups[0];
+ if(baseRoad(g.road)!==road||!near(numeric(g.size)??-1,total)||!near(numeric(sinyi.size)??-1,total))return {payload};
+ const clues={p_main:[],p_aux:[],p_floor:[],p_height:[],p_age:[],p_parking:[],p_has_parking:[],p_road:[]};
+ const add=(k,v)=>{if(v!==null&&v!==undefined&&v!=='')clues[k].push(v)};
+ for(const k of Object.keys(clues))add(k,payload[k]);
+ let multi=false;
+ for(const m of members){
+  if(!near(numeric(m.size)??-1,total))continue;
+  let x=context.extras.get(m.id)||{};
+  if(!near(numeric(x.areaBuilding)??-1,total))x={};
+  const part=String(m.structuredFloor||m.floor||x.floor||'').split('/');
+  const f=floorLabel(part[0]);
+  if(part[0]&&!f&&/[-~～至、]|地下|B\d/i.test(part[0]))multi=true;
+  add('p_floor',f);add('p_height',floorLabel(m.structuredTotalFloor||part[1]||x.totalFloor));
+  const a=normRoad(m.address);
+  if(baseRoad(a)===road){
+   const lane=a.slice(road.length).match(/^(\d+巷(?:\d+弄)?|\d+弄)/)?.[0];
+   if(lane)add('p_road',road+lane);
+  }
+  add('p_main',positive(x.mainArea));add('p_aux',positive(x.attachedArea));
+  add('p_age',ageOf(x.age??x.buildingAge??m.sourceHouseAge??m.housepriceBuildingAge));
+  const pa=positive(x.parkingLotArea);if(pa&&pa<total)add('p_parking',pa);
+  add('p_has_parking',pa>0?true:flag(x.hasParkingLot)??flag(m.sourceParkingFlag));
+ }
+ if(multi)return {note:'複合樓層或地下樓層，無法可靠比對'};
+ let ageConflict=false;
+ for(const [k,v] of Object.entries(clues)){
+  if(!v.length)continue;
+  if(k==='p_road'){
+   const long=[...v].sort((a,b)=>b.length-a.length)[0];
+   if(!v.every(a=>a===long||a===road&&long.startsWith(road)||a.endsWith('巷')&&long.startsWith(a)&&/^\d+弄$/.test(long.slice(a.length))))return {note:'跨平台巷弄條件不一致，暫不推算'};
+   payload[k]=long;
+  }else if(k==='p_age'){
+   if(Math.max(...v)-Math.min(...v)>2){ageConflict=true;continue}
+   payload[k]=v.reduce((a,b)=>a+b,0)/v.length;
+  }else if(['p_main','p_aux','p_parking'].includes(k)){
+   if(!near(Math.min(...v),Math.max(...v)))return {note:'跨平台坪數條件不一致，暫不推算'};
+   payload[k]=v.reduce((a,b)=>a+b,0)/v.length;
+  }else{
+   if(new Set(v).size>1)return {note:'跨平台樓層或車位條件不一致，暫不推算'};
+   payload[k]=v[0];
+  }
+ }
+ return {payload,ageConflict};
+}
+function renderHits(box,rows,ageConflict=false){
  box.textContent=!rows.length?'無符合門牌':rows.length+' 個候選 · 可信程度依符合條件分級，非確認門牌'+(rows.length===20?'（最多顯示20筆）':'');
- const ok=x=>x.floor_match!==false&&x.height_match!==false&&(x.main_gap==null||close(x.main_gap))&&(x.accessory_gap==null||close(x.accessory_gap));
- const strong=rows.filter(x=>close(x.total_gap)&&ok(x));
  for(const x of rows){
   const line=document.createElement('div'),label=document.createElement('b'),why=document.createElement('div');
-  const extra=close(x.main_gap)||close(x.accessory_gap)||/[0-9]+[巷弄]/.test(payload.p_road);
-  const rank=close(x.total_gap)&&ok(x)?(rows.length<20&&strong.length===1&&x.floor_match===true&&x.height_match===true&&extra?'較高':'中'):'低';
-  label.textContent=String(x.candidate??'')+'　可信程度：'+rank;
-  const reasons=[];
-  if(close(x.total_gap))reasons.push((payload.p_without_parking?'扣車位後坪差 ':'總坪差 ')+Number(x.total_gap).toFixed(2)+' 坪');
-  else if(x.total_gap!=null)reasons.push('總坪差 '+Number(x.total_gap).toFixed(2)+' 坪，待確認');
-  if(/[0-9]+[巷弄]/.test(payload.p_road))reasons.push('巷弄');
-  if(payload.p_floor)reasons.push(x.floor_match===true?'樓層':x.floor_match===false?'樓層不同':'樓層待查');
-  if(payload.p_height)reasons.push(x.height_match===true?'總樓層':x.height_match===false?'總樓層不同':'總樓層待查');
-  if(x.main_gap!=null)reasons.push(close(x.main_gap)?'主建物':'主建物坪數有差');
-  if(x.accessory_gap!=null)reasons.push(close(x.accessory_gap)?'附屬建物':'附屬建物坪數有差');
-  if(x.deal_date)reasons.push('歷史成交 '+x.deal_date);
-  why.textContent=reasons.join(' · ');
+  label.textContent=String(x.candidate??'')+'　可信程度：'+(ageConflict?'低':x.rank);
+  why.textContent=[...(Array.isArray(x.reasons)?x.reasons:[]),...(ageConflict?['跨平台屋齡有差異']:[])].join(' · ');
   line.style.cssText='padding:8px 0;border-top:1px solid #d2dfda;margin-top:6px';why.style.cssText='font-size:13px;opacity:.84';
   line.append(label,why);box.append(line);
  }
@@ -227,19 +294,21 @@ document.addEventListener('click',async ev=>{
  if(pending.has(btn))return;
  if(btn.dataset.complex==='1'){box.textContent='複合樓層或地下樓層，無法可靠比對';return}
  const t=token();if(!t){showOriginalLogin(box);return}
- const payload={p_road:btn.dataset.road,p_total:Number(btn.dataset.total),p_main:positive(btn.dataset.main),p_aux:positive(btn.dataset.aux),p_floor:btn.dataset.floor||null,p_height:btn.dataset.height||null,p_without_parking:btn.dataset.net==='1'};
- const key=JSON.stringify(payload);
- if(resultCache.has(key)){renderHits(box,resultCache.get(key),payload);return}
  box.textContent='比對中…';pending.set(btn,true);
  try{
-  const res=await doorRequest({action:'query',session:t,payload});
+  const {payload,note,ageConflict}=await queryClues(btn);
+  if(note){box.textContent=note;return}
+  const key=JSON.stringify(payload);
+  if(resultCache.has(key)){renderHits(box,ageConflict?resultCache.get(key).filter(x=>!x.inferred):resultCache.get(key),ageConflict);return}
+  const res=await doorRequest({action:'query-v3',session:t,payload});
   if(res.status===401){clearSession();resultCache.clear();showOriginalLogin(box);return}
   if(res.status===403){box.textContent='原網站帳號的查詢授權已停用。';return}
   if(res.status===429){box.textContent='查詢次數較多，請稍後再試';return}
   if(!res.ok)throw Error('query failed');
-  const rows=await res.json();if(!Array.isArray(rows))throw Error('invalid result');
+  const rows=await res.json();if(!Array.isArray(rows)||rows.some(x=>!['較高','中','低'].includes(x.rank)))throw Error('invalid result');
+  const valid=ageConflict?rows.filter(x=>!x.inferred):rows;
   if(resultCache.size>=200)resultCache.delete(resultCache.keys().next().value);
-  resultCache.set(key,rows);renderHits(box,rows,payload);
+  resultCache.set(key,rows);renderHits(box,valid,ageConflict);
  }catch{box.textContent='暫時無法載入門牌資料，請稍後再試'}
  finally{pending.delete(btn)}
 });
