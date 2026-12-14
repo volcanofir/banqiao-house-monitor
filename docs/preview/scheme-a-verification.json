@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-12-14T13:33:22+00:00",
+  "verifiedAt": "2026-12-14T13:48:43+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-14T13:32:40+00:00",
+  "sourceDataUpdatedAt": "2026-12-14T13:47:42+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-14T13:33:05+00:00",
+    "generatedAt": "2026-12-14T13:48:29+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-14T13:30:24+00:00",
+    "sourceRunCheckedAt": "2026-12-14T13:45:23+00:00",
     "activeSinyiCount": 70,
     "matchedOfficialCount": 70,
     "appliedCount": 70,
@@ -30,7 +30,7 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-14T11:03:24+00:00",
+    "updatedAt": "2026-12-14T13:48:14+00:00",
     "status": "ok",
     "totalCount": 234,
     "uniqueListingCount": 234,
@@ -72,39 +72,24 @@
       }
     ],
     "changes": {
-      "newCount": 2,
+      "newCount": 1,
       "newIds": [
-        "09551e36594207d",
-        "0ae817365942288"
+        "040e81365957768"
       ],
-      "priceChangeCount": 2,
-      "priceChanges": [
-        {
-          "listingId": "087ee236018692d",
-          "from": 1786,
-          "to": 1758,
-          "at": "2026-12-14T11:03:24+00:00"
-        },
-        {
-          "listingId": "02a8ff360279761",
-          "from": 1786,
-          "to": 1758,
-          "at": "2026-12-14T11:03:24+00:00"
-        }
-      ],
-      "removedCount": 2,
+      "priceChangeCount": 0,
+      "priceChanges": [],
+      "removedCount": 1,
       "removedIds": [
-        "0a4cbe36574891a",
-        "0d0194365749189"
+        "0536a934860439d"
       ],
-      "currentChangeCount": 6
+      "currentChangeCount": 2
     },
     "complete": true
   },
   "rakuyaGrouping": {
     "inputCount": 234,
     "regroupedCount": 131,
-    "mergedClusterCount": 49,
+    "mergedClusterCount": 48,
     "absorbedCount": 103,
     "attachedToExistingGroupCount": 105,
     "standaloneGroupCount": 26,
@@ -199,17 +184,17 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-14T13:33:22+00:00",
+    "auditedAt": "2026-12-14T13:48:43+00:00",
     "propertyGroupCount": 169,
     "companyListingCount": 67,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1062
+    "weakIdentityAlreadyMergedPairCount": 1094
   },
-  "snapshotCapturedAt": "2026-12-14T13:32:54+00:00",
-  "companySnapshotCapturedAt": "2026-12-14T13:32:54+00:00",
-  "companyGapGeneratedAt": "2026-12-14T13:33:15+00:00",
+  "snapshotCapturedAt": "2026-12-14T13:47:57+00:00",
+  "companySnapshotCapturedAt": "2026-12-14T13:47:57+00:00",
+  "companyGapGeneratedAt": "2026-12-14T13:48:37+00:00",
   "browserListingCount": 67,
   "companyListingCount": 67,
   "propertyGroupCount": 169,
@@ -363,7 +348,7 @@
   "candidatesWithFloor": 165,
   "candidatesWithYcCaseId": 4,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-14T13:33:05+00:00",
+    "generatedAt": "2026-12-14T13:48:13+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
