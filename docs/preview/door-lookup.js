@@ -109,22 +109,107 @@ function compare(g,{extras,byRoad}){
  }
  return {hits};
 }
+
+const endpoint='https://ebamqlnchakpwyuxzmnk.supabase.co/functions/v1/bq-preview-correct';
+async function request(key,op='read',addr='',rev=0){
+ const auth=JSON.parse(sessionStorage.getItem('bqm-preview-correction-v1')||'null');
+ if(!auth?.token||auth.until<=Date.now())throw Error('login');
+ const res=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{apikey:'sb_publishable_38LhI3s8eZNKkfMz4ID98A_JgR2SpJR','Content-Type':'application/json'},body:JSON.stringify({session:auth.token,key,op,addr,rev}),signal:AbortSignal.timeout(12000)});
+ if(!res.ok)throw Error(({401:'login',409:'conflict',429:'rate'})[res.status]||'offline');
+ return res.json()
+}
+function node(parent,tag,text,css=''){
+ const n=document.createElement(tag);n.textContent=text;n.style.cssText=css;parent.append(n);return n
+}
+function action(parent,text,fn,primary=false){
+ const b=node(parent,'button',text,'border:1px solid #a2c7bf;border-radius:8px;padding:8px 11px;cursor:pointer;font-size:14px;min-height:38px;margin:5px 6px 2px 0;background:'+(primary?'#096956;color:#fff':'#fff;color:#23544e'));
+ b.type='button';b.onclick=fn;return b
+}
+function renderCorrections(box,key,hits,note,state,error='',message=''){
+ box.replaceChildren();
+ const pending=state===null;
+ const current=state?.confirmed,excluded=state?.excluded||[];
+ const visible=hits.filter(h=>!excluded.includes(norm(h.addr.split('（')[0]))&&norm(h.addr.split('（')[0])!==current);
+ const info=node(box,'div',message,'color:#13735d;font-weight:600;margin-bottom:4px');
+ const draw=(value,msg)=>renderCorrections(box,key,hits,note,value,'',msg);
+ async function save(op,addr){
+   const seq=box.dataset.seq;
+   if(op==='confirm'&&current&&current!==addr&&!confirm('將已確認的「'+current+'」改成「'+addr+'」？'))return;
+   if(box.dataset.busy==='1')return;
+   box.dataset.busy='1';info.textContent='儲存中…';
+   try{
+     const v=await request(key,op,addr,state.revision);
+     if(box.dataset.seq===seq){draw(v,'已同步至共用帳號');box.scrollTop=0}
+   }catch(e){
+     if(box.dataset.seq!==seq)return;
+     if(e.message==='conflict'||e.message==='login')renderCorrections(box,key,hits,note,null,e.message);
+     else info.textContent=e.message==='rate'?'操作太頻繁，請稍後再試':'未能確認儲存結果，請重新開啟核對';
+     box.scrollTop=0
+   }finally{box.dataset.busy=''}
+ }
+ function edit(parent,addr=''){
+   box.querySelector('.doorEdit')?.remove();
+   const row=node(parent,'div','');row.className='doorEdit';
+   const input=node(row,'input','','width:100%;padding:10px;border:1px solid #7ba89b;border-radius:8px;font-size:16px;box-sizing:border-box');
+   input.value=addr;input.placeholder='請輸入路段、門牌及樓層';input.maxLength=90;input.setAttribute('aria-label','正確門牌');
+   const submit=()=>{
+     const value=norm(input.value);
+     if(!/[\u4e00-\u9fff].*\d.*號/.test(value)||/[<>~～]/.test(value)||value.length>90){input.setCustomValidity('請填寫單一完整門牌，含路名及號碼');input.reportValidity();return}
+     save('confirm',value)
+   };
+   input.oninput=()=>input.setCustomValidity('');
+   input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}if(e.key==='Escape')row.remove()};
+   action(row,'儲存修正',submit,true);action(row,'取消',()=>row.remove());input.focus();row.scrollIntoView({block:'nearest'})
+ }
+ if(error){
+   info.textContent=error==='login'?'登入後可同步校正門牌。':error==='conflict'?'另一台裝置已修改，這次未儲存。':error==='rate'?'操作過於頻繁，請稍後再試。':'無法讀取共用校正紀錄。';
+   if(error==='login'){
+     const a=node(info,'a','重新登入');a.href='/banqiao-house-monitor/access.html?v=door3&next='+encodeURIComponent(location.pathname+location.search)
+   }else action(info,'重新讀取',()=>reload(box,key,hits,note))
+ }
+ if(current){
+   const area=node(box,'div','','padding:10px;background:#e5f6ec;color:#134b3f;border-radius:8px');
+   node(area,'strong','✓ 人工已確認　'+current);node(area,'br','');
+   action(area,'修正',()=>edit(area,current));action(area,'取消確認',()=>save('clear',''))
+ }
+ const summary=node(box,'div',note||(!hits.length?'無符合門牌':visible.length+' 個其他候選 · 尚未確認'),'margin:6px 0');
+ if(!current)summary.textContent=summary.textContent.replace('個其他候選','個候選');
+ if(!pending&&!visible.length&&!current)action(summary,'填寫正確門牌',()=>edit(summary));
+ for(const h of visible){
+   const addr=norm(h.addr.split('（')[0]);
+   const line=node(box,'div','','padding:8px 0;border-top:1px solid #d2dfda;margin-top:6px');
+   node(line,'b',h.addr+'　可信程度：'+h.rank);
+   node(line,'div',h.reasons.join(' · '),'font-size:13px;opacity:.84');
+   if(!pending){
+     action(line,'✓ 確認正確',()=>save('confirm',addr),true);
+     action(line,'排除',()=>save('exclude',addr));
+     action(line,'修正',()=>edit(line,addr))
+   }
+ }
+ if(excluded.length){
+   const details=node(box,'details','');node(details,'summary','已排除 '+excluded.length+' 個門牌 · 展開復原','cursor:pointer;padding:8px 0');
+   for(const addr of excluded){const row=node(details,'div',addr+'　');action(row,'復原',()=>save('restore',addr))}
+ }
+}
+async function reload(box,key,hits,note){
+ const seq=String(Number(box.dataset.seq||0)+1);box.dataset.seq=seq;
+ renderCorrections(box,key,hits,note,null,'','讀取校正紀錄中…');
+ try{
+   const state=await request(key);
+   if(box.dataset.seq===seq)renderCorrections(box,key,hits,note,state)
+ }catch(e){if(box.dataset.seq===seq)renderCorrections(box,key,hits,note,null,e.message)}
+}
 document.addEventListener('click',async ev=>{
  const btn=ev.target.closest('button.bqDoor');if(!btn)return;
  const box=btn.nextElementSibling;
+ if(box.dataset.busy==='1')return;
  if(!box.hidden){box.hidden=true;btn.setAttribute('aria-expanded','false');return}
  btn.setAttribute('aria-expanded','true');box.hidden=false;box.textContent='比對中…';
  try{
   const g=GAP.propertyGroups.find(x=>String(x.groupId||x.primaryId)===btn.dataset.group);
   if(!g)throw Error();
   const {hits=[],note}=compare(g,await(promise??=prepare()));
-  box.textContent=note||(!hits.length?'無符合門牌':hits.length+' 個候選 · 可信程度依符合條件分級，非確認門牌');
-  for(const h of hits){
-    const line=document.createElement('div'),label=document.createElement('b'),why=document.createElement('div');
-    label.textContent=h.addr+'　可信程度：'+h.rank;
-    why.textContent=h.reasons.join(' · ');line.style.cssText='padding:8px 0;border-top:1px solid #d2dfda;margin-top:6px';why.style.cssText='font-size:13px;opacity:.84';
-    line.append(label,why);box.append(line)
-  }
+  await reload(box,btn.dataset.group,hits,note);
  }catch{promise=null;box.textContent='暫時無法載入門牌資料，請稍後再試'}
 });
 })();
