@@ -3,6 +3,8 @@ on:
   schedule:
     # Taiwan time 10:43 daily, allowing retries on later days.
     - cron: '43 2 * * *'
+    # Release days, Taiwan 08:00–12:00 hourly.
+    - cron: '0 0-4 1,11,21 * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -25,14 +27,41 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
+      - name: Check whether extra release-day polling is needed
+        id: poll
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          python - <<'PY'
+          import json, datetime, os
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          today=datetime.datetime.now(ZoneInfo("Asia/Taipei")).strftime("%Y%m%d")
+          status=Path("docs/preview/real-price-sync.json")
+          releases=Path("docs/preview/real-price-releases.json")
+          try:
+              info=json.loads(status.read_text())
+              history=json.loads(releases.read_text())
+              done=info.get("period")==today and info.get("status")=="success" and today in history
+          except (OSError, ValueError, TypeError):
+              done=False
+          skip=os.environ["EVENT_NAME"]=="schedule" and os.environ["SCHEDULE"]=="0 0-4 1,11,21 * *" and done
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("skip="+str(skip).lower(),file=f)
+          PY
       - uses: actions/setup-python@v6
+        if: steps.poll.outputs.skip != 'true'
         with:
           python-version: '3.12'
       - name: Test parser and deduplication
+        if: steps.poll.outputs.skip != 'true'
         run: python -m unittest discover -s tests -p test_sync_banqiao_real_prices.py
       - name: Download official release and sync verified transactions
+        if: steps.poll.outputs.skip != 'true'
         run: python scripts/sync_banqiao_real_prices.py
       - name: Publish seven-road reference and release status
+        if: steps.poll.outputs.skip != 'true'
         shell: bash
         run: |
           set -e
