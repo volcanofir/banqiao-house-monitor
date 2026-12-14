@@ -21,6 +21,7 @@ INGEST = "https://ebamqlnchakpwyuxzmnk.supabase.co/functions/v1/banqiao-moi-impo
 AUDIENCE = "banqiao-moi-import-v1"
 INDEX = Path("docs/preview/door-areas-v2.json")
 STATUS = Path("docs/preview/real-price-sync.json")
+RELEASES = Path("docs/preview/real-price-releases.json")
 ROADS = re.compile(r"^(三民路[12]段|中山路2段|光復街|林森街|翠華街|萬安街)")
 FIELDS = (
  "鄉鎮市區","交易標的","土地位置建物門牌","土地移轉總面積平方公尺","都市土地使用分區",
@@ -153,6 +154,22 @@ def merge_index(existing, rows):
     return out
 
 
+def publish_releases(rows, period):
+    history=json.loads(RELEASES.read_text(encoding="utf-8")) if RELEASES.exists() else {}
+    items=[]
+    for r in rows:
+        addr=road_address(r["土地位置建物門牌"])
+        road=ROADS.match(addr)
+        if not road: continue
+        def number(k):
+            try: return float(r[k]) if r[k] else None
+            except (ValueError, TypeError): return None
+        unit=number("單價元平方公尺")
+        items.append({"id":r["編號"],"road":road.group(0),"address":addr,"date":r["交易年月日"],"type":r["建物型態"],"target":r["交易標的"],"floor":r["移轉層次"],"height":r["總樓層數"],"ping":ping(r["建物移轉總面積平方公尺"]),"price":number("總價元"),"unit":unit/0.3025 if unit is not None else None})
+    history[period]=items
+    RELEASES.write_text(json.dumps(history,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")
+
+
 def oidc():
     url=os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
     sep="&" if "?" in url else "?"
@@ -170,6 +187,7 @@ def main():
     response=json.loads(request(INGEST,{"Authorization":"Bearer "+oidc(),"Content-Type":"application/json"},json.dumps({"period":period,"sha":sha,"rows":rows},ensure_ascii=False).encode(),max_bytes=100_000))
     if response.get("period")!=period or response.get("received")!=len(rows):
         raise ValueError("database import verification failed")
+    publish_releases(rows,period)
     if new!=old: INDEX.write_text(json.dumps(new,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     previous=json.loads(STATUS.read_text(encoding="utf-8")) if STATUS.exists() else {}
     info={"source":"內政部地政司 本期發布之不動產買賣實價登錄批次資料","sourceUrl":ZIP_URL,"period":period,"archiveSha256":sha,"received":len(rows),"referenceRows":len(new),"status":"success"}
