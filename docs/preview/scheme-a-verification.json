@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-12-14T16:18:12+00:00",
+  "verifiedAt": "2026-12-14T16:33:18+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-14T16:17:37+00:00",
+  "sourceDataUpdatedAt": "2026-12-14T16:32:27+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-14T16:18:00+00:00",
+    "generatedAt": "2026-12-14T16:33:06+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-14T16:15:27+00:00",
+    "sourceRunCheckedAt": "2026-12-14T16:30:22+00:00",
     "activeSinyiCount": 70,
     "matchedOfficialCount": 70,
     "appliedCount": 70,
@@ -30,14 +30,14 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-14T13:48:14+00:00",
+    "updatedAt": "2026-12-14T16:32:55+00:00",
     "status": "ok",
-    "totalCount": 234,
-    "uniqueListingCount": 234,
+    "totalCount": 232,
+    "uniqueListingCount": 232,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 122,
+        "count": 121,
         "pages": 7
       },
       {
@@ -67,31 +67,30 @@
       },
       {
         "road": "光復街",
-        "count": 12,
+        "count": 11,
         "pages": 1
       }
     ],
     "changes": {
-      "newCount": 1,
-      "newIds": [
-        "040e81365957768"
-      ],
+      "newCount": 0,
+      "newIds": [],
       "priceChangeCount": 0,
       "priceChanges": [],
-      "removedCount": 1,
+      "removedCount": 2,
       "removedIds": [
-        "0536a934860439d"
+        "0263ba35474795e",
+        "078b25318756375"
       ],
       "currentChangeCount": 2
     },
     "complete": true
   },
   "rakuyaGrouping": {
-    "inputCount": 234,
-    "regroupedCount": 131,
+    "inputCount": 232,
+    "regroupedCount": 130,
     "mergedClusterCount": 48,
-    "absorbedCount": 103,
-    "attachedToExistingGroupCount": 105,
+    "absorbedCount": 102,
+    "attachedToExistingGroupCount": 104,
     "standaloneGroupCount": 26,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
@@ -184,21 +183,21 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-14T16:18:12+00:00",
+    "auditedAt": "2026-12-14T16:33:18+00:00",
     "propertyGroupCount": 170,
     "companyListingCount": 67,
     "companyMatchCount": 41,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1078
+    "weakIdentityAlreadyMergedPairCount": 1067
   },
-  "snapshotCapturedAt": "2026-12-14T16:17:49+00:00",
-  "companySnapshotCapturedAt": "2026-12-14T16:17:49+00:00",
-  "companyGapGeneratedAt": "2026-12-14T16:18:08+00:00",
+  "snapshotCapturedAt": "2026-12-14T16:32:41+00:00",
+  "companySnapshotCapturedAt": "2026-12-14T16:32:41+00:00",
+  "companyGapGeneratedAt": "2026-12-14T16:33:13+00:00",
   "browserListingCount": 67,
   "companyListingCount": 67,
   "propertyGroupCount": 170,
-  "rawListingCount": 817,
+  "rawListingCount": 815,
   "comparisonCount": 170,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -268,7 +267,7 @@
     "missing": 125,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 107,
+  "crossPlatformMergedGroupCount": 106,
   "crossSourceReviewCount": 14,
   "preview591Regroup": {
     "original591TopLevel": 101,
@@ -348,7 +347,7 @@
   "candidatesWithFloor": 166,
   "candidatesWithYcCaseId": 4,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-14T16:18:00+00:00",
+    "generatedAt": "2026-12-14T16:32:54+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
