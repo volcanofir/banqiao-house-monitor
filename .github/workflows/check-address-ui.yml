@@ -1,0 +1,38 @@
+name: Preview address-only browser check
+on:
+  push:
+    branches: ['feature/bq-preview-door-v2']
+    paths: ['docs/preview/**','.github/workflows/check-address-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --no-save --ignore-scripts puppeteer-core@24.16.0
+          python3 -m http.server 8130 -d docs --bind 127.0.0.1 > /tmp/server-log 2>&1 &
+          node --input-type=module <<'JS'
+          import puppeteer from 'puppeteer-core'
+          import assert from 'node:assert/strict'
+          const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
+          const p=await browser.newPage()
+          p.on('pageerror',e=>console.log('BUG',e.message))
+          await p.goto('http://127.0.0.1:8130/preview/')
+          await p.waitForSelector('.bqDoor',{timeout:20000})
+          await p.evaluate(()=>document.querySelectorAll('.bqDoor').forEach(b=>b.click()))
+          await p.waitForFunction(()=>[...document.querySelectorAll('.bqDoor')].every(b=>b.nextElementSibling.textContent&&!b.nextElementSibling.textContent.includes('比對中')))
+          const stats=await p.evaluate(()=>{
+           const boxes=[...document.querySelectorAll('.bqDoor')].map(b=>b.nextElementSibling.textContent)
+           return [boxes.length,...['個候選','暫時無法','可信程度：較高','可信程度：中','可信程度：低','不一致','無符合門牌'].map(k=>boxes.filter(x=>x.includes(k)).length),document.querySelectorAll('.rent-item .bqDoor').length]
+          })
+          console.log('STATS',JSON.stringify(stats))
+          assert(stats[0]>0&&stats[1]>0&&stats[2]===0&&stats.at(-1)===0)
+          await p.setViewport({width:390,height:844})
+          assert(await p.evaluate(()=>{let b=document.querySelector('.bqDoor');b.click();return b.nextElementSibling.hidden}))
+          await browser.close()
+          JS
