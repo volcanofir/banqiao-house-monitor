@@ -10932,6 +10932,9 @@
 
 .compare-card strong.metric-filter-link,.metric strong.metric-filter-link{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .compare-card strong.metric-filter-link:focus-visible,.metric strong.metric-filter-link:focus-visible{outline:3px solid #124b37;outline-offset:4px;border-radius:8px}
+
+.compare-card strong.metric-filter-link,.metric strong.metric-filter-link{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.compare-card strong.metric-filter-link:focus-visible,.metric strong.metric-filter-link:focus-visible{outline:3px solid #124b37;outline-offset:4px;border-radius:8px}
 </style>
 <script>
 /* BQM_INLINE_AUTH_V5 */
@@ -10943,7 +10946,7 @@
   const GRACE_KEY = 'bqm-access-grace-v6';
   const GRACE_MS = 3 * 60 * 1000;
   const BASE = '/banqiao-house-monitor/';
-  const LOGIN = BASE + 'access.html?v=20261009h&door=3';
+  const LOGIN = BASE + 'access.html?v=20261009h';
   const shield = document.getElementById('bqm-auth-shield');
 
   if (['127.0.0.1','localhost','::1'].includes(location.hostname)) {
@@ -15657,6 +15660,7 @@ function renderGroups(){
 
 
 
+
 function rentalPrice(x){const n=Number(x?.rent);return Number.isFinite(n)&&n>0?`${Math.round(n).toLocaleString('zh-TW')} 元/月`:'租金未取得'}
 function rentalFirstSeenMs(x){const t=new Date(x?.firstSeenAt||0).getTime();return Number.isFinite(t)?t:0}
 function rentalIsNew(x){
@@ -15929,6 +15933,6 @@ function bindCompanyMetricFilters(){
 }
 bindCompanyMetricFilters();
 </script>
-<script src="door-lookup.js?v=3" defer></script>
+<script src="door-lookup.js?v=2" defer></script>
 </body>
 </html>
