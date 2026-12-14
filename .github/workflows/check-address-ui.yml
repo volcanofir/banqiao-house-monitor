@@ -36,3 +36,18 @@ jobs:
           assert(await p.evaluate(()=>{let b=document.querySelector('.bqDoor');b.click();return b.nextElementSibling.hidden}))
           await browser.close()
           JS
+      - name: Verify public Preview assets
+        run: |
+          base=https://volcanofir.github.io/banqiao-house-monitor/preview
+          for i in {1..15}; do
+            if curl -fsS --max-time 12 "$base/?check=$GITHUB_RUN_ID-$i" -o /tmp/live.html && grep -q 'door-lookup.js?v=2' /tmp/live.html && grep -q 'bqDoor' /tmp/live.html; then
+              for name in door-lookup.js door-areas-v2.json; do
+                curl -fsS --max-time 15 "$base/$name?check=$GITHUB_RUN_ID" -o /tmp/live
+                cmp "/tmp/live" "docs/preview/$name"
+              done
+              echo 'TEST Live Preview card and both assets verified'
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1
