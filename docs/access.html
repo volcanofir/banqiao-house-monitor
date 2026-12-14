@@ -95,8 +95,8 @@ button:disabled{opacity:.65;cursor:wait}
         return;
       }
       // Sinyi uses the original credentials for a scoped server session.
-      if (/^\/banqiao-house-monitor\/Sy-bq(?:\/|$)/.test(new URL(next, location.origin).pathname)) {
-        const key = 'bqm-sinyi-scoped-session-v2';
+      if (isPreview || /^\/banqiao-house-monitor\/Sy-bq(?:\/|$)/.test(new URL(next, location.origin).pathname)) {
+        const key = isPreview ? 'bqm-preview-correction-v1' : 'bqm-sinyi-scoped-session-v2';
         const ctrl = new AbortController();
         const timeout = setTimeout(() => ctrl.abort(), 12000);
         try {
@@ -108,18 +108,19 @@ button:disabled{opacity:.65;cursor:wait}
             cache:'no-store',signal:ctrl.signal
           });
           if (!res.ok) {
+            if(isPreview)throw Error('offline');
             msg.textContent = res.status===429 ? '驗證次數過多，請稍後再試' : '網站授權暫時無法完成，請重新登入';
             return;
           }
           const data = await res.json();
           if (typeof data.session !== 'string' || Number(data.expires) <= Date.now()) {
+            if(isPreview)throw Error('offline');
             msg.textContent='網站授權未完成，請重新登入';
             return;
           }
           sessionStorage.setItem(key, JSON.stringify({token:data.session,until:Number(data.expires)}));
         } catch (_) {
-          msg.textContent='授權服務暫時無法連線，請重新登入';
-          return;
+          if(!isPreview){msg.textContent='授權服務暫時無法連線，請重新登入';return;}
         } finally { clearTimeout(timeout); }
       }
       try { sessionStorage.removeItem(LOCK_KEY); } catch (_) {}
