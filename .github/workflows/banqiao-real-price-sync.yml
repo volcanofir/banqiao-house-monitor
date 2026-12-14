@@ -38,7 +38,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/preview/door-areas-v2.json docs/preview/real-price-sync.json
+          git add docs/preview/door-areas-v2.json docs/preview/real-price-sync.json docs/preview/real-price-releases.json
           if git diff --cached --quiet; then
             echo "Current release already synchronized."
             exit 0
