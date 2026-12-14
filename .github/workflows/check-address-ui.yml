@@ -82,3 +82,20 @@ jobs:
           echo "CHECK unauthenticated request $code"
           test "$code" = 401
 
+      - name: Verify public Preview assets
+        run: |
+          base=https://volcanofir.github.io/banqiao-house-monitor/preview
+          for i in {1..15}; do
+            if curl -fsS --max-time 12 "$base/?check=$GITHUB_RUN_ID-$i" -o /tmp/live.html && grep -q 'door-lookup.js?v=3' /tmp/live.html && grep -q 'bqDoor' /tmp/live.html; then
+              for name in door-lookup.js door-areas-v2.json; do
+                curl -fsS --max-time 15 "$base/$name?check=$GITHUB_RUN_ID" -o /tmp/live
+                cmp "/tmp/live" "docs/preview/$name"
+              done
+              curl -fsS --max-time 15 "$base/../access.html?check=$GITHUB_RUN_ID" -o /tmp/access
+              cmp /tmp/access docs/access.html
+              echo 'TEST Live Preview card and both assets verified'
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1
