@@ -1,0 +1,84 @@
+name: Preview address-only browser check
+on:
+  push:
+    branches: ['feature/preview-door-actions-v1']
+    paths: ['docs/preview/**','.github/workflows/check-address-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --no-save --ignore-scripts puppeteer-core@24.16.0
+          python3 -m http.server 8130 -d docs --bind 127.0.0.1 > /tmp/server-log 2>&1 &
+          node --input-type=module <<'JS'
+          import puppeteer from 'puppeteer-core'
+          import assert from 'node:assert/strict'
+          const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
+          const p=await browser.newPage()
+          p.on('pageerror',e=>console.log('BUG',e.message))
+          await p.goto('http://127.0.0.1:8130/preview/')
+          await p.waitForSelector('.bqDoor',{timeout:20000})
+          await p.evaluate(()=>document.querySelectorAll('.bqDoor').forEach(b=>b.click()))
+          await p.waitForFunction(()=>[...document.querySelectorAll('.bqDoor')].every(b=>b.nextElementSibling.textContent&&!b.nextElementSibling.textContent.includes('比對中')))
+          const stats=await p.evaluate(()=>{
+           const boxes=[...document.querySelectorAll('.bqDoor')].map(b=>b.nextElementSibling.textContent)
+           return [boxes.length,...['個候選','暫時無法','可信程度：較高','可信程度：中','可信程度：低','不一致','無符合門牌'].map(k=>boxes.filter(x=>x.includes(k)).length),document.querySelectorAll('.rent-item .bqDoor').length]
+          })
+          console.log('STATS',JSON.stringify(stats))
+          assert(stats[0]>0&&stats[1]>0&&stats[2]===0&&stats.at(-1)===0)
+          await p.setViewport({width:390,height:844})
+          assert(await p.evaluate(()=>{let b=document.querySelector('.bqDoor');b.click();return b.nextElementSibling.hidden}))
+          assert(await p.evaluate(()=>document.querySelector('.bqDoor + div a')?.textContent==='重新登入'))
+          const data=new Map()
+          await p.setRequestInterception(true)
+          p.on('request',async r=>{
+            if(!r.url().endsWith('/bq-preview-correct'))return r.continue()
+            const headers={'access-control-allow-origin':'*','access-control-allow-methods':'POST,OPTIONS','access-control-allow-headers':'apikey,content-type'}
+            if(r.method()==='OPTIONS')return r.respond({status:204,headers})
+            const {op,key,addr,rev}=JSON.parse(r.postData())
+            const row=data.get(key)||{revision:0,confirmed:null,excluded:[]}
+            if(op!=='read'){
+              assert.equal(row.revision,rev)
+              row.revision++
+              if(op==='exclude')row.excluded.push(addr)
+              if(op==='restore')row.excluded=[]
+              if(op==='confirm')row.confirmed=addr
+              if(op==='clear')row.confirmed=null
+              data.set(key,row)
+            }
+            return r.respond({status:200,contentType:'application/json',headers,body:JSON.stringify(row)})
+          })
+          await p.evaluate(()=>sessionStorage.setItem('bqm-preview-correction-v1',JSON.stringify({token:'mock',until:Date.now()+60000})))
+          const open=async key=>{
+            await p.waitForSelector('.bqDoor')
+            await p.evaluate(k=>{const b=[...document.querySelectorAll('.bqDoor')].find(b=>b.dataset.group===k);if(b.getAttribute('aria-expanded')==='true')b.click();b.click();b.nextElementSibling.id='testBox'},key)
+            await p.waitForSelector('#testBox button')
+          }
+          const click=async t=>p.evaluate(s=>[...document.querySelectorAll('#testBox button')].find(b=>b.textContent.includes(s)).click(),t)
+          const wait=async t=>p.waitForFunction(s=>document.querySelector('#testBox').textContent.includes(s),{timeout:5000},t)
+          const key=await p.evaluate(()=>[...document.querySelectorAll('.bqDoor')].find(b=>b.nextElementSibling.querySelector('b')).dataset.group)
+          await open(key)
+          await click('排除');await wait('已排除');await click('復原')
+          await p.waitForFunction(()=>!document.querySelector('#testBox details'))
+          await click('確認正確');await wait('人工已確認')
+          p.on('dialog',d=>d.accept())
+          await click('修正')
+          await p.$eval('.doorEdit input',x=>x.value='測試路12號3樓')
+          await click('儲存修正');await wait('人工已確認　測試路12號3樓')
+          await p.reload();await open(key);await wait('人工已確認　測試路12號3樓')
+          await click('取消確認');await wait('已同步')
+          assert.equal(data.get(key).confirmed,null)
+          console.log('CHECK mock mobile correction flow passed')
+          await browser.close()
+          JS
+      - run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H 'Content-Type: application/json' -d '{"session":"invalid","op":"read","key":"test"}' https://ebamqlnchakpwyuxzmnk.supabase.co/functions/v1/bq-preview-correct)
+          echo "CHECK unauthenticated request $code"
+          test "$code" = 401
+
