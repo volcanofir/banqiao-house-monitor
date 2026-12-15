@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-15T02:18:25+00:00",
+  "verifiedAt": "2026-12-15T02:31:47+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,7 +8,7 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-15T02:18:13+00:00",
+    "generatedAt": "2026-12-15T02:31:35+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
@@ -87,8 +87,8 @@
     "regroupedCount": 131,
     "mergedClusterCount": 48,
     "absorbedCount": 103,
-    "attachedToExistingGroupCount": 105,
-    "standaloneGroupCount": 26,
+    "attachedToExistingGroupCount": 104,
+    "standaloneGroupCount": 27,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -180,22 +180,22 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-15T02:18:25+00:00",
-    "propertyGroupCount": 168,
+    "auditedAt": "2026-12-15T02:31:47+00:00",
+    "propertyGroupCount": 170,
     "companyListingCount": 67,
     "companyMatchCount": 41,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1088
+    "weakIdentityAlreadyMergedPairCount": 861
   },
   "snapshotCapturedAt": "2026-12-15T02:17:56+00:00",
   "companySnapshotCapturedAt": "2026-12-15T02:17:56+00:00",
-  "companyGapGeneratedAt": "2026-12-15T02:18:20+00:00",
+  "companyGapGeneratedAt": "2026-12-15T02:31:43+00:00",
   "browserListingCount": 67,
   "companyListingCount": 67,
-  "propertyGroupCount": 168,
-  "rawListingCount": 825,
-  "comparisonCount": 168,
+  "propertyGroupCount": 170,
+  "rawListingCount": 803,
+  "comparisonCount": 170,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -261,7 +261,7 @@
   "counts": {
     "company_match": 41,
     "review": 4,
-    "missing": 123,
+    "missing": 125,
     "unavailable": 0
   },
   "crossPlatformMergedGroupCount": 107,
@@ -277,18 +277,18 @@
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-14T22:46:13+00:00",
-    "totalCount": 234,
-    "uniqueListingCount": 234,
+    "updatedAt": "2026-12-15T02:31:18+00:00",
+    "totalCount": 228,
+    "uniqueListingCount": 228,
     "groupCount": 101,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 131
+        "count": 129
       },
       {
         "road": "三民路二段",
-        "count": 69
+        "count": 65
       },
       {
         "road": "光復街",
@@ -312,17 +312,17 @@
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 226,
-      "layout": 234,
-      "community": 134,
-      "houseAge": 234,
-      "parkingFlag": 234,
-      "unverifiedFloor": 8,
-      "total": 234
+      "floor": 219,
+      "layout": 228,
+      "community": 133,
+      "houseAge": 228,
+      "parkingFlag": 228,
+      "unverifiedFloor": 9,
+      "total": 228
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 51,
-    "historyNotPresentUnconfirmed": 462,
+    "historyMatchedIdCount": 54,
+    "historyNotPresentUnconfirmed": 459,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -340,8 +340,8 @@
     "removed": [],
     "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
   },
-  "candidateCount": 164,
-  "candidatesWithFloor": 164,
+  "candidateCount": 166,
+  "candidatesWithFloor": 166,
   "candidatesWithYcCaseId": 4,
   "detailFloorEnrichment": {
     "generatedAt": "2026-12-15T02:18:12+00:00",
