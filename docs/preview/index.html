@@ -11760,6 +11760,7 @@ main{width:min(1180px,calc(100% - 24px));margin:auto;padding:22px 0 60px}.hero{b
 <div class="compare-card unavailable"><span>已下架</span><strong id="cUnavailable">-</strong></div>
 </div>
 </div></section>
+<section class="panel" id="doorCenter"><div class="stripe"></div><div class="inside"><div class="eyebrow">DOOR MANAGEMENT</div><h2>門牌確認中心</h2><p data-door-status aria-live="polite">等待監控資料…</p><a data-door-link href="?view=doors">進入門牌管理中心</a><div data-door-controls hidden><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><select data-door-road aria-label="路段"><option value="all">全部七路段</option></select><select data-door-filter aria-label="門牌狀態"><option value="pending">全部待確認</option><option value="high">高度符合</option><option value="none">無符合門牌</option><option value="confirmed">已確認</option><option value="unknown">未讀取</option></select><button type="button" data-door-refresh>重新讀取</button></div><div data-door-list></div></div></div></section>
 <section class="panel"><div class="stripe"></div><div class="inside">
 <div class="eyebrow">PROPERTY GROUPS</div><h2 id="listTitle">整併後案件列表</h2>
 <div class="tools">
@@ -16258,7 +16259,8 @@ function bindCompanyMetricFilters(){
 }
 bindCompanyMetricFilters();
 </script>
-<script src="door-lookup.js?v=2" defer></script>
+<script src="door-lookup.js?v=3" defer></script>
 <script src="real-price-releases.js?v=1" defer></script>
+<script src="door-center.js?v=1" defer></script>
 </body>
 </html>
