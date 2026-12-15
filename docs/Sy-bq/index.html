@@ -174,7 +174,7 @@ function roadOf(a){
  return a.replace(/^(?:新北市)?板橋區/,'').match(/^(.+?(?:大道|路|街)(?:[一二三四五六七八九十0-9]+段)?(?:[0-9]+巷)?(?:[0-9]+弄)?)/)?.[1]||'';
 }
 const resultCache=new Map(),pending=new WeakMap();
-const near=(a,b)=>Math.abs(a-b)<=.050001;
+const near=(a,b)=>Math.abs(a-b)<=.010001;
 const numeric=v=>{const m=String(v??'').trim().replaceAll(',','').match(/^(\d+(?:\.\d+)?)\s*(?:坪|年)?$/);return m&&Number.isFinite(+m[1])?+m[1]:null};
 const positive=v=>{const n=numeric(v);return n>0?n:null};
 const ageOf=v=>{const n=numeric(v);return n!==null&&n>=0&&n<=120?n:null};
@@ -256,7 +256,7 @@ async function prepare(){
  }
  return {extras,byRoad};
 }
-const pNear=(x,y)=>Math.abs(x-y)<=.050001;
+const pNear=(x,y)=>Math.abs(x-y)<=.010001;
 function compare(g,{extras,byRoad}){
  const road=norm(g.road),total=pNumeric(g.size),pool=byRoad.get(road);
  if(!pool||!total)return {note:'缺少路段或總坪數'};
