@@ -419,7 +419,7 @@ for panel_id, markup, anchor in [
         if anchor not in final_text:
             raise RuntimeError("Missing panel anchor: " + panel_id)
         final_text = final_text.replace(anchor, markup + "\n" + anchor, 1)
-for filename, version in [("door-lookup.js", "8"), ("door-center.js", "4"), ("real-price-releases.js", "1")]:
+for filename, version in [("door-lookup.js", "8"), ("door-center.js", "5"), ("real-price-releases.js", "1")]:
     final_text = re.sub(r'<script src="' + re.escape(filename) + r'(?:\?[^"]*)?"[^>]*></script>', '', final_text)
     final_text = final_text.replace('</body>', f'<script src="{filename}?v={version}" defer></script>\n</body>', 1)
 PATH.write_text(final_text, encoding="utf-8")
