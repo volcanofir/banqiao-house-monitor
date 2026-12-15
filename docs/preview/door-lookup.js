@@ -63,6 +63,7 @@ function compare(g,{extras,byRoad}){
  const age=ages.length&&!ageConflict?ages.reduce((a,b)=>a+b,0)/ages.length:0;
  const now=new Date(),year=now.getFullYear()+now.getMonth()/12;
  if(!q.f)return {note:'缺少可辨識的單一樓層，請人工確認門牌'};
+ const apartment=[g,...members].some(m=>m.sinyiObjectType===1||String(m.sinyiObjectType)==='1'||/公寓/.test([m.title,m.sourceKind,m.housepriceCaseType,m.structuredCommunity].join(' ')))||!!(q.h&&q.h<=5);
  const exact=new Map,backup=new Map,other=new Map;
  for(const r of pool){
    if(q.lane&&!r.addr.startsWith(q.lane))continue;
@@ -74,6 +75,8 @@ function compare(g,{extras,byRoad}){
    if(aux&&!near(q.aux,r.aux)&&!near(q.aux,r.aux+r.balcony))continue;
    const rp=r.parking>0&&r.parking<r.total?r.parking:0;
    const net=!same&&(q.parking||rp)&&(!park||q.parking)&&(!r.car||rp)&&near(total-(q.parking||0),r.total-rp);
+   if(apartment&&main&&(!aux||!(near(q.aux,r.aux)||near(q.aux,r.aux+r.balcony))))continue;
+   if(apartment&&!same&&!net&&(!main||!aux))continue;
    if(!same&&!net&&!main)continue;
    const diff=age&&r.year?Math.abs(year-r.year-age):null;
    const ageOK=diff!==null&&diff<=2,ageBad=diff!==null&&diff>2;
