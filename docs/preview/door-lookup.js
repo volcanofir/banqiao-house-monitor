@@ -139,7 +139,7 @@ function renderCorrections(box,key,hits,note,state,error='',message=''){
    box.dataset.busy='1';info.textContent='儲存中…';
    try{
      const v=await request(key,op,addr,state.revision);
-     if(box.dataset.seq===seq){draw(v,'已同步至共用帳號');box.scrollTop=0}
+     if(box.dataset.seq===seq){draw(v,'已同步至共用帳號');box.scrollTop=0;document.dispatchEvent(new CustomEvent('bqm-door-saved',{detail:{key,state:v}}))}
    }catch(e){
      if(box.dataset.seq!==seq)return;
      if(e.message==='conflict'||e.message==='login')renderCorrections(box,key,hits,note,null,e.message);
@@ -199,6 +199,7 @@ async function reload(box,key,hits,note){
    if(box.dataset.seq===seq)renderCorrections(box,key,hits,note,state)
  }catch(e){if(box.dataset.seq===seq)renderCorrections(box,key,hits,note,null,e.message)}
 }
+window.bqmDoorCenter={read:key=>request(key),compare:async g=>compare(g,await(promise??=prepare())),open:async(box,g)=>{const {hits=[],note}=compare(g,await(promise??=prepare()));await reload(box,String(g.groupId||g.primaryId),hits,note)}};
 document.addEventListener('click',async ev=>{
  const btn=ev.target.closest('button.bqDoor');if(!btn)return;
  const box=btn.nextElementSibling;
