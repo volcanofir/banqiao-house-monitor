@@ -366,8 +366,8 @@ function action(parent,text,fn,primary=false){
 function renderCorrections(box,key,hits,note,state,error='',message=''){
  box.replaceChildren();
  const pending=state===null;
- const current=state?.confirmed,excluded=state?.excluded||[];
- const visible=hits.filter(h=>!excluded.includes(norm(h.addr.split('（')[0]))&&norm(h.addr.split('（')[0])!==current);
+ const current=state?.confirmed,addresses=state?.confirmed_addresses||(current?[current]:[]),excluded=state?.excluded||[];
+ const visible=hits.filter(h=>!excluded.includes(norm(h.addr.split('（')[0]))&&!addresses.includes(norm(h.addr.split('（')[0])));
  const info=node(box,'div',message,'color:#13735d;font-weight:600;margin-bottom:4px');
  const draw=(value,msg)=>renderCorrections(box,key,hits,note,value,'',msg);
  async function save(op,addr){
@@ -386,19 +386,14 @@ function renderCorrections(box,key,hits,note,state,error='',message=''){
    }finally{box.dataset.busy=''}
  }
  function edit(parent,addr=''){
-   box.querySelector('.doorEdit')?.remove();
-   const row=node(parent,'div','');row.className='doorEdit';
-   const input=node(row,'input','','width:100%;padding:10px;border:1px solid #7ba89b;border-radius:8px;font-size:16px;box-sizing:border-box');
-   input.value=addr;input.placeholder='請輸入路段、門牌及樓層';input.maxLength=90;input.setAttribute('aria-label','正確門牌');
-   const submit=()=>{
-     const value=norm(input.value);
-     if(!/[\u4e00-\u9fff].*\d.*號/.test(value)||/[<>~～]/.test(value)||value.length>90){input.setCustomValidity('請填寫單一完整門牌，含路名及號碼');input.reportValidity();return}
-     save('confirm',value)
-   };
-   input.oninput=()=>input.setCustomValidity('');
-   input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submit()}if(e.key==='Escape')row.remove()};
-   action(row,'儲存修正',submit,true);action(row,'取消',()=>row.remove());input.focus();row.scrollIntoView({block:'nearest'})
+ box.querySelector('.doorEdit')?.remove();const row=node(parent,'div','');row.className='doorEdit';const fields=node(row,'div','');
+ function append(value=''){if(fields.children.length>=20)return;const line=node(fields,'div','','display:flex;gap:6px;margin:6px 0');const input=node(line,'input','','flex:1;min-width:0;padding:10px;font-size:16px;border:1px solid #7ba89b;border-radius:8px');input.value=value;input.placeholder='路段、門牌及樓層';input.maxLength=90;input.oninput=()=>input.setCustomValidity('');action(line,'移除',()=>{if(fields.children.length>1)line.remove()});}
+ for(const v of (Array.isArray(addr)?addr:[addr]))append(v);
+ action(row,'＋ 新增門牌／樓層',()=>append());
+ action(row,'儲存全部門牌',()=>{const inputs=[...fields.querySelectorAll('input')],values=inputs.map(i=>norm(i.value));for(let i=0;i<values.length;i++){if(!/[\u4e00-\u9fff].*\d.*號/.test(values[i])||/[<>~～、，,；;]/.test(values[i])||values.indexOf(values[i])!==i){inputs[i].setCustomValidity('請填寫單一完整且不重複的門牌');inputs[i].reportValidity();return}}save('confirm_many',values)},true);
+ action(row,'取消',()=>row.remove());fields.querySelector('input')?.focus();
  }
+
  if(error){
    info.textContent=error==='login'?'登入後可同步校正門牌。':error==='conflict'?'另一台裝置已修改，這次未儲存。':error==='rate'?'操作過於頻繁，請稍後再試。':'無法讀取共用校正紀錄。';
    if(error==='login'){
@@ -407,8 +402,8 @@ function renderCorrections(box,key,hits,note,state,error='',message=''){
  }
  if(current){
    const area=node(box,'div','','padding:10px;background:#e5f6ec;color:#134b3f;border-radius:8px');
-   node(area,'strong','✓ 人工已確認　'+current);node(area,'br','');
-   action(area,'修正',()=>edit(area,current));action(area,'取消確認',()=>save('clear',''))
+   node(area,'strong','✓ 人工已確認 '+addresses.length+' 個門牌');for(const a of addresses)node(area,'div',a);
+   action(area,'修正／新增門牌',()=>edit(area,addresses));action(area,'取消確認',()=>save('clear',''))
  }
  const summary=node(box,'div',note||(!hits.length?'無符合門牌':visible.length+' 個其他候選 · 尚未確認'),'margin:6px 0');
  if(!current)summary.textContent=summary.textContent.replace('個其他候選','個候選');
@@ -419,9 +414,9 @@ function renderCorrections(box,key,hits,note,state,error='',message=''){
    node(line,'b',h.addr+'　可信程度：'+h.rank);
    node(line,'div',h.reasons.join(' · '),'font-size:13px;opacity:.84');
    if(!pending){
-     action(line,'✓ 確認正確',()=>save('confirm',addr),true);
+     action(line,'✓ 確認正確',()=>current?edit(line,[...addresses,addr]):save('confirm_many',[addr]),true);
      action(line,'排除',()=>save('exclude',addr));
-     action(line,'修正',()=>edit(line,addr))
+     action(line,'修正',()=>edit(line,current?[...addresses,addr]:[addr]))
    }
  }
  if(excluded.length){
