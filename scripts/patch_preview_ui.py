@@ -409,7 +409,24 @@ if "scheme-a-canonical-v4-sinyi-rakuya-floor-neartie" in final_text:
     raise RuntimeError("Canonical Preview UI composition failed; stale v4 integrity guard remains")
 if final_text.count("function verificationMatches(") != 1:
     raise RuntimeError("Canonical Preview UI composition failed; duplicate verificationMatches runtime")
+
+# Preserve official releases and shared door management on every canonical rebuild.
+for panel_id, markup, anchor in [
+    ("doorCenter", "<section class=\"panel\" id=\"doorCenter\"><div class=\"stripe\"></div><div class=\"inside\"><div class=\"eyebrow\">DOOR MANAGEMENT</div><h2>門牌確認中心</h2><p data-door-status aria-live=\"polite\">等待監控資料…</p><a data-door-link href=\"?view=doors\">進入門牌管理中心</a><div data-door-controls hidden><div style=\"display:flex;gap:8px;flex-wrap:wrap;margin:12px 0\"><select data-door-road aria-label=\"路段\"><option value=\"all\">全部七路段</option></select><select data-door-filter aria-label=\"門牌狀態\"><option value=\"pending\">全部待確認</option><option value=\"high\">高度符合</option><option value=\"none\">無符合門牌</option><option value=\"confirmed\">已確認</option><option value=\"unknown\">未讀取</option></select><button type=\"button\" data-door-refresh>重新讀取</button></div><div data-door-list></div></div></div></section>", '<section class="panel"><div class="stripe"></div><div class="inside">\n<div class="eyebrow">PROPERTY GROUPS'),
+    ("realPriceRelease", "<section class=\"panel\" id=\"realPriceRelease\"><div class=\"stripe\"></div><div class=\"inside\"><div class=\"eyebrow\">OFFICIAL REAL PRICE</div><h2>最新實價登錄</h2><div data-status aria-live=\"polite\">正在讀取公布資料…</div><label>公布期別 <select aria-label=\"公布期別\"></select></label><div data-counts style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:4px 12px;margin:10px 0\"></div><details><summary style=\"cursor:pointer;font-weight:700;padding:8px 0\">展開最新成交明細</summary><div data-list></div></details></div></section>", '<section class="panel"><div class="stripe"></div><div class="inside"><div class="eyebrow">MONITOR STATUS'),
+]:
+    if f'id="{panel_id}"' not in final_text:
+        if anchor not in final_text:
+            raise RuntimeError("Missing panel anchor: " + panel_id)
+        final_text = final_text.replace(anchor, markup + "\n" + anchor, 1)
+for filename, version in [("door-lookup.js", "3"), ("door-center.js", "1"), ("real-price-releases.js", "1")]:
+    final_text = re.sub(r'<script src="' + re.escape(filename) + r'(?:\?[^"]*)?"[^>]*></script>', '', final_text)
+    final_text = final_text.replace('</body>', f'<script src="{filename}?v={version}" defer></script>\n</body>', 1)
+PATH.write_text(final_text, encoding="utf-8")
+
 final_required = [
+    'id="doorCenter"',
+    'id="realPriceRelease"',
     'id="marketSwitch"',
     'data-market="sale"',
     'data-market="rent"',
