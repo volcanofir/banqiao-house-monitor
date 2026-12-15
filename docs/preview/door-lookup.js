@@ -19,7 +19,7 @@ async function prepare(){
  }
  return {extras,byRoad};
 }
-const near=(x,y)=>Math.abs(x-y)<=.050001;
+const near=(x,y)=>Math.abs(x-y)<=.010001;
 function compare(g,{extras,byRoad}){
  const road=norm(g.road),total=numeric(g.size),pool=byRoad.get(road);
  if(!pool||!total)return {note:'缺少路段或總坪數'};
