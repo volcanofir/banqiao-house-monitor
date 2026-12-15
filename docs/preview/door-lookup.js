@@ -114,7 +114,7 @@ const endpoint='https://ebamqlnchakpwyuxzmnk.supabase.co/functions/v1/bq-preview
 async function request(key,op='read',addr='',rev=0){
  const auth=JSON.parse(sessionStorage.getItem('bqm-preview-correction-v1')||'null');
  if(!auth?.token||auth.until<=Date.now())throw Error('login');
- const res=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{apikey:'sb_publishable_38LhI3s8eZNKkfMz4ID98A_JgR2SpJR','Content-Type':'application/json'},body:JSON.stringify({session:auth.token,key,op,addr,rev}),signal:AbortSignal.timeout(12000)});
+ const res=await fetch(endpoint,{method:'POST',cache:'no-store',headers:{apikey:'sb_publishable_38LhI3s8eZNKkfMz4ID98A_JgR2SpJR','Content-Type':'application/json'},body:JSON.stringify(op==='batch_read'?{session:auth.token,op,keys:key}:{session:auth.token,key,op,addr,rev}),signal:AbortSignal.timeout(12000)});
  if(!res.ok)throw Error(({401:'login',409:'conflict',429:'rate'})[res.status]||'offline');
  return res.json()
 }
@@ -199,7 +199,7 @@ async function reload(box,key,hits,note){
    if(box.dataset.seq===seq)renderCorrections(box,key,hits,note,state)
  }catch(e){if(box.dataset.seq===seq)renderCorrections(box,key,hits,note,null,e.message)}
 }
-window.bqmDoorCenter={read:key=>request(key),compare:async g=>compare(g,await(promise??=prepare())),open:async(box,g)=>{const {hits=[],note}=compare(g,await(promise??=prepare()));await reload(box,String(g.groupId||g.primaryId),hits,note)}};
+window.bqmDoorCenter={batch:keys=>request(keys,'batch_read'),read:key=>request(key),compare:async g=>compare(g,await(promise??=prepare())),open:async(box,g)=>{const {hits=[],note}=compare(g,await(promise??=prepare()));await reload(box,String(g.groupId||g.primaryId),hits,note)}};
 document.addEventListener('click',async ev=>{
  const btn=ev.target.closest('button.bqDoor');if(!btn)return;
  const box=btn.nextElementSibling;
