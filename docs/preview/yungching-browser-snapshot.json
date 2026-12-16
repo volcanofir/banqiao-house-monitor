@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-16T16:03:11+00:00",
+  "capturedAt": "2026-12-16T16:18:08+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -1475,33 +1475,6 @@
       "floorEvidence": "verified cache 2026-09-15T05:19:42+00:00"
     },
     {
-      "id": "7450646",
-      "road": "板橋區三民路二段",
-      "title": "三面採光格局方正｜方正大四房｜近中原捷運站",
-      "price": 1198,
-      "area": 24.95,
-      "floor": "4/5樓",
-      "address": "新北市板橋區三民路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7450646",
-      "sourceMode": "yungching_official_api",
-      "text": "三面採光格局方正｜方正大四房｜近中原捷運站 新北市板橋區三民路二段 公寓 建坪24.95 4/5樓 4房(室)2廳1衛 1198萬",
-      "rawText": "三面採光格局方正｜方正大四房｜近中原捷運站 新北市板橋區三民路二段 公寓 建坪24.95 4/5樓 4房(室)2廳1衛 1198萬",
-      "patternInfo": {
-        "room": 4,
-        "livingRoom": 2,
-        "bathRoom": 1,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 4,
-        "toFloor": 4,
-        "upFloor": 5
-      }
-    },
-    {
       "id": "7277820",
       "road": "板橋區三民路二段",
       "title": "埔墘優質三樓三房|三房皆可放雙人床",
@@ -1545,6 +1518,33 @@
         "room": 3,
         "livingRoom": 2,
         "bathRoom": 2,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 5
+      }
+    },
+    {
+      "id": "7450646",
+      "road": "板橋區三民路二段",
+      "title": "三面採光格局方正｜方正大四房｜近中原捷運站",
+      "price": 1198,
+      "area": 24.95,
+      "floor": "4/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7450646",
+      "sourceMode": "yungching_official_api",
+      "text": "三面採光格局方正｜方正大四房｜近中原捷運站 新北市板橋區三民路二段 公寓 建坪24.95 4/5樓 4房(室)2廳1衛 1198萬",
+      "rawText": "三面採光格局方正｜方正大四房｜近中原捷運站 新北市板橋區三民路二段 公寓 建坪24.95 4/5樓 4房(室)2廳1衛 1198萬",
+      "patternInfo": {
+        "room": 4,
+        "livingRoom": 2,
+        "bathRoom": 1,
         "addRoom": null,
         "addLivingRoom": null,
         "addBathRoom": null
@@ -2366,7 +2366,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-16T16:03:25+00:00",
+    "generatedAt": "2026-12-16T16:18:19+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
