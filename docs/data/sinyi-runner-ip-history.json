@@ -1,7 +1,7 @@
 {
   "description": "GitHub Actions runner public egress IP samples and approximate GeoIP locations for Sinyi Banqiao 16-store workflow.",
   "locationAccuracy": "Approximate IP geolocation; not a precise host/runner location.",
-  "updatedAtUtc": "2026-12-16T21:18:16+00:00",
+  "updatedAtUtc": "2026-12-17T01:52:29+00:00",
   "entries": [
     {
       "sampledAtUtc": "2026-10-11T08:36:10+00:00",
@@ -10081,6 +10081,27 @@
       "longitude": -112.0740433,
       "isp": "Microsoft Corporation",
       "org": "Microsoft Limited",
+      "asn": 8075
+    },
+    {
+      "sampledAtUtc": "2026-12-17T01:49:29+00:00",
+      "runId": "49953964274",
+      "runAttempt": "1",
+      "workflow": "信義板橋 16 店相對店資料",
+      "runnerOs": "Linux",
+      "ip": "20.72.213.160",
+      "ipVersion": 4,
+      "status": "ok",
+      "locationNote": "Approximate GeoIP database location, not a physical runner or GPS location.",
+      "geoProvider": "ipwho.is",
+      "country": "United States",
+      "countryCode": "US",
+      "region": "Washington",
+      "city": "Quincy",
+      "latitude": 47.2343031,
+      "longitude": -119.8525549,
+      "isp": "Microsoft Corporation",
+      "org": "Microsoft Corporation",
       "asn": 8075
     }
   ]
