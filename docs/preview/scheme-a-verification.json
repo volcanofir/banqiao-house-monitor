@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-12-17T18:13:26+00:00",
+  "verifiedAt": "2026-12-17T22:09:11+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-17T18:11:48+00:00",
+  "sourceDataUpdatedAt": "2026-12-17T22:08:03+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-17T18:13:08+00:00",
+    "generatedAt": "2026-12-17T22:08:53+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-17T18:00:24+00:00",
+    "sourceRunCheckedAt": "2026-12-17T22:00:24+00:00",
     "activeSinyiCount": 69,
     "matchedOfficialCount": 69,
     "appliedCount": 69,
@@ -30,14 +30,14 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-17T18:13:00+00:00",
+    "updatedAt": "2026-12-17T21:45:41+00:00",
     "status": "ok",
-    "totalCount": 226,
-    "uniqueListingCount": 226,
+    "totalCount": 227,
+    "uniqueListingCount": 227,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 116,
+        "count": 117,
         "pages": 7
       },
       {
@@ -72,33 +72,35 @@
       }
     ],
     "changes": {
-      "newCount": 0,
-      "newIds": [],
+      "newCount": 1,
+      "newIds": [
+        "0a548f36634194b"
+      ],
       "priceChangeCount": 0,
       "priceChanges": [],
       "removedCount": 0,
       "removedIds": [],
-      "currentChangeCount": 0
+      "currentChangeCount": 1
     },
     "complete": true
   },
   "rakuyaGrouping": {
-    "inputCount": 226,
+    "inputCount": 227,
     "regroupedCount": 130,
     "mergedClusterCount": 47,
-    "absorbedCount": 96,
-    "attachedToExistingGroupCount": 105,
-    "standaloneGroupCount": 25,
+    "absorbedCount": 97,
+    "attachedToExistingGroupCount": 106,
+    "standaloneGroupCount": 24,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
   },
   "housepriceIntegrated": true,
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-17T18:01:06+00:00",
+    "updatedAt": "2026-12-17T21:45:38+00:00",
     "status": "ok",
-    "totalCount": 57,
-    "uniqueListingCount": 57,
+    "totalCount": 56,
+    "uniqueListingCount": 56,
     "roadCounts": [
       {
         "road": "中山路二段",
@@ -112,7 +114,7 @@
       },
       {
         "road": "三民路二段",
-        "count": 19,
+        "count": 18,
         "pages": 2
       },
       {
@@ -139,15 +141,17 @@
     "changes": {
       "newIds": [],
       "newCount": 0,
-      "removedIds": [],
-      "removedCount": 0,
+      "removedIds": [
+        "33259075"
+      ],
+      "removedCount": 1,
       "priceChanges": [],
       "priceChangeCount": 0
     },
     "complete": true,
     "detailSummary": {
-      "requestedCount": 57,
-      "completeCount": 57,
+      "requestedCount": 56,
+      "completeCount": 56,
       "failedCount": 0,
       "allComplete": true
     },
@@ -161,12 +165,12 @@
     }
   },
   "housepriceGrouping": {
-    "inputCount": 57,
-    "regroupedCount": 44,
+    "inputCount": 56,
+    "regroupedCount": 43,
     "mergedClusterCount": 10,
     "absorbedCount": 13,
     "attachedToExistingGroupCount": 39,
-    "standaloneGroupCount": 5,
+    "standaloneGroupCount": 4,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 13
@@ -180,21 +184,21 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-17T18:13:26+00:00",
+    "auditedAt": "2026-12-17T22:09:11+00:00",
     "propertyGroupCount": 166,
     "companyListingCount": 67,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1141
+    "weakIdentityAlreadyMergedPairCount": 1171
   },
-  "snapshotCapturedAt": "2026-12-17T18:12:44+00:00",
-  "companySnapshotCapturedAt": "2026-12-17T18:12:44+00:00",
-  "companyGapGeneratedAt": "2026-12-17T18:13:19+00:00",
+  "snapshotCapturedAt": "2026-12-17T22:08:39+00:00",
+  "companySnapshotCapturedAt": "2026-12-17T22:08:39+00:00",
+  "companyGapGeneratedAt": "2026-12-17T22:09:04+00:00",
   "browserListingCount": 67,
   "companyListingCount": 67,
   "propertyGroupCount": 166,
-  "rawListingCount": 828,
+  "rawListingCount": 843,
   "comparisonCount": 166,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -267,28 +271,28 @@
   "crossPlatformMergedGroupCount": 107,
   "crossSourceReviewCount": 13,
   "preview591Regroup": {
-    "original591TopLevel": 100,
-    "regrouped591TopLevel": 87,
-    "regrouped591ClusterCount": 9,
-    "regrouped591AbsorbedCount": 13,
+    "original591TopLevel": 103,
+    "regrouped591TopLevel": 89,
+    "regrouped591ClusterCount": 10,
+    "regrouped591AbsorbedCount": 14,
     "clusterFloorConflictBlocked": 0
   },
   "preview591Warelist": {
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-17T17:59:14+00:00",
-    "totalCount": 215,
-    "uniqueListingCount": 215,
-    "groupCount": 100,
+    "updatedAt": "2026-12-17T21:46:47+00:00",
+    "totalCount": 234,
+    "uniqueListingCount": 234,
+    "groupCount": 103,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 108
+        "count": 128
       },
       {
         "road": "三民路二段",
-        "count": 70
+        "count": 68
       },
       {
         "road": "光復街",
@@ -308,21 +312,21 @@
       },
       {
         "road": "翠華街",
-        "count": 3
+        "count": 4
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 208,
-      "layout": 215,
-      "community": 123,
-      "houseAge": 215,
-      "parkingFlag": 215,
-      "unverifiedFloor": 7,
-      "total": 215
+      "floor": 225,
+      "layout": 234,
+      "community": 138,
+      "houseAge": 234,
+      "parkingFlag": 234,
+      "unverifiedFloor": 9,
+      "total": 234
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 194,
-    "historyNotPresentUnconfirmed": 504,
+    "historyMatchedIdCount": 218,
+    "historyNotPresentUnconfirmed": 495,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -344,7 +348,7 @@
   "candidatesWithFloor": 162,
   "candidatesWithYcCaseId": 2,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-17T18:13:00+00:00",
+    "generatedAt": "2026-12-17T22:08:53+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
