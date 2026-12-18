@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-18T08:38:45+00:00",
+  "capturedAt": "2026-12-18T09:05:49+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -29,7 +29,7 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 74540,
+      "primaryApiListDataLength": 74604,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
       "roadTextCount": 29,
@@ -1202,33 +1202,6 @@
       }
     },
     {
-      "id": "7625213",
-      "road": "板橋區中山路二段",
-      "title": "騰飛大道景觀套房",
-      "price": 820,
-      "area": 9.89,
-      "floor": "8/12樓",
-      "address": "新北市板橋區中山路二段",
-      "type": "住宅大樓",
-      "url": "https://buy.yungching.com.tw/house/7625213",
-      "sourceMode": "yungching_official_api",
-      "text": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 820萬",
-      "rawText": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 820萬",
-      "patternInfo": {
-        "room": 1,
-        "livingRoom": 1,
-        "bathRoom": 1,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 8,
-        "toFloor": 8,
-        "upFloor": 12
-      }
-    },
-    {
       "id": "7599960",
       "road": "板橋區中山路二段",
       "title": "中山路透天金店面",
@@ -1253,6 +1226,33 @@
         "fromFloor": 1,
         "toFloor": 4,
         "upFloor": 4
+      }
+    },
+    {
+      "id": "7625213",
+      "road": "板橋區中山路二段",
+      "title": "騰飛大道景觀套房",
+      "price": 820,
+      "area": 9.89,
+      "floor": "8/12樓",
+      "address": "新北市板橋區中山路二段",
+      "type": "住宅大樓",
+      "url": "https://buy.yungching.com.tw/house/7625213",
+      "sourceMode": "yungching_official_api",
+      "text": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 820萬",
+      "rawText": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 820萬",
+      "patternInfo": {
+        "room": 1,
+        "livingRoom": 1,
+        "bathRoom": 1,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 8,
+        "toFloor": 8,
+        "upFloor": 12
       }
     },
     {
@@ -2366,7 +2366,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-18T08:38:59+00:00",
+    "generatedAt": "2026-12-18T09:06:03+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
