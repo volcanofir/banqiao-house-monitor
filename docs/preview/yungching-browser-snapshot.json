@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-18T06:48:53+00:00",
+  "capturedAt": "2026-12-18T07:04:31+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -1775,6 +1775,33 @@
       }
     },
     {
+      "id": "7559748",
+      "road": "板橋區三民路二段",
+      "title": "板新捷運近公園鼎加美寓",
+      "price": 1248,
+      "area": 22.83,
+      "floor": "5/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7559748",
+      "sourceMode": "yungching_official_api",
+      "text": "板新捷運近公園鼎加美寓 新北市板橋區三民路二段 公寓 建坪22.83 5/5樓 5房(室)3廳2衛 1248萬",
+      "rawText": "板新捷運近公園鼎加美寓 新北市板橋區三民路二段 公寓 建坪22.83 5/5樓 5房(室)3廳2衛 1248萬",
+      "patternInfo": {
+        "room": 5,
+        "livingRoom": 3,
+        "bathRoom": 2,
+        "addRoom": 4,
+        "addLivingRoom": 1,
+        "addBathRoom": 1
+      },
+      "floorInfo": {
+        "fromFloor": 5,
+        "toFloor": 5,
+        "upFloor": 5
+      }
+    },
+    {
       "id": "7512495",
       "road": "板橋區三民路二段",
       "title": "近板新捷運站｜三樓美寓｜方正大三房｜天然瓦斯",
@@ -1826,33 +1853,6 @@
         "fromFloor": 12,
         "toFloor": 12,
         "upFloor": 12
-      }
-    },
-    {
-      "id": "7559748",
-      "road": "板橋區三民路二段",
-      "title": "板新捷運近公園鼎加美寓",
-      "price": 1248,
-      "area": 22.83,
-      "floor": "5/5樓",
-      "address": "新北市板橋區三民路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7559748",
-      "sourceMode": "yungching_official_api",
-      "text": "板新捷運近公園鼎加美寓 新北市板橋區三民路二段 公寓 建坪22.83 5/5樓 5房(室)3廳2衛 1248萬",
-      "rawText": "板新捷運近公園鼎加美寓 新北市板橋區三民路二段 公寓 建坪22.83 5/5樓 5房(室)3廳2衛 1248萬",
-      "patternInfo": {
-        "room": 5,
-        "livingRoom": 3,
-        "bathRoom": 2,
-        "addRoom": 4,
-        "addLivingRoom": 1,
-        "addBathRoom": 1
-      },
-      "floorInfo": {
-        "fromFloor": 5,
-        "toFloor": 5,
-        "upFloor": 5
       }
     },
     {
@@ -2366,7 +2366,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-18T06:49:08+00:00",
+    "generatedAt": "2026-12-18T07:04:47+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
