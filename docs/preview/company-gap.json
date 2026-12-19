@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T22:32:18+00:00",
-  "sourceDataUpdatedAt": "2026-12-18T22:31:37+00:00",
+  "generatedAt": "2026-12-19T01:33:15+00:00",
+  "sourceDataUpdatedAt": "2026-12-19T01:32:25+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
   "company": "永慶房屋",
   "companyDataSource": "永慶房仲網官方公開搜尋頁：Surfshark → Chromium → 實際渲染 DOM；缺樓層時同路徑開官方案件頁補值",
   "companyListingCount": 68,
-  "companySnapshotCapturedAt": "2026-12-18T22:32:03+00:00",
+  "companySnapshotCapturedAt": "2026-12-19T01:32:41+00:00",
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -16,9 +16,9 @@
     "板橋區三民路一段",
     "板橋區翠華街"
   ],
-  "externalActiveCount": 452,
+  "externalActiveCount": 453,
   "propertyGroupCount": 162,
-  "rawListingCount": 855,
+  "rawListingCount": 860,
   "crossPlatformMergedGroupCount": 105,
   "crossSourceReviewCount": 12,
   "companyConflictDowngradedCount": 1,
@@ -35,7 +35,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 30,
-      "browserCapturedAt": "2026-12-18T22:32:03+00:00",
+      "browserCapturedAt": "2026-12-19T01:32:41+00:00",
       "paginationExpected": true,
       "paginationComplete": true,
       "paginationActivePage": 2,
@@ -53,7 +53,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 26,
-      "browserCapturedAt": "2026-12-18T22:32:03+00:00",
+      "browserCapturedAt": "2026-12-19T01:32:41+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -71,7 +71,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 2,
-      "browserCapturedAt": "2026-12-18T22:32:03+00:00",
+      "browserCapturedAt": "2026-12-19T01:32:41+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -89,7 +89,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 3,
-      "browserCapturedAt": "2026-12-18T22:32:03+00:00",
+      "browserCapturedAt": "2026-12-19T01:32:41+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -107,7 +107,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 1,
-      "browserCapturedAt": "2026-12-18T22:32:03+00:00",
+      "browserCapturedAt": "2026-12-19T01:32:41+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -125,7 +125,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 6,
-      "browserCapturedAt": "2026-12-18T22:32:03+00:00",
+      "browserCapturedAt": "2026-12-19T01:32:41+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -143,7 +143,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 0,
-      "browserCapturedAt": "2026-12-18T22:32:03+00:00",
+      "browserCapturedAt": "2026-12-19T01:32:41+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -791,7 +791,7 @@
           "newAt": null,
           "active": true,
           "mergedListingCount": 5,
-          "mergedActiveListingCount": 4,
+          "mergedActiveListingCount": 5,
           "mergedListings": [
             {
               "id": "591:21376953",
@@ -868,7 +868,14 @@
               "address": "三民路二段153巷",
               "sourcePublishedAt": 1796795288,
               "postTime": 1796795288,
-              "active": false
+              "active": true,
+              "structuredFloor": "3/5樓",
+              "structuredFloorRaw": "3F/5F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredLayout": "2房1廳1衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 39,
+              "sourceParkingFlag": false
             },
             {
               "id": "591:21113766",
@@ -2076,8 +2083,7 @@
       "newAt": "2026-09-28T03:46:20+08:00",
       "active": true,
       "sources": [
-        "信義房屋",
-        "樂屋網"
+        "信義房屋"
       ],
       "sourceListings": [
         {
@@ -2104,82 +2110,14 @@
           "structuredTotalFloor": "5",
           "floorSourceMode": "sinyi_official_filterObject_api",
           "sinyiObjectType": 1
-        },
-        {
-          "id": "樂屋:03651335626956c",
-          "houseId": "03651335626956c",
-          "source": "樂屋網",
-          "road": "板橋區三民路二段",
-          "title": "★埔墘公園旁・溫馨美寓",
-          "url": "https://www.rakuya.com.tw/sell_item/info?ehid=03651335626956c",
-          "price": "1298萬",
-          "effectivePrice": 1298,
-          "size": "25.92坪",
-          "address": "新北市板橋區三民路二段",
-          "sourcePublishedAt": 1790524800,
-          "postTime": null,
-          "sourcePublishedAtType": "rakuyaListingDate",
-          "newAt": null,
-          "active": true,
-          "mergedListingCount": 1,
-          "mergedActiveListingCount": 1,
-          "mergedListings": [
-            {
-              "id": "樂屋:03651335626956c",
-              "houseId": "03651335626956c",
-              "source": "樂屋網",
-              "title": "★埔墘公園旁・溫馨美寓",
-              "url": "https://www.rakuya.com.tw/sell_item/info?ehid=03651335626956c",
-              "price": "1298萬",
-              "effectivePrice": 1298,
-              "size": "25.92坪",
-              "address": "新北市板橋區三民路二段",
-              "sourcePublishedAt": 1790524800,
-              "postTime": null,
-              "active": true,
-              "floor": "5/5樓"
-            }
-          ],
-          "floor": "5/5樓",
-          "monitorFirstSeenAt": "2026-10-01T16:06:57+00:00",
-          "rakuyaSourcePublishedDate": "2026-09-28",
-          "rakuyaSourcePublishedRaw": "2026-09-28",
-          "rakuyaSourcePublishedEvidence": "script:object_upload_time"
         }
       ],
-      "crossPlatformMerged": true,
-      "crossPlatformMatchInfo": [
-        {
-          "source": "樂屋網",
-          "sourceId": "樂屋:03651335626956c",
-          "score": 39,
-          "evidenceSource": "信義房屋",
-          "areaDelta": 0.0,
-          "priceDelta": 0.0,
-          "titleRatio": 1.0,
-          "shared": [
-            "埔墘公園旁",
-            "埔墘公園",
-            "墘公園旁",
-            "溫馨美寓",
-            "公園旁",
-            "埔墘公"
-          ],
-          "exactFingerprint": true,
-          "floorRelation": "match",
-          "sinyiFloors": [
-            5
-          ],
-          "listing591Floors": [
-            5
-          ],
-          "floorMatch": true
-        }
-      ],
-      "rawListingCount": 2,
-      "propertyFirstPublishedAt": "2026-09-27T16:00:00+00:00",
-      "propertyFirstPublishedSource": "樂屋網",
-      "propertyFirstPublishedListingId": "樂屋:03651335626956c",
+      "crossPlatformMerged": false,
+      "crossPlatformMatchInfo": [],
+      "rawListingCount": 1,
+      "propertyFirstPublishedAt": "2026-09-27T19:46:20+00:00",
+      "propertyFirstPublishedSource": "信義房屋",
+      "propertyFirstPublishedListingId": null,
       "propertyFirstPublishedEvidence": "source_field",
       "propertyFirstPublishedBasis": "earliest_known_source_timestamp"
     },
@@ -3084,8 +3022,8 @@
           "sourcePublishedAtType": "posttime",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
-          "mergedListingCount": 8,
-          "mergedActiveListingCount": 5,
+          "mergedListingCount": 11,
+          "mergedActiveListingCount": 6,
           "mergedListings": [
             {
               "id": "591:21391018",
@@ -3235,6 +3173,55 @@
               "sourceKind": "住宅",
               "sourceHouseAge": 44,
               "sourceParkingFlag": false
+            },
+            {
+              "id": "591:20657856",
+              "houseId": "20657856",
+              "source": "591",
+              "title": "新莊賣屋推薦台灣房屋陳怡蓁捷運中原明亮好宅",
+              "url": "https://m.591.com.tw/v2/sale/20657856",
+              "price": "1298萬",
+              "effectivePrice": null,
+              "size": "25坪",
+              "address": "板橋區-三民路二段",
+              "sourcePublishedAt": 1786702703,
+              "postTime": 1786702703,
+              "active": false
+            },
+            {
+              "id": "591:21094042",
+              "houseId": "21094042",
+              "source": "591",
+              "title": "新莊賣屋推薦台灣房屋陳怡蓁捷運中原明亮好宅",
+              "url": "https://m.591.com.tw/v2/sale/21094042",
+              "price": "1238萬",
+              "effectivePrice": null,
+              "size": "25坪",
+              "address": "板橋區-三民路二段",
+              "sourcePublishedAt": 1792205711,
+              "postTime": 1792205711,
+              "active": false
+            },
+            {
+              "id": "591:21445294",
+              "houseId": "21445294",
+              "source": "591",
+              "title": "新莊賣屋推薦台灣房屋陳怡蓁捷運中原明亮好宅",
+              "url": "https://m.591.com.tw/v2/sale/21445294",
+              "price": "1198萬",
+              "effectivePrice": null,
+              "size": "24.95坪",
+              "address": "三民路二段",
+              "sourcePublishedAt": 1797497513,
+              "postTime": 1797497513,
+              "active": true,
+              "structuredFloor": "4/5樓",
+              "structuredFloorRaw": "4F/5F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredLayout": "4房2廳1衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 44,
+              "sourceParkingFlag": false
             }
           ],
           "structuredFloor": "4/5樓",
@@ -3246,39 +3233,24 @@
           "sourceParkingFlag": false
         },
         {
-          "id": "樂屋:03531134844694d",
-          "houseId": "03531134844694d",
+          "id": "樂屋:0e594d345113203",
+          "houseId": "0e594d345113203",
           "source": "樂屋網",
           "road": "板橋區三民路二段",
-          "title": "埔墘邊間採光美寓",
-          "url": "https://www.rakuya.com.tw/sell_item/info?ehid=03531134844694d",
+          "title": "573板橋中原站4房三面採光【中信王牌】",
+          "url": "https://www.rakuya.com.tw/sell_item/info?ehid=0e594d345113203",
           "price": "1238萬",
           "effectivePrice": 1238,
           "size": "24.95坪",
           "address": "新北市板橋區三民路二段",
-          "sourcePublishedAt": 1784995200,
+          "sourcePublishedAt": 1782144000,
           "postTime": null,
           "sourcePublishedAtType": "rakuyaListingDate",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 2,
-          "mergedActiveListingCount": 2,
+          "mergedListingCount": 1,
+          "mergedActiveListingCount": 1,
           "mergedListings": [
-            {
-              "id": "樂屋:03531134844694d",
-              "houseId": "03531134844694d",
-              "source": "樂屋網",
-              "title": "埔墘邊間採光美寓",
-              "url": "https://www.rakuya.com.tw/sell_item/info?ehid=03531134844694d",
-              "price": "1238萬",
-              "effectivePrice": 1238,
-              "size": "24.95坪",
-              "address": "新北市板橋區三民路二段",
-              "sourcePublishedAt": 1784995200,
-              "postTime": null,
-              "active": true,
-              "floor": "4/5樓"
-            },
             {
               "id": "樂屋:0e594d345113203",
               "houseId": "0e594d345113203",
@@ -3296,9 +3268,9 @@
             }
           ],
           "floor": "4/5樓",
-          "monitorFirstSeenAt": "2026-10-24T16:49:50+00:00",
-          "rakuyaSourcePublishedDate": "2026-07-26",
-          "rakuyaSourcePublishedRaw": "2026-07-26",
+          "monitorFirstSeenAt": "2026-10-01T16:06:57+00:00",
+          "rakuyaSourcePublishedDate": "2026-06-23",
+          "rakuyaSourcePublishedRaw": "2026-06-23",
           "rakuyaSourcePublishedEvidence": "script:object_upload_time"
         },
         {
@@ -3317,8 +3289,8 @@
           "sourcePublishedAtType": "rakuyaListingDate",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 2,
-          "mergedActiveListingCount": 2,
+          "mergedListingCount": 3,
+          "mergedActiveListingCount": 3,
           "mergedListings": [
             {
               "id": "樂屋:0a11e435040746a",
@@ -3349,6 +3321,21 @@
               "postTime": null,
               "active": true,
               "floor": "4/5樓"
+            },
+            {
+              "id": "樂屋:03531134844694d",
+              "houseId": "03531134844694d",
+              "source": "樂屋網",
+              "title": "埔墘邊間採光美寓",
+              "url": "https://www.rakuya.com.tw/sell_item/info?ehid=03531134844694d",
+              "price": "1198萬",
+              "effectivePrice": 1198,
+              "size": "24.95坪",
+              "address": "新北市板橋區三民路二段",
+              "sourcePublishedAt": 1784995200,
+              "postTime": null,
+              "active": true,
+              "floor": "4/5樓"
             }
           ],
           "floor": "4/5樓",
@@ -3363,10 +3350,11 @@
         {
           "listing591Id": "591:21391018",
           "score": 20,
-          "preview591TopLevelCount": 2,
+          "preview591TopLevelCount": 3,
           "preview591TopLevelIds": [
             "591:21391018",
-            "591:21079142"
+            "591:21079142",
+            "591:20657856"
           ],
           "areaDelta": 0.0,
           "priceDelta": 0.0,
@@ -3381,20 +3369,13 @@
         },
         {
           "source": "樂屋網",
-          "sourceId": "樂屋:03531134844694d",
-          "score": 36,
+          "sourceId": "樂屋:0e594d345113203",
+          "score": 24,
           "evidenceSource": "信義房屋",
           "areaDelta": 0.0,
           "priceDelta": 40.0,
-          "titleRatio": 1.0,
-          "shared": [
-            "埔墘邊間採光美寓",
-            "埔墘邊間採",
-            "墘邊間採光",
-            "邊間採光美",
-            "間採光美寓",
-            "埔墘邊間"
-          ],
+          "titleRatio": 0.154,
+          "shared": [],
           "exactFingerprint": false,
           "floorRelation": "match",
           "sinyiFloors": [
@@ -3403,7 +3384,8 @@
           "listing591Floors": [
             4
           ],
-          "floorMatch": true
+          "floorMatch": true,
+          "reason": "樓層一致，且坪數與價格接近，改以信義為主合併"
         },
         {
           "source": "樂屋網",
@@ -3425,7 +3407,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 13,
+      "rawListingCount": 16,
       "propertyFirstPublishedAt": "2026-06-22T16:00:00+00:00",
       "propertyFirstPublishedSource": "樂屋網",
       "propertyFirstPublishedListingId": "樂屋:0e594d345113203",
@@ -3495,8 +3477,8 @@
           "sourcePublishedAtType": "posttime",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 34,
-          "mergedActiveListingCount": 6,
+          "mergedListingCount": 35,
+          "mergedActiveListingCount": 7,
           "mergedListings": [
             {
               "id": "591:20633113",
@@ -3921,6 +3903,28 @@
               "active": false
             },
             {
+              "id": "591:25691234",
+              "houseId": "25691234",
+              "source": "591",
+              "title": "❤️馥華生活家🔥知名建設×低公設比×可改回雙浴廁🔥",
+              "url": "https://m.591.com.tw/v2/sale/25691234",
+              "price": "2788萬",
+              "effectivePrice": null,
+              "size": "47.22坪",
+              "address": "三民路一段",
+              "sourcePublishedAt": 1792896372,
+              "postTime": 1792896372,
+              "active": true,
+              "structuredFloor": "7/13樓",
+              "structuredFloorRaw": "7F/13F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "馥華生活家",
+              "structuredLayout": "4房2廳1衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 21,
+              "sourceParkingFlag": true
+            },
+            {
               "id": "591:21136241",
               "houseId": "21136241",
               "source": "591",
@@ -4165,7 +4169,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 39,
+      "rawListingCount": 40,
       "propertyFirstPublishedAt": "2026-07-13T16:00:00+00:00",
       "propertyFirstPublishedSource": "樂屋網",
       "propertyFirstPublishedListingId": "樂屋:016f7334718977b",
@@ -8633,6 +8637,7 @@
       "active": true,
       "sources": [
         "信義房屋",
+        "591",
         "樂屋網",
         "5168"
       ],
@@ -8661,6 +8666,55 @@
           "structuredTotalFloor": "5",
           "floorSourceMode": "sinyi_official_filterObject_api",
           "sinyiObjectType": 1
+        },
+        {
+          "id": "591:21393239",
+          "houseId": "21393239",
+          "source": "591",
+          "road": "板橋區三民路二段",
+          "title": "💕心心精選💕板橋埔墘🌿黃金3樓大三房🌿美裝潢雙陽台",
+          "url": "https://m.591.com.tw/v2/sale/21393239",
+          "price": "1498萬",
+          "effectivePrice": 1498.0,
+          "size": "27.92坪",
+          "address": "三民路二段123巷",
+          "sourcePublishedAt": 1796720420,
+          "postTime": 1796720420,
+          "sourcePublishedAtType": "posttime",
+          "newAt": "2026-12-16T22:25:11+00:00",
+          "active": true,
+          "mergedListingCount": 1,
+          "mergedActiveListingCount": 1,
+          "mergedListings": [
+            {
+              "id": "591:21393239",
+              "houseId": "21393239",
+              "source": "591",
+              "title": "💕心心精選💕板橋埔墘🌿黃金3樓大三房🌿美裝潢雙陽台",
+              "url": "https://m.591.com.tw/v2/sale/21393239",
+              "price": "1498萬",
+              "effectivePrice": 1498.0,
+              "size": "27.92坪",
+              "address": "三民路二段123巷",
+              "sourcePublishedAt": 1796720420,
+              "postTime": 1796720420,
+              "active": true,
+              "structuredFloor": "3/5樓",
+              "structuredFloorRaw": "3F/5F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredLayout": "3房2廳1衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 46,
+              "sourceParkingFlag": false
+            }
+          ],
+          "structuredFloor": "3/5樓",
+          "structuredFloorRaw": "3F/5F",
+          "floorSourceMode": "591_warelist_structured",
+          "structuredLayout": "3房2廳1衛",
+          "sourceKind": "住宅",
+          "sourceHouseAge": 46,
+          "sourceParkingFlag": false
         },
         {
           "id": "樂屋:0b927136582814a",
@@ -8808,6 +8862,27 @@
       "crossPlatformMerged": true,
       "crossPlatformMatchInfo": [
         {
+          "listing591Id": "591:21393239",
+          "score": 28,
+          "preview591TopLevelCount": 1,
+          "preview591TopLevelIds": [
+            "591:21393239"
+          ],
+          "areaDelta": 0.0,
+          "priceDelta": 0.0,
+          "titleRatio": 0.133,
+          "shared": [],
+          "exactFingerprint": true,
+          "floorRelation": "match",
+          "sinyiFloors": [
+            3
+          ],
+          "listing591Floors": [
+            3
+          ],
+          "floorMatch": true
+        },
+        {
           "source": "樂屋網",
           "sourceId": "樂屋:0b927136582814a",
           "score": 28,
@@ -8829,15 +8904,16 @@
         {
           "source": "5168",
           "sourceId": "5168:39863222",
-          "score": 33,
-          "evidenceSource": "樂屋網",
+          "score": 35,
+          "evidenceSource": "591",
           "areaDelta": 0.0,
           "priceDelta": 0.0,
-          "titleRatio": 0.48,
+          "titleRatio": 0.5,
           "shared": [
-            "萬家福美",
-            "家福美",
-            "萬家福"
+            "心心精選",
+            "心心精",
+            "心精選",
+            "雙陽台"
           ],
           "exactFingerprint": true,
           "floorRelation": "match",
@@ -8850,7 +8926,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 5,
+      "rawListingCount": 6,
       "propertyFirstPublishedAt": "2025-11-27T16:00:00+00:00",
       "propertyFirstPublishedSource": "5168",
       "propertyFirstPublishedListingId": "5168:39863222",
@@ -9798,8 +9874,8 @@
           "sourcePublishedAtType": "591_warelist_posttime",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 2,
-          "mergedActiveListingCount": 2,
+          "mergedListingCount": 3,
+          "mergedActiveListingCount": 3,
           "mergedListings": [
             {
               "id": "591:21287284",
@@ -9826,6 +9902,25 @@
               "source": "591",
               "title": "🍎商業區整棟店面+4套房🌈可貸75-8成🌈年租129萬",
               "url": "https://m.591.com.tw/v2/sale/21361265",
+              "price": "3600萬",
+              "effectivePrice": null,
+              "size": "36.45坪",
+              "address": "三民路二段",
+              "sourcePublishedAt": 1796266868,
+              "postTime": 1796266868,
+              "active": true,
+              "structuredFloorRaw": "整棟/3F",
+              "structuredLayout": "4房5廳5衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 58,
+              "sourceParkingFlag": false
+            },
+            {
+              "id": "591:25734743",
+              "houseId": "25734743",
+              "source": "591",
+              "title": "🍎商業區整棟店面+4套房🌈可貸75-8成🌈年租129萬",
+              "url": "https://m.591.com.tw/v2/sale/25734743",
               "price": "3600萬",
               "effectivePrice": null,
               "size": "36.45坪",
@@ -10053,7 +10148,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 5,
+      "rawListingCount": 6,
       "propertyFirstPublishedAt": "2025-10-24T16:00:00+00:00",
       "propertyFirstPublishedSource": "樂屋網",
       "propertyFirstPublishedListingId": "樂屋:056aea322726277",
@@ -10341,7 +10436,6 @@
       "active": true,
       "sources": [
         "信義房屋",
-        "591",
         "樂屋網"
       ],
       "sourceListings": [
@@ -10369,62 +10463,6 @@
           "structuredTotalFloor": "3",
           "floorSourceMode": "sinyi_official_filterObject_api",
           "sinyiObjectType": 1
-        },
-        {
-          "id": "591:20921982",
-          "houseId": "20921982",
-          "source": "591",
-          "road": "板橋區中山路二段",
-          "title": "中山路二段埔墘稀有透天",
-          "url": "https://m.591.com.tw/v2/sale/20921982",
-          "price": "3290萬",
-          "effectivePrice": 3290.0,
-          "size": "44.8坪",
-          "address": "板橋區-中山路二段",
-          "sourcePublishedAt": 1789629659,
-          "postTime": 1789629659,
-          "sourcePublishedAtType": "posttime",
-          "newAt": null,
-          "active": true,
-          "mergedListingCount": 2,
-          "mergedActiveListingCount": 1,
-          "mergedListings": [
-            {
-              "id": "591:20921982",
-              "houseId": "20921982",
-              "source": "591",
-              "title": "中山路二段埔墘稀有透天",
-              "url": "https://m.591.com.tw/v2/sale/20921982",
-              "price": "3290萬",
-              "effectivePrice": null,
-              "size": "44.8坪",
-              "address": "板橋區-中山路二段",
-              "sourcePublishedAt": 1789629659,
-              "postTime": 1789629659,
-              "active": false
-            },
-            {
-              "id": "591:21448011",
-              "houseId": "21448011",
-              "source": "591",
-              "title": "中山路二段埔墘稀有透天",
-              "url": "https://m.591.com.tw/v2/sale/21448011",
-              "price": "3290萬",
-              "effectivePrice": null,
-              "size": "44.81坪",
-              "address": "中山路二段148巷",
-              "sourcePublishedAt": 1797562378,
-              "postTime": 1797562378,
-              "active": true,
-              "structuredFloor": "1~3/3樓",
-              "structuredFloorRaw": "1F~3F/3F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredLayout": "5房2廳3衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 55,
-              "sourceParkingFlag": false
-            }
-          ]
         },
         {
           "id": "樂屋:04a8e0313965967",
@@ -10471,26 +10509,6 @@
       "crossPlatformMerged": true,
       "crossPlatformMatchInfo": [
         {
-          "listing591Id": "591:20921982",
-          "score": 22,
-          "preview591TopLevelCount": 1,
-          "preview591TopLevelIds": [
-            "591:20921982"
-          ],
-          "areaDelta": 0.01,
-          "priceDelta": 0.0,
-          "titleRatio": 0.444,
-          "shared": [],
-          "exactFingerprint": true,
-          "floorRelation": "unknown",
-          "sinyiFloors": [
-            1,
-            2,
-            3
-          ],
-          "listing591Floors": []
-        },
-        {
           "source": "樂屋網",
           "sourceId": "樂屋:04a8e0313965967",
           "score": 40,
@@ -10519,7 +10537,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 4,
+      "rawListingCount": 2,
       "propertyFirstPublishedAt": "2025-08-02T16:00:00+00:00",
       "propertyFirstPublishedSource": "樂屋網",
       "propertyFirstPublishedListingId": "樂屋:04a8e0313965967",
@@ -13525,10 +13543,10 @@
           "sourcePublishedAt": 1792932565,
           "postTime": 1792932565,
           "sourcePublishedAtType": "posttime",
-          "newAt": null,
+          "newAt": "2026-10-25T13:50:07+00:00",
           "active": true,
-          "mergedListingCount": 5,
-          "mergedActiveListingCount": 3,
+          "mergedListingCount": 4,
+          "mergedActiveListingCount": 2,
           "mergedListings": [
             {
               "id": "591:21135490",
@@ -13537,29 +13555,7 @@
               "title": "埔墘中山路辦公*幼稚園的最愛*稀少釋出",
               "url": "https://m.591.com.tw/v2/sale/21135490",
               "price": "7600萬",
-              "effectivePrice": null,
-              "size": "136.78坪",
-              "address": "中山路二段",
-              "sourcePublishedAt": 1792932565,
-              "postTime": 1792932565,
-              "active": true,
-              "structuredFloor": "1/7樓",
-              "structuredFloorRaw": "1F/7F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredCommunity": "松柏名家",
-              "structuredLayout": "3房2廳2衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 28,
-              "sourceParkingFlag": true
-            },
-            {
-              "id": "591:25739498",
-              "houseId": "25739498",
-              "source": "591",
-              "title": "埔墘中山路辦公*幼稚園的最愛*稀少釋出",
-              "url": "https://m.591.com.tw/v2/sale/25739498",
-              "price": "7600萬",
-              "effectivePrice": null,
+              "effectivePrice": 7600.0,
               "size": "136.78坪",
               "address": "中山路二段",
               "sourcePublishedAt": 1792932565,
@@ -13949,7 +13945,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 13,
+      "rawListingCount": 12,
       "propertyFirstPublishedAt": "2021-02-08T20:00:41+00:00",
       "propertyFirstPublishedSource": "信義房屋",
       "propertyFirstPublishedListingId": null,
@@ -14198,8 +14194,8 @@
           "sourcePublishedAtType": null,
           "newAt": null,
           "active": true,
-          "mergedListingCount": 29,
-          "mergedActiveListingCount": 10,
+          "mergedListingCount": 27,
+          "mergedActiveListingCount": 11,
           "mergedListings": [
             {
               "id": "591:21031000",
@@ -14486,28 +14482,6 @@
               "sourceParkingFlag": true
             },
             {
-              "id": "591:25743482",
-              "houseId": "25743482",
-              "source": "591",
-              "title": "【樸和】專任委託🍎馥華大台北🍎質感社區🍎稀少釋出",
-              "url": "https://m.591.com.tw/v2/sale/25743482",
-              "price": "1598萬",
-              "effectivePrice": null,
-              "size": "30.28坪",
-              "address": "中山路二段",
-              "sourcePublishedAt": 1793887062,
-              "postTime": 1793887062,
-              "active": true,
-              "structuredFloor": "4/14樓",
-              "structuredFloorRaw": "4F/14F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredCommunity": "馥華大台北",
-              "structuredLayout": "1房2廳1衛",
-              "sourceKind": "其他",
-              "sourceHouseAge": 19,
-              "sourceParkingFlag": true
-            },
-            {
               "id": "591:21233354",
               "houseId": "21233354",
               "source": "591",
@@ -14585,7 +14559,15 @@
               "address": "中山路二段",
               "sourcePublishedAt": 1796379023,
               "postTime": 1796379023,
-              "active": false
+              "active": true,
+              "structuredFloor": "4/14樓",
+              "structuredFloorRaw": "4F/14F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "馥華大台北",
+              "structuredLayout": "1房2廳1衛",
+              "sourceKind": "其他",
+              "sourceHouseAge": 19,
+              "sourceParkingFlag": true
             },
             {
               "id": "591:25650270",
@@ -14613,7 +14595,15 @@
               "address": "中山路二段",
               "sourcePublishedAt": 1796615078,
               "postTime": 1796615078,
-              "active": false
+              "active": true,
+              "structuredFloor": "4/14樓",
+              "structuredFloorRaw": "4F/14F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "馥華大台北",
+              "structuredLayout": "1房2廳1衛",
+              "sourceKind": "其他",
+              "sourceHouseAge": 19,
+              "sourceParkingFlag": true
             },
             {
               "id": "591:25665656",
@@ -14641,7 +14631,15 @@
               "address": "中山路二段",
               "sourcePublishedAt": 1796624015,
               "postTime": 1796624015,
-              "active": false
+              "active": true,
+              "structuredFloor": "4/14樓",
+              "structuredFloorRaw": "4F/14F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "馥華大台北",
+              "structuredLayout": "1房1廳1衛",
+              "sourceKind": "其他",
+              "sourceHouseAge": 19,
+              "sourceParkingFlag": true
             },
             {
               "id": "591:21449490",
@@ -14649,28 +14647,6 @@
               "source": "591",
               "title": "【樸和】專任馥華大台北⚡埔墘商圈⚡稀有釋出電梯+坡平車位",
               "url": "https://m.591.com.tw/v2/sale/21449490",
-              "price": "1598萬",
-              "effectivePrice": null,
-              "size": "30.28坪",
-              "address": "中山路二段",
-              "sourcePublishedAt": 1797572546,
-              "postTime": 1797572546,
-              "active": true,
-              "structuredFloor": "4/14樓",
-              "structuredFloorRaw": "4F/14F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredCommunity": "馥華大台北",
-              "structuredLayout": "1房2廳1衛",
-              "sourceKind": "其他",
-              "sourceHouseAge": 19,
-              "sourceParkingFlag": true
-            },
-            {
-              "id": "591:25743511",
-              "houseId": "25743511",
-              "source": "591",
-              "title": "【樸和】專任馥華大台北⚡埔墘商圈⚡稀有釋出電梯+坡平車位",
-              "url": "https://m.591.com.tw/v2/sale/25743511",
               "price": "1598萬",
               "effectivePrice": null,
               "size": "30.28坪",
@@ -14784,7 +14760,7 @@
           ]
         }
       ],
-      "rawListingCount": 30,
+      "rawListingCount": 28,
       "propertyFirstPublishedAt": "2026-06-19T09:55:55+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": "591:20416117",
@@ -14829,8 +14805,8 @@
           "sourcePublishedAtType": "posttime",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 54,
-          "mergedActiveListingCount": 16,
+          "mergedListingCount": 57,
+          "mergedActiveListingCount": 19,
           "mergedListings": [
             {
               "id": "591:20647208",
@@ -15157,6 +15133,28 @@
               "active": false
             },
             {
+              "id": "591:25740529",
+              "houseId": "25740529",
+              "source": "591",
+              "title": "皇冠THEKING/大坪數低單價河景豪邸~廖小姐",
+              "url": "https://m.591.com.tw/v2/sale/25740529",
+              "price": "4666萬",
+              "effectivePrice": null,
+              "size": "83.75坪",
+              "address": "中山路二段412巷",
+              "sourcePublishedAt": 1789009026,
+              "postTime": 1789009026,
+              "active": true,
+              "structuredFloor": "19/21樓",
+              "structuredFloorRaw": "19F/21F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "皇冠the King",
+              "structuredLayout": "4房2廳2衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 11,
+              "sourceParkingFlag": true
+            },
+            {
               "id": "591:20913791",
               "houseId": "20913791",
               "source": "591",
@@ -15389,6 +15387,28 @@
               "sourceParkingFlag": true
             },
             {
+              "id": "591:25570315",
+              "houseId": "25570315",
+              "source": "591",
+              "title": "皇冠豪華大四房雙車⭐高樓景觀無遮蔽🌈天然瓦斯",
+              "url": "https://m.591.com.tw/v2/sale/25570315",
+              "price": "4666萬",
+              "effectivePrice": null,
+              "size": "83.74坪",
+              "address": "中山路二段412巷",
+              "sourcePublishedAt": 1792663878,
+              "postTime": 1792663878,
+              "active": true,
+              "structuredFloor": "19/21樓",
+              "structuredFloorRaw": "19F/21F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "皇冠the King",
+              "structuredLayout": "4房2廳2衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 12,
+              "sourceParkingFlag": true
+            },
+            {
               "id": "591:21134839",
               "houseId": "21134839",
               "source": "591",
@@ -15518,6 +15538,28 @@
               "source": "591",
               "title": "板橋皇冠精品宅🍎中山路低屋齡🍎屋況極美",
               "url": "https://m.591.com.tw/v2/sale/21354781",
+              "price": "4666萬",
+              "effectivePrice": null,
+              "size": "83.75坪",
+              "address": "中山路二段412巷",
+              "sourcePublishedAt": 1796177682,
+              "postTime": 1796177682,
+              "active": true,
+              "structuredFloor": "19/21樓",
+              "structuredFloorRaw": "19F/21F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "皇冠the King",
+              "structuredLayout": "4房2廳2衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 12,
+              "sourceParkingFlag": true
+            },
+            {
+              "id": "591:25739648",
+              "houseId": "25739648",
+              "source": "591",
+              "title": "板橋皇冠精品宅🍎中山路低屋齡🍎屋況極美",
+              "url": "https://m.591.com.tw/v2/sale/25739648",
               "price": "4666萬",
               "effectivePrice": null,
               "size": "83.75坪",
@@ -16135,7 +16177,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 69,
+      "rawListingCount": 72,
       "propertyFirstPublishedAt": "2026-06-02T16:00:00+00:00",
       "propertyFirstPublishedSource": "樂屋網",
       "propertyFirstPublishedListingId": "樂屋:0126b0343075387",
@@ -16439,8 +16481,8 @@
           "sourcePublishedAtType": "posttime",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 14,
-          "mergedActiveListingCount": 4,
+          "mergedListingCount": 15,
+          "mergedActiveListingCount": 5,
           "mergedListings": [
             {
               "id": "591:20780433",
@@ -16647,6 +16689,27 @@
               "sourceParkingFlag": false
             },
             {
+              "id": "591:25723664",
+              "houseId": "25723664",
+              "source": "591",
+              "title": "🚨板橋透天宅低總價.低實登投資標的🔥萬安靜巷✨一支獨秀案",
+              "url": "https://m.591.com.tw/v2/sale/25723664",
+              "price": "1888萬",
+              "effectivePrice": null,
+              "size": "33.75坪",
+              "address": "萬安街20巷",
+              "sourcePublishedAt": 1796116333,
+              "postTime": 1796116333,
+              "active": true,
+              "structuredFloor": "1/3樓",
+              "structuredFloorRaw": "1F/3F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredLayout": "4房3廳3衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 0,
+              "sourceParkingFlag": false
+            },
+            {
               "id": "591:21435137",
               "houseId": "21435137",
               "source": "591",
@@ -16740,7 +16803,7 @@
           "listing591Floors": []
         }
       ],
-      "rawListingCount": 16,
+      "rawListingCount": 17,
       "propertyFirstPublishedAt": "2026-08-15T16:00:00+00:00",
       "propertyFirstPublishedSource": "樂屋網",
       "propertyFirstPublishedListingId": "樂屋:021d4833806573a",
@@ -17097,6 +17160,198 @@
       "crossPlatformMatchInfo": [],
       "rawListingCount": 7,
       "propertyFirstPublishedAt": "2026-10-22T01:23:57+00:00",
+      "propertyFirstPublishedSource": "591",
+      "propertyFirstPublishedListingId": null,
+      "propertyFirstPublishedEvidence": "source_field",
+      "propertyFirstPublishedBasis": "earliest_known_source_timestamp"
+    },
+    {
+      "groupId": "GROUP:591:21019804",
+      "primaryId": "591:21019804",
+      "primarySource": "591",
+      "road": "板橋區三民路二段",
+      "title": "板橋國泰建設板新捷運學區1樓住店宅",
+      "address": "板橋第一新城 板橋區-三民路二段",
+      "price": "2349萬",
+      "effectivePrice": 2349.0,
+      "size": "33.7坪",
+      "url": "https://m.591.com.tw/v2/sale/21019804",
+      "sourcePublishedAt": 1791184559,
+      "postTime": 1791184559,
+      "sourcePublishedAtType": "posttime",
+      "newAt": null,
+      "active": true,
+      "sources": [
+        "591",
+        "樂屋網"
+      ],
+      "sourceListings": [
+        {
+          "id": "591:21019804",
+          "houseId": "21019804",
+          "source": "591",
+          "road": "板橋區三民路二段",
+          "title": "板橋國泰建設板新捷運學區1樓住店宅",
+          "url": "https://m.591.com.tw/v2/sale/21019804",
+          "price": "2349萬",
+          "effectivePrice": 2349.0,
+          "size": "33.7坪",
+          "address": "板橋第一新城 板橋區-三民路二段",
+          "sourcePublishedAt": 1791184559,
+          "postTime": 1791184559,
+          "sourcePublishedAtType": "posttime",
+          "newAt": null,
+          "active": true,
+          "mergedListingCount": 4,
+          "mergedActiveListingCount": 2,
+          "mergedListings": [
+            {
+              "id": "591:21019804",
+              "houseId": "21019804",
+              "source": "591",
+              "title": "板橋國泰建設板新捷運學區1樓住店宅",
+              "url": "https://m.591.com.tw/v2/sale/21019804",
+              "price": "2349萬",
+              "effectivePrice": null,
+              "size": "33.7坪",
+              "address": "板橋第一新城 板橋區-三民路二段",
+              "sourcePublishedAt": 1791184559,
+              "postTime": 1791184559,
+              "active": false
+            },
+            {
+              "id": "591:21048543",
+              "houseId": "21048543",
+              "source": "591",
+              "title": "🚀民生公園旁國泰建設社區型公寓一樓，門口好停車🚀",
+              "url": "https://m.591.com.tw/v2/sale/21048543",
+              "price": "2349萬",
+              "effectivePrice": null,
+              "size": "33.7坪",
+              "address": "板橋區-三民路二段",
+              "sourcePublishedAt": 1791545042,
+              "postTime": 1791545042,
+              "active": false
+            },
+            {
+              "id": "591:21431832",
+              "houseId": "21431832",
+              "source": "591",
+              "title": "板橋國泰建設板新捷運學區1樓住店宅",
+              "url": "https://m.591.com.tw/v2/sale/21431832",
+              "price": "2349萬",
+              "effectivePrice": null,
+              "size": "33.69坪",
+              "address": "三民路二段正泰3巷",
+              "sourcePublishedAt": 1797315463,
+              "postTime": 1797315463,
+              "active": true,
+              "structuredFloor": "1/5樓",
+              "structuredFloorRaw": "1F/5F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "板橋第一新城",
+              "structuredLayout": "3房2廳2衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 41,
+              "sourceParkingFlag": false
+            },
+            {
+              "id": "591:25735430",
+              "houseId": "25735430",
+              "source": "591",
+              "title": "板橋國泰建設板新捷運學區1樓住店宅",
+              "url": "https://m.591.com.tw/v2/sale/25735430",
+              "price": "2349萬",
+              "effectivePrice": null,
+              "size": "33.69坪",
+              "address": "三民路二段正泰3巷",
+              "sourcePublishedAt": 1797315463,
+              "postTime": 1797315463,
+              "active": true,
+              "structuredFloor": "1/5樓",
+              "structuredFloorRaw": "1F/5F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "板橋第一新城",
+              "structuredLayout": "3房2廳2衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 41,
+              "sourceParkingFlag": false
+            }
+          ]
+        },
+        {
+          "id": "樂屋:0a77f0358105223",
+          "houseId": "0a77f0358105223",
+          "source": "樂屋網",
+          "road": "板橋區三民路二段",
+          "title": "板橋國泰建設板新捷運學區住店宅",
+          "url": "https://community.rakuya.com.tw/106018/sell/info?ehid=0a77f0358105223",
+          "price": "2349萬",
+          "effectivePrice": 2349,
+          "size": "33.68坪",
+          "address": "新北市板橋區三民路二段",
+          "sourcePublishedAt": 1791734400,
+          "postTime": null,
+          "sourcePublishedAtType": "rakuyaListingDate",
+          "newAt": null,
+          "active": true,
+          "mergedListingCount": 1,
+          "mergedActiveListingCount": 1,
+          "mergedListings": [
+            {
+              "id": "樂屋:0a77f0358105223",
+              "houseId": "0a77f0358105223",
+              "source": "樂屋網",
+              "title": "板橋國泰建設板新捷運學區住店宅",
+              "url": "https://community.rakuya.com.tw/106018/sell/info?ehid=0a77f0358105223",
+              "price": "2349萬",
+              "effectivePrice": 2349,
+              "size": "33.68坪",
+              "address": "新北市板橋區三民路二段",
+              "sourcePublishedAt": 1791734400,
+              "postTime": null,
+              "active": true,
+              "floor": "1/5樓"
+            }
+          ],
+          "floor": "1/5樓",
+          "monitorFirstSeenAt": "2026-11-30T05:17:45+00:00",
+          "rakuyaSourcePublishedDate": "2026-10-12",
+          "rakuyaSourcePublishedRaw": "2026-10-12",
+          "rakuyaSourcePublishedEvidence": "script:object_upload_time"
+        }
+      ],
+      "crossPlatformMerged": true,
+      "crossPlatformMatchInfo": [
+        {
+          "source": "樂屋網",
+          "sourceId": "樂屋:0a77f0358105223",
+          "score": 39,
+          "evidenceSource": "591",
+          "areaDelta": 0.02,
+          "priceDelta": 0.0,
+          "titleRatio": 0.938,
+          "shared": [
+            "國泰建設板",
+            "建設板新捷",
+            "新捷運學區",
+            "板新捷運學",
+            "板橋國泰建",
+            "橋國泰建設"
+          ],
+          "exactFingerprint": true,
+          "floorRelation": "match",
+          "sinyiFloors": [
+            1
+          ],
+          "listing591Floors": [
+            1
+          ],
+          "floorMatch": true
+        }
+      ],
+      "rawListingCount": 5,
+      "propertyFirstPublishedAt": "2026-10-05T07:15:59+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": null,
       "propertyFirstPublishedEvidence": "source_field",
@@ -17661,8 +17916,8 @@
           "sourcePublishedAtType": "posttime",
           "newAt": "2026-12-17T18:11:48+00:00",
           "active": true,
-          "mergedListingCount": 23,
-          "mergedActiveListingCount": 12,
+          "mergedListingCount": 22,
+          "mergedActiveListingCount": 11,
           "mergedListings": [
             {
               "id": "591:21400122",
@@ -17910,27 +18165,6 @@
               "source": "591",
               "title": "🌈埔墘商圈🌈天然瓦斯🌈國泰格局大空間美寓",
               "url": "https://m.591.com.tw/v2/sale/21219052",
-              "price": "1388萬",
-              "effectivePrice": null,
-              "size": "32.53坪",
-              "address": "中山路二段416巷",
-              "sourcePublishedAt": 1794127699,
-              "postTime": 1794127699,
-              "active": true,
-              "structuredFloor": "4/5樓",
-              "structuredFloorRaw": "4F/5F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredLayout": "3房2廳2衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 40,
-              "sourceParkingFlag": false
-            },
-            {
-              "id": "591:25720042",
-              "houseId": "25720042",
-              "source": "591",
-              "title": "🌈埔墘商圈🌈天然瓦斯🌈國泰格局大空間美寓",
-              "url": "https://m.591.com.tw/v2/sale/25720042",
               "price": "1388萬",
               "effectivePrice": null,
               "size": "32.53坪",
@@ -18213,7 +18447,7 @@
           ]
         }
       ],
-      "rawListingCount": 28,
+      "rawListingCount": 27,
       "propertyFirstPublishedAt": "2026-08-19T09:43:29+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": "591:20749649",
@@ -18337,8 +18571,8 @@
           "sourcePublishedAtType": "posttime",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 14,
-          "mergedActiveListingCount": 6,
+          "mergedListingCount": 13,
+          "mergedActiveListingCount": 5,
           "mergedListings": [
             {
               "id": "591:20855328",
@@ -18498,25 +18732,6 @@
               "source": "591",
               "title": "★獨家專賣★光復學區低總透天",
               "url": "https://m.591.com.tw/v2/sale/21374703",
-              "price": "1358萬",
-              "effectivePrice": null,
-              "size": "21.79坪",
-              "address": "萬安街20巷",
-              "sourcePublishedAt": 1796442927,
-              "postTime": 1796442927,
-              "active": true,
-              "structuredFloorRaw": "整棟/2F",
-              "structuredLayout": "3房2廳1衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 0,
-              "sourceParkingFlag": false
-            },
-            {
-              "id": "591:25723550",
-              "houseId": "25723550",
-              "source": "591",
-              "title": "★獨家專賣★光復學區低總透天",
-              "url": "https://m.591.com.tw/v2/sale/25723550",
               "price": "1358萬",
               "effectivePrice": null,
               "size": "21.79坪",
@@ -18751,7 +18966,7 @@
           ]
         }
       ],
-      "rawListingCount": 18,
+      "rawListingCount": 17,
       "propertyFirstPublishedAt": "2026-09-05T11:31:43+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": null,
@@ -18794,8 +19009,8 @@
           "sourcePublishedAtType": "posttime",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 14,
-          "mergedActiveListingCount": 3,
+          "mergedListingCount": 13,
+          "mergedActiveListingCount": 2,
           "mergedListings": [
             {
               "id": "591:20660640",
@@ -18993,35 +19208,13 @@
               "sourceKind": "住宅",
               "sourceHouseAge": 0,
               "sourceParkingFlag": false
-            },
-            {
-              "id": "591:25691294",
-              "houseId": "25691294",
-              "source": "591",
-              "title": "獨家廣告板橋三民商圈高投報收租頂家",
-              "url": "https://m.591.com.tw/v2/sale/25691294",
-              "price": "1600萬",
-              "effectivePrice": null,
-              "size": "30.18坪",
-              "address": "三民路一段31巷",
-              "sourcePublishedAt": 1796959366,
-              "postTime": 1796959366,
-              "active": true,
-              "structuredFloor": "4/4樓",
-              "structuredFloorRaw": "4F/4F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredCommunity": "三民路一段31巷89弄5號",
-              "structuredLayout": "8房1廳7衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 0,
-              "sourceParkingFlag": false
             }
           ]
         }
       ],
       "crossPlatformMerged": false,
       "crossPlatformMatchInfo": [],
-      "rawListingCount": 14,
+      "rawListingCount": 13,
       "propertyFirstPublishedAt": "2026-08-02T13:10:42+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": null,
@@ -19042,7 +19235,7 @@
       "sourcePublishedAt": 1796955807,
       "postTime": 1796955807,
       "sourcePublishedAtType": "posttime",
-      "newAt": "2026-12-16T22:25:11+00:00",
+      "newAt": null,
       "active": true,
       "sources": [
         "591",
@@ -19063,10 +19256,10 @@
           "sourcePublishedAt": 1796955807,
           "postTime": 1796955807,
           "sourcePublishedAtType": "posttime",
-          "newAt": "2026-12-16T22:25:11+00:00",
+          "newAt": null,
           "active": true,
-          "mergedListingCount": 1,
-          "mergedActiveListingCount": 1,
+          "mergedListingCount": 2,
+          "mergedActiveListingCount": 2,
           "mergedListings": [
             {
               "id": "591:21407788",
@@ -19075,7 +19268,28 @@
               "title": "板橋捷運旁装潢美3樓",
               "url": "https://m.591.com.tw/v2/sale/21407788",
               "price": "1598萬",
-              "effectivePrice": 1598.0,
+              "effectivePrice": null,
+              "size": "27.92坪",
+              "address": "中山路二段40巷",
+              "sourcePublishedAt": 1796955807,
+              "postTime": 1796955807,
+              "active": true,
+              "structuredFloor": "3/5樓",
+              "structuredFloorRaw": "3F/5F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredLayout": "3房2廳2衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 46,
+              "sourceParkingFlag": false
+            },
+            {
+              "id": "591:25743511",
+              "houseId": "25743511",
+              "source": "591",
+              "title": "板橋捷運旁装潢美3樓",
+              "url": "https://m.591.com.tw/v2/sale/25743511",
+              "price": "1598萬",
+              "effectivePrice": null,
               "size": "27.92坪",
               "address": "中山路二段40巷",
               "sourcePublishedAt": 1796955807,
@@ -19188,7 +19402,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 2,
+      "rawListingCount": 3,
       "propertyFirstPublishedAt": "2026-10-25T16:00:00+00:00",
       "propertyFirstPublishedSource": "5168",
       "propertyFirstPublishedListingId": "5168:39760361",
@@ -19232,8 +19446,8 @@
           "sourcePublishedAtType": "591_warelist_posttime",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 4,
-          "mergedActiveListingCount": 4,
+          "mergedListingCount": 5,
+          "mergedActiveListingCount": 5,
           "mergedListings": [
             {
               "id": "591:21163695",
@@ -19289,6 +19503,27 @@
               "address": "中山路二段40巷",
               "sourcePublishedAt": 1794645180,
               "postTime": 1794645180,
+              "active": true,
+              "structuredFloor": "3/5樓",
+              "structuredFloorRaw": "3F/5F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredLayout": "3房2廳1衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 44,
+              "sourceParkingFlag": false
+            },
+            {
+              "id": "591:21364081",
+              "houseId": "21364081",
+              "source": "591",
+              "title": "板新捷運450公尺步行3分鐘邊間三樓天然瓦斯",
+              "url": "https://m.591.com.tw/v2/sale/21364081",
+              "price": "1388萬",
+              "effectivePrice": null,
+              "size": "25.52坪",
+              "address": "中山路二段40巷",
+              "sourcePublishedAt": 1796285875,
+              "postTime": 1796285875,
               "active": true,
               "structuredFloor": "3/5樓",
               "structuredFloorRaw": "3F/5F",
@@ -19399,7 +19634,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 5,
+      "rawListingCount": 6,
       "propertyFirstPublishedAt": "2026-10-30T08:05:20+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": null,
@@ -19443,8 +19678,8 @@
           "sourcePublishedAtType": "posttime",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 11,
-          "mergedActiveListingCount": 5,
+          "mergedListingCount": 12,
+          "mergedActiveListingCount": 6,
           "mergedListings": [
             {
               "id": "591:20668273",
@@ -19634,6 +19869,27 @@
               "sourceKind": "住宅",
               "sourceHouseAge": 44,
               "sourceParkingFlag": false
+            },
+            {
+              "id": "591:25687100",
+              "houseId": "25687100",
+              "source": "591",
+              "title": "板新捷運google步行300公尺裝潢靜巷一樓",
+              "url": "https://m.591.com.tw/v2/sale/25687100",
+              "price": "1680萬",
+              "effectivePrice": null,
+              "size": "26.91坪",
+              "address": "中山路二段40巷",
+              "sourcePublishedAt": 1796871663,
+              "postTime": 1796871663,
+              "active": true,
+              "structuredFloor": "1/5樓",
+              "structuredFloorRaw": "1F/5F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredLayout": "3房2廳2衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 44,
+              "sourceParkingFlag": false
             }
           ]
         },
@@ -19705,7 +19961,7 @@
           "floorMatch": true
         }
       ],
-      "rawListingCount": 12,
+      "rawListingCount": 13,
       "propertyFirstPublishedAt": "2026-08-04T09:54:24+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": null,
@@ -19856,109 +20112,6 @@
       "propertyFirstPublishedAt": "2026-11-19T16:00:00+00:00",
       "propertyFirstPublishedSource": "樂屋網",
       "propertyFirstPublishedListingId": "樂屋:009621355772941",
-      "propertyFirstPublishedEvidence": "source_field",
-      "propertyFirstPublishedBasis": "earliest_known_source_timestamp"
-    },
-    {
-      "groupId": "GROUP:591:21389688",
-      "primaryId": "591:21389688",
-      "primarySource": "591",
-      "road": "板橋區中山路二段",
-      "title": "❤️廉自售1樓不淹水增值快近捷運賣場菜市中小學銀郵★價可談★",
-      "address": "中山路二段89巷",
-      "price": "1330萬",
-      "effectivePrice": 1330.0,
-      "size": "17.24坪",
-      "url": "https://m.591.com.tw/v2/sale/21389688",
-      "sourcePublishedAt": 1796698536,
-      "postTime": 1796698536,
-      "sourcePublishedAtType": "posttime",
-      "newAt": null,
-      "active": true,
-      "sources": [
-        "591"
-      ],
-      "sourceListings": [
-        {
-          "id": "591:21389688",
-          "houseId": "21389688",
-          "source": "591",
-          "road": "板橋區中山路二段",
-          "title": "❤️廉自售1樓不淹水增值快近捷運賣場菜市中小學銀郵★價可談★",
-          "url": "https://m.591.com.tw/v2/sale/21389688",
-          "price": "1330萬",
-          "effectivePrice": 1330.0,
-          "size": "17.24坪",
-          "address": "中山路二段89巷",
-          "sourcePublishedAt": 1796698536,
-          "postTime": 1796698536,
-          "sourcePublishedAtType": "posttime",
-          "newAt": null,
-          "active": true,
-          "mergedListingCount": 2,
-          "mergedActiveListingCount": 2,
-          "mergedListings": [
-            {
-              "id": "591:21389688",
-              "houseId": "21389688",
-              "source": "591",
-              "title": "❤️廉自售1樓不淹水增值快近捷運賣場菜市中小學銀郵★價可談★",
-              "url": "https://m.591.com.tw/v2/sale/21389688",
-              "price": "1330萬",
-              "effectivePrice": null,
-              "size": "17.24坪",
-              "address": "中山路二段89巷",
-              "sourcePublishedAt": 1796698536,
-              "postTime": 1796698536,
-              "active": true,
-              "structuredFloor": "1/2樓",
-              "structuredFloorRaw": "1F/2F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredCommunity": "學區中山國中",
-              "structuredLayout": "3房3衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 44,
-              "sourceParkingFlag": false
-            },
-            {
-              "id": "591:25740665",
-              "houseId": "25740665",
-              "source": "591",
-              "title": "❤️廉自售1樓不淹水增值快近捷運賣場菜市中小學銀郵★價可談★",
-              "url": "https://m.591.com.tw/v2/sale/25740665",
-              "price": "1330萬",
-              "effectivePrice": null,
-              "size": "17.24坪",
-              "address": "中山路二段89巷",
-              "sourcePublishedAt": 1796698536,
-              "postTime": 1796698536,
-              "active": true,
-              "structuredFloor": "1/2樓",
-              "structuredFloorRaw": "1F/2F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredCommunity": "學區中山國中",
-              "structuredLayout": "3房3衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 44,
-              "sourceParkingFlag": false
-            }
-          ],
-          "structuredFloor": "1/2樓",
-          "structuredFloorRaw": "1F/2F",
-          "floorSourceMode": "591_warelist_structured",
-          "structuredCommunity": "學區中山國中",
-          "structuredLayout": "3房3衛",
-          "sourceKind": "住宅",
-          "sourceHouseAge": 44,
-          "sourceParkingFlag": false
-        }
-      ],
-      "crossPlatformMerged": false,
-      "crossPlatformMatchInfo": [],
-      "rawListingCount": 2,
-      "propertyFirstPublishedAt": "2026-12-08T02:55:36+00:00",
-      "propertyFirstPublishedSource": "591",
-      "propertyFirstPublishedListingId": null,
       "propertyFirstPublishedEvidence": "source_field",
       "propertyFirstPublishedBasis": "earliest_known_source_timestamp"
     },
@@ -20271,7 +20424,7 @@
           "sourcePublishedAt": 1797609600,
           "postTime": null,
           "sourcePublishedAtType": "rakuyaListingDate",
-          "newAt": "2026-12-18T18:28:23+00:00",
+          "newAt": null,
           "active": true,
           "mergedListingCount": 7,
           "mergedActiveListingCount": 7,
@@ -21549,7 +21702,7 @@
       "sourcePublishedAt": 1795591894,
       "postTime": 1795591894,
       "sourcePublishedAtType": "posttime",
-      "newAt": null,
+      "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "sources": [
         "591"
@@ -21569,10 +21722,10 @@
           "sourcePublishedAt": 1795591894,
           "postTime": 1795591894,
           "sourcePublishedAtType": "posttime",
-          "newAt": null,
+          "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
-          "mergedListingCount": 6,
-          "mergedActiveListingCount": 6,
+          "mergedListingCount": 4,
+          "mergedActiveListingCount": 4,
           "mergedListings": [
             {
               "id": "591:21320044",
@@ -21581,28 +21734,7 @@
               "title": "獨家❤️三民二樓美寓💎黃金2樓",
               "url": "https://m.591.com.tw/v2/sale/21320044",
               "price": "1288萬",
-              "effectivePrice": null,
-              "size": "25.41坪",
-              "address": "三民路二段正隆巷巷",
-              "sourcePublishedAt": 1795591894,
-              "postTime": 1795591894,
-              "active": true,
-              "structuredFloor": "2/4樓",
-              "structuredFloorRaw": "2F/4F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredLayout": "3房2廳1衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 49,
-              "sourceParkingFlag": false
-            },
-            {
-              "id": "591:25734958",
-              "houseId": "25734958",
-              "source": "591",
-              "title": "獨家❤️三民二樓美寓💎黃金2樓",
-              "url": "https://m.591.com.tw/v2/sale/25734958",
-              "price": "1288萬",
-              "effectivePrice": null,
+              "effectivePrice": 1288.0,
               "size": "25.41坪",
               "address": "三民路二段正隆巷巷",
               "sourcePublishedAt": 1795591894,
@@ -21659,27 +21791,6 @@
               "sourceParkingFlag": false
             },
             {
-              "id": "591:25546823",
-              "houseId": "25546823",
-              "source": "591",
-              "title": "⭐️婕宜⭐板橋三民二樓黃金優質美寓",
-              "url": "https://m.591.com.tw/v2/sale/25546823",
-              "price": "1288萬",
-              "effectivePrice": null,
-              "size": "25.41坪",
-              "address": "三民路二段",
-              "sourcePublishedAt": 1795080205,
-              "postTime": 1795080205,
-              "active": true,
-              "structuredFloor": "2/4樓",
-              "structuredFloorRaw": "2F/4F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredLayout": "3房2廳1衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 49,
-              "sourceParkingFlag": false
-            },
-            {
               "id": "591:21350020",
               "houseId": "21350020",
               "source": "591",
@@ -21712,7 +21823,7 @@
       ],
       "crossPlatformMerged": false,
       "crossPlatformMatchInfo": [],
-      "rawListingCount": 6,
+      "rawListingCount": 4,
       "propertyFirstPublishedAt": "2026-11-18T08:37:53+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": "591:21281549",
@@ -21757,7 +21868,7 @@
           "newAt": null,
           "active": true,
           "mergedListingCount": 6,
-          "mergedActiveListingCount": 5,
+          "mergedActiveListingCount": 6,
           "mergedListings": [
             {
               "id": "591:21111325",
@@ -21837,7 +21948,15 @@
               "address": "中山路二段505巷",
               "sourcePublishedAt": 1795668033,
               "postTime": 1795668033,
-              "active": false
+              "active": true,
+              "structuredFloor": "4/10樓",
+              "structuredFloorRaw": "4F/10F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredCommunity": "頤和邦",
+              "structuredLayout": "2房1廳1衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 9,
+              "sourceParkingFlag": false
             },
             {
               "id": "591:21339815",
@@ -22600,7 +22719,7 @@
           "sourcePublishedAt": 1797523200,
           "postTime": null,
           "sourcePublishedAtType": "rakuyaListingDate",
-          "newAt": "2026-12-18T18:28:23+00:00",
+          "newAt": null,
           "active": true,
           "mergedListingCount": 5,
           "mergedActiveListingCount": 5,
@@ -24781,7 +24900,7 @@
       "sourcePublishedAt": 1795164559,
       "postTime": 1795164559,
       "sourcePublishedAtType": "posttime",
-      "newAt": null,
+      "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "sources": [
         "591"
@@ -24801,10 +24920,10 @@
           "sourcePublishedAt": 1795164559,
           "postTime": 1795164559,
           "sourcePublishedAtType": "posttime",
-          "newAt": null,
+          "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
-          "mergedListingCount": 2,
-          "mergedActiveListingCount": 2,
+          "mergedListingCount": 1,
+          "mergedActiveListingCount": 1,
           "mergedListings": [
             {
               "id": "591:21293899",
@@ -24813,26 +24932,7 @@
               "title": "正隆公園透天近中原站#三民路",
               "url": "https://m.591.com.tw/v2/sale/21293899",
               "price": "1892萬",
-              "effectivePrice": null,
-              "size": "64坪",
-              "address": "三民路二段",
-              "sourcePublishedAt": 1795164559,
-              "postTime": 1795164559,
-              "active": true,
-              "structuredFloorRaw": "整棟/2F",
-              "structuredLayout": "4房2廳2衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 53,
-              "sourceParkingFlag": false
-            },
-            {
-              "id": "591:25670646",
-              "houseId": "25670646",
-              "source": "591",
-              "title": "正隆公園透天近中原站#三民路",
-              "url": "https://m.591.com.tw/v2/sale/25670646",
-              "price": "1892萬",
-              "effectivePrice": null,
+              "effectivePrice": 1892.0,
               "size": "64坪",
               "address": "三民路二段",
               "sourcePublishedAt": 1795164559,
@@ -24854,7 +24954,7 @@
       ],
       "crossPlatformMerged": false,
       "crossPlatformMatchInfo": [],
-      "rawListingCount": 2,
+      "rawListingCount": 1,
       "propertyFirstPublishedAt": "2026-11-20T08:49:19+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": null,
@@ -26384,6 +26484,92 @@
       "propertyFirstPublishedBasis": "earliest_known_source_timestamp"
     },
     {
+      "groupId": "GROUP:591:20795023",
+      "primaryId": "591:20795023",
+      "primarySource": "591",
+      "road": "板橋區三民路二段",
+      "title": "🏆中信王牌🏆533✌獨賣板橋有天有地公園透天💖",
+      "address": "板橋區-三民路二段",
+      "price": "3500萬",
+      "effectivePrice": 3500.0,
+      "size": "38.6坪",
+      "url": "https://m.591.com.tw/v2/sale/20795023",
+      "sourcePublishedAt": 1787712915,
+      "postTime": 1787712915,
+      "sourcePublishedAtType": "posttime",
+      "newAt": null,
+      "active": true,
+      "sources": [
+        "591"
+      ],
+      "sourceListings": [
+        {
+          "id": "591:20795023",
+          "houseId": "20795023",
+          "source": "591",
+          "road": "板橋區三民路二段",
+          "title": "🏆中信王牌🏆533✌獨賣板橋有天有地公園透天💖",
+          "url": "https://m.591.com.tw/v2/sale/20795023",
+          "price": "3500萬",
+          "effectivePrice": 3500.0,
+          "size": "38.6坪",
+          "address": "板橋區-三民路二段",
+          "sourcePublishedAt": 1787712915,
+          "postTime": 1787712915,
+          "sourcePublishedAtType": "posttime",
+          "newAt": null,
+          "active": true,
+          "mergedListingCount": 2,
+          "mergedActiveListingCount": 1,
+          "mergedListings": [
+            {
+              "id": "591:20795023",
+              "houseId": "20795023",
+              "source": "591",
+              "title": "🏆中信王牌🏆533✌獨賣板橋有天有地公園透天💖",
+              "url": "https://m.591.com.tw/v2/sale/20795023",
+              "price": "3500萬",
+              "effectivePrice": null,
+              "size": "38.6坪",
+              "address": "板橋區-三民路二段",
+              "sourcePublishedAt": 1787712915,
+              "postTime": 1787712915,
+              "active": false
+            },
+            {
+              "id": "591:21229592",
+              "houseId": "21229592",
+              "source": "591",
+              "title": "🏆中信王牌🏆533✌獨賣板橋有天有地公園透天💖",
+              "url": "https://m.591.com.tw/v2/sale/21229592",
+              "price": "3500萬",
+              "effectivePrice": null,
+              "size": "38.64坪",
+              "address": "三民路二段正隆巷",
+              "sourcePublishedAt": 1794281598,
+              "postTime": 1794281598,
+              "active": true,
+              "structuredFloor": "1~3/3樓",
+              "structuredFloorRaw": "1F~3F/3F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredLayout": "5房2廳2衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 51,
+              "sourceParkingFlag": false
+            }
+          ]
+        }
+      ],
+      "crossPlatformMerged": false,
+      "crossPlatformMatchInfo": [],
+      "rawListingCount": 2,
+      "propertyFirstPublishedAt": "2026-08-26T02:55:15+00:00",
+      "propertyFirstPublishedSource": "591",
+      "propertyFirstPublishedListingId": null,
+      "propertyFirstPublishedEvidence": "source_field",
+      "propertyFirstPublishedBasis": "earliest_known_source_timestamp"
+    },
+    {
       "groupId": "GROUP:591:21224800",
       "primaryId": "591:21224800",
       "primarySource": "591",
@@ -26397,7 +26583,7 @@
       "sourcePublishedAt": 1794210150,
       "postTime": 1794210150,
       "sourcePublishedAtType": "posttime",
-      "newAt": null,
+      "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "sources": [
         "591"
@@ -26417,10 +26603,10 @@
           "sourcePublishedAt": 1794210150,
           "postTime": 1794210150,
           "sourcePublishedAtType": "posttime",
-          "newAt": null,
+          "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
-          "mergedListingCount": 2,
-          "mergedActiveListingCount": 2,
+          "mergedListingCount": 1,
+          "mergedActiveListingCount": 1,
           "mergedListings": [
             {
               "id": "591:21224800",
@@ -26429,28 +26615,7 @@
               "title": "⭐自售⭐板橋市區稀有一樓三房｜質感裝潢可停車｜近公園環快",
               "url": "https://m.591.com.tw/v2/sale/21224800",
               "price": "1988萬",
-              "effectivePrice": null,
-              "size": "23.6坪",
-              "address": "翠華街8巷",
-              "sourcePublishedAt": 1794210150,
-              "postTime": 1794210150,
-              "active": true,
-              "structuredFloor": "1/4樓",
-              "structuredFloorRaw": "1F/4F",
-              "floorSourceMode": "591_warelist_structured",
-              "structuredLayout": "3房2廳2衛",
-              "sourceKind": "住宅",
-              "sourceHouseAge": 48,
-              "sourceParkingFlag": false
-            },
-            {
-              "id": "591:25723512",
-              "houseId": "25723512",
-              "source": "591",
-              "title": "⭐自售⭐板橋市區稀有一樓三房｜質感裝潢可停車｜近公園環快",
-              "url": "https://m.591.com.tw/v2/sale/25723512",
-              "price": "1988萬",
-              "effectivePrice": null,
+              "effectivePrice": 1988.0,
               "size": "23.6坪",
               "address": "翠華街8巷",
               "sourcePublishedAt": 1794210150,
@@ -26476,7 +26641,7 @@
       ],
       "crossPlatformMerged": false,
       "crossPlatformMatchInfo": [],
-      "rawListingCount": 2,
+      "rawListingCount": 1,
       "propertyFirstPublishedAt": "2026-11-09T07:42:30+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": null,
@@ -27037,8 +27202,8 @@
           "sourcePublishedAtType": "posttime",
           "newAt": null,
           "active": true,
-          "mergedListingCount": 5,
-          "mergedActiveListingCount": 1,
+          "mergedListingCount": 6,
+          "mergedActiveListingCount": 2,
           "mergedListings": [
             {
               "id": "591:20725187",
@@ -27102,6 +27267,27 @@
               "source": "591",
               "title": "1K80三民收租屋",
               "url": "https://m.591.com.tw/v2/sale/21139839",
+              "price": "1258萬",
+              "effectivePrice": null,
+              "size": "16.58坪",
+              "address": "三民路二段245巷",
+              "sourcePublishedAt": 1793443319,
+              "postTime": 1793443319,
+              "active": true,
+              "structuredFloor": "3/4樓",
+              "structuredFloorRaw": "3F/4F",
+              "floorSourceMode": "591_warelist_structured",
+              "structuredLayout": "3房2廳2衛",
+              "sourceKind": "住宅",
+              "sourceHouseAge": 49,
+              "sourceParkingFlag": false
+            },
+            {
+              "id": "591:25673287",
+              "houseId": "25673287",
+              "source": "591",
+              "title": "1K80三民收租屋",
+              "url": "https://m.591.com.tw/v2/sale/25673287",
               "price": "1258萬",
               "effectivePrice": null,
               "size": "16.58坪",
@@ -27202,7 +27388,7 @@
           ]
         }
       ],
-      "rawListingCount": 7,
+      "rawListingCount": 8,
       "propertyFirstPublishedAt": "2026-08-13T04:49:07+00:00",
       "propertyFirstPublishedSource": "591",
       "propertyFirstPublishedListingId": null,
@@ -30917,77 +31103,6 @@
       "crossPlatformMatchInfo": [],
       "rawListingCount": 1,
       "propertyFirstPublishedAt": "2026-12-16T16:00:00+00:00",
-      "propertyFirstPublishedSource": "樂屋網",
-      "propertyFirstPublishedListingId": null,
-      "propertyFirstPublishedEvidence": "source_field",
-      "propertyFirstPublishedBasis": "earliest_known_source_timestamp"
-    },
-    {
-      "groupId": "GROUP:樂屋:0a77f0358105223",
-      "primaryId": "樂屋:0a77f0358105223",
-      "primarySource": "樂屋網",
-      "road": "板橋區三民路二段",
-      "title": "板橋國泰建設板新捷運學區住店宅",
-      "address": "新北市板橋區三民路二段",
-      "price": "2349萬",
-      "effectivePrice": 2349,
-      "size": "33.68坪",
-      "url": "https://community.rakuya.com.tw/106018/sell/info?ehid=0a77f0358105223",
-      "sourcePublishedAt": 1791734400,
-      "postTime": null,
-      "sourcePublishedAtType": "rakuyaListingDate",
-      "newAt": null,
-      "active": true,
-      "sources": [
-        "樂屋網"
-      ],
-      "sourceListings": [
-        {
-          "id": "樂屋:0a77f0358105223",
-          "houseId": "0a77f0358105223",
-          "source": "樂屋網",
-          "road": "板橋區三民路二段",
-          "title": "板橋國泰建設板新捷運學區住店宅",
-          "url": "https://community.rakuya.com.tw/106018/sell/info?ehid=0a77f0358105223",
-          "price": "2349萬",
-          "effectivePrice": 2349,
-          "size": "33.68坪",
-          "address": "新北市板橋區三民路二段",
-          "sourcePublishedAt": 1791734400,
-          "postTime": null,
-          "sourcePublishedAtType": "rakuyaListingDate",
-          "newAt": null,
-          "active": true,
-          "mergedListingCount": 1,
-          "mergedActiveListingCount": 1,
-          "mergedListings": [
-            {
-              "id": "樂屋:0a77f0358105223",
-              "houseId": "0a77f0358105223",
-              "source": "樂屋網",
-              "title": "板橋國泰建設板新捷運學區住店宅",
-              "url": "https://community.rakuya.com.tw/106018/sell/info?ehid=0a77f0358105223",
-              "price": "2349萬",
-              "effectivePrice": 2349,
-              "size": "33.68坪",
-              "address": "新北市板橋區三民路二段",
-              "sourcePublishedAt": 1791734400,
-              "postTime": null,
-              "active": true,
-              "floor": "1/5樓"
-            }
-          ],
-          "floor": "1/5樓",
-          "monitorFirstSeenAt": "2026-11-30T05:17:45+00:00",
-          "rakuyaSourcePublishedDate": "2026-10-12",
-          "rakuyaSourcePublishedRaw": "2026-10-12",
-          "rakuyaSourcePublishedEvidence": "script:object_upload_time"
-        }
-      ],
-      "crossPlatformMerged": false,
-      "crossPlatformMatchInfo": [],
-      "rawListingCount": 1,
-      "propertyFirstPublishedAt": "2026-10-11T16:00:00+00:00",
       "propertyFirstPublishedSource": "樂屋網",
       "propertyFirstPublishedListingId": null,
       "propertyFirstPublishedEvidence": "source_field",
@@ -34805,6 +34920,46 @@
       }
     },
     {
+      "groupId": "GROUP:591:21019804",
+      "primaryId": "591:21019804",
+      "primarySource": "591",
+      "road": "板橋區三民路二段",
+      "status": "missing",
+      "statusLabel": "未接回",
+      "score": -91,
+      "companyCandidate": {
+        "id": "YC:7078318",
+        "title": "一樓免爬高｜住辦皆宜活巷進出｜近埔墘公園傳統市場",
+        "address": "新北市板橋區三民路二段",
+        "area": 52.52,
+        "price": 2498,
+        "url": "https://buy.yungching.com.tw/house/7078318",
+        "sourceMode": "yungching_official_browser",
+        "officialId": "7078318",
+        "officialCaseId": "YC1235235",
+        "floor": "1~1/5樓",
+        "floorSourceMode": "yungching_verified_detail_cache",
+        "floorEvidence": "verified cache 2026-08-24T10:31:44+00:00",
+        "type": "華廈"
+      },
+      "matchInfo": {
+        "areaDelta": 18.82,
+        "priceDelta": 149.0,
+        "shared": [],
+        "titleRatio": 0,
+        "floorRelation": "match",
+        "externalFloors": [
+          1
+        ],
+        "companyFloors": [
+          1
+        ],
+        "floorMatch": true,
+        "evidenceSource": "591",
+        "evidenceListingId": "591:21019804"
+      }
+    },
+    {
       "groupId": "GROUP:591:20919444",
       "primaryId": "591:20919444",
       "primarySource": "591",
@@ -35204,46 +35359,6 @@
         "floorMatch": true,
         "evidenceSource": "樂屋網",
         "evidenceListingId": "樂屋:009621355772941"
-      }
-    },
-    {
-      "groupId": "GROUP:591:21389688",
-      "primaryId": "591:21389688",
-      "primarySource": "591",
-      "road": "板橋區中山路二段",
-      "status": "missing",
-      "statusLabel": "未接回",
-      "score": -91,
-      "companyCandidate": {
-        "id": "YC:7645301",
-        "title": "埔墘邊間一樓｜美妝商辦通風佳｜大坪數好規劃",
-        "address": "新北市板橋區中山路二段",
-        "area": 28.06,
-        "price": 2390,
-        "url": "https://buy.yungching.com.tw/house/7645301",
-        "sourceMode": "yungching_official_browser",
-        "officialId": "7645301",
-        "officialCaseId": null,
-        "floor": "1/4樓",
-        "floorSourceMode": null,
-        "floorEvidence": null,
-        "type": "店面"
-      },
-      "matchInfo": {
-        "areaDelta": 10.82,
-        "priceDelta": 1060.0,
-        "shared": [],
-        "titleRatio": 0,
-        "floorRelation": "match",
-        "externalFloors": [
-          1
-        ],
-        "companyFloors": [
-          1
-        ],
-        "floorMatch": true,
-        "evidenceSource": "591",
-        "evidenceListingId": "591:21389688"
       }
     },
     {
@@ -36435,6 +36550,43 @@
         ],
         "evidenceSource": "591",
         "evidenceListingId": "591:20890426"
+      }
+    },
+    {
+      "groupId": "GROUP:591:20795023",
+      "primaryId": "591:20795023",
+      "primarySource": "591",
+      "road": "板橋區三民路二段",
+      "status": "missing",
+      "statusLabel": "未接回",
+      "score": -99,
+      "companyCandidate": {
+        "id": "YC:7277820",
+        "title": "埔墘優質三樓三房|三房皆可放雙人床",
+        "address": "新北市板橋區三民路二段",
+        "area": 27.59,
+        "price": 1398,
+        "url": "https://buy.yungching.com.tw/house/7277820",
+        "sourceMode": "yungching_official_browser",
+        "officialId": "7277820",
+        "officialCaseId": null,
+        "floor": "3/5樓",
+        "floorSourceMode": null,
+        "floorEvidence": null,
+        "type": "公寓"
+      },
+      "matchInfo": {
+        "areaDelta": 11.01,
+        "priceDelta": 2102.0,
+        "shared": [],
+        "titleRatio": 0,
+        "floorRelation": "unknown",
+        "externalFloors": [],
+        "companyFloors": [
+          3
+        ],
+        "evidenceSource": "591",
+        "evidenceListingId": "591:20795023"
       }
     },
     {
@@ -37922,46 +38074,6 @@
       "companyStrongCandidateCount": 1,
       "companyTopStrongScore": 25,
       "companyNearTieStrong": false
-    },
-    {
-      "groupId": "GROUP:樂屋:0a77f0358105223",
-      "primaryId": "樂屋:0a77f0358105223",
-      "primarySource": "樂屋網",
-      "road": "板橋區三民路二段",
-      "status": "missing",
-      "statusLabel": "未接回",
-      "score": -91,
-      "companyCandidate": {
-        "id": "YC:7078318",
-        "title": "一樓免爬高｜住辦皆宜活巷進出｜近埔墘公園傳統市場",
-        "address": "新北市板橋區三民路二段",
-        "area": 52.52,
-        "price": 2498,
-        "url": "https://buy.yungching.com.tw/house/7078318",
-        "sourceMode": "yungching_official_browser",
-        "officialId": "7078318",
-        "officialCaseId": "YC1235235",
-        "floor": "1~1/5樓",
-        "floorSourceMode": "yungching_verified_detail_cache",
-        "floorEvidence": "verified cache 2026-08-24T10:31:44+00:00",
-        "type": "華廈"
-      },
-      "matchInfo": {
-        "areaDelta": 18.84,
-        "priceDelta": 149.0,
-        "shared": [],
-        "titleRatio": 0,
-        "floorRelation": "match",
-        "externalFloors": [
-          1
-        ],
-        "companyFloors": [
-          1
-        ],
-        "floorMatch": true,
-        "evidenceSource": "樂屋網",
-        "evidenceListingId": "樂屋:0a77f0358105223"
-      }
     },
     {
       "groupId": "GROUP:樂屋:04bd5f362185738",
@@ -40445,10 +40557,10 @@
   ],
   "note": "PREVIEW v11：591先重新分組，信義維持優先主資料；樂屋與5168七路段各自先站內去重，再依坪數、價格、案名與樓層證據依序併入既有房屋群組，最後整組比對永慶官方資料（API主抓、DOM fallback）。5168另使用其APP API groupSid作站內直接同群證據；任何樓層衝突或多組近似且無唯一證據都不硬合併。",
   "preview591Regroup": {
-    "original591TopLevel": 100,
-    "regrouped591TopLevel": 86,
+    "original591TopLevel": 102,
+    "regrouped591TopLevel": 87,
     "regrouped591ClusterCount": 11,
-    "regrouped591AbsorbedCount": 14,
+    "regrouped591AbsorbedCount": 15,
     "clusterFloorConflictBlocked": 0
   },
   "schemeAGroupIntegrity": {
@@ -40463,8 +40575,8 @@
   },
   "officialBrowserCompany": {
     "enabled": true,
-    "capturedAt": "2026-12-18T22:32:03+00:00",
-    "snapshotAgeMinutes": 0.2,
+    "capturedAt": "2026-12-19T01:32:41+00:00",
+    "snapshotAgeMinutes": 0.5,
     "acceptedRoadCount": 7,
     "unavailableRoadCount": 0,
     "roads": {
@@ -40558,12 +40670,12 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-18T22:32:11+00:00",
+    "generatedAt": "2026-12-19T01:33:06+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-18T22:22:41+00:00",
+    "sourceRunCheckedAt": "2026-12-19T01:26:23+00:00",
     "activeSinyiCount": 69,
     "matchedOfficialCount": 69,
     "appliedCount": 69,
@@ -40588,7 +40700,7 @@
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2026-12-18T22:32:18+00:00",
+  "recentOffMarketGeneratedAt": "2026-12-19T01:33:16+00:00",
   "recentOffMarketCount": 4,
   "recentOffMarketGroups": [
     {
@@ -41013,18 +41125,18 @@
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-18T19:52:18+00:00",
-    "totalCount": 225,
-    "uniqueListingCount": 225,
-    "groupCount": 100,
+    "updatedAt": "2026-12-19T00:43:29+00:00",
+    "totalCount": 232,
+    "uniqueListingCount": 232,
+    "groupCount": 102,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 125
+        "count": 128
       },
       {
         "road": "三民路二段",
-        "count": 62
+        "count": 67
       },
       {
         "road": "光復街",
@@ -41044,21 +41156,21 @@
       },
       {
         "road": "翠華街",
-        "count": 4
+        "count": 3
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 214,
-      "layout": 225,
-      "community": 131,
-      "houseAge": 225,
-      "parkingFlag": 225,
-      "unverifiedFloor": 11,
-      "total": 225
+      "floor": 222,
+      "layout": 232,
+      "community": 135,
+      "houseAge": 232,
+      "parkingFlag": 232,
+      "unverifiedFloor": 10,
+      "total": 232
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 207,
-    "historyNotPresentUnconfirmed": 525,
+    "historyMatchedIdCount": 214,
+    "historyNotPresentUnconfirmed": 518,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -41066,12 +41178,12 @@
   "rakuyaIntegrated": true,
   "housepriceIntegrated": true,
   "rakuyaGrouping": {
-    "inputCount": 228,
-    "regroupedCount": 128,
-    "mergedClusterCount": 46,
+    "inputCount": 227,
+    "regroupedCount": 127,
+    "mergedClusterCount": 45,
     "absorbedCount": 100,
     "attachedToExistingGroupCount": 104,
-    "standaloneGroupCount": 24,
+    "standaloneGroupCount": 23,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -41088,10 +41200,10 @@
     "directGroupIdMergeCount": 12
   },
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-18T18:28:23+00:00",
+    "updatedAt": "2026-12-19T01:32:57+00:00",
     "status": "ok",
-    "totalCount": 228,
-    "uniqueListingCount": 228,
+    "totalCount": 227,
+    "uniqueListingCount": 227,
     "roadCounts": [
       {
         "road": "中山路二段",
@@ -41105,7 +41217,7 @@
       },
       {
         "road": "三民路二段",
-        "count": 62,
+        "count": 61,
         "pages": 4
       },
       {
@@ -41130,24 +41242,27 @@
       }
     ],
     "changes": {
-      "newCount": 2,
-      "newIds": [
-        "052bbb36651366c",
-        "0e59ad366516440"
+      "newCount": 0,
+      "newIds": [],
+      "priceChangeCount": 1,
+      "priceChanges": [
+        {
+          "listingId": "03531134844694d",
+          "from": 1238,
+          "to": 1198,
+          "at": "2026-12-19T01:32:57+00:00"
+        }
       ],
-      "priceChangeCount": 0,
-      "priceChanges": [],
-      "removedCount": 2,
+      "removedCount": 1,
       "removedIds": [
-        "00aace35471477a",
-        "0773da353630845"
+        "03651335626956c"
       ],
-      "currentChangeCount": 4
+      "currentChangeCount": 2
     },
     "complete": true
   },
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-18T22:26:31+00:00",
+    "updatedAt": "2026-12-19T01:19:36+00:00",
     "status": "ok",
     "totalCount": 55,
     "uniqueListingCount": 55,
@@ -41191,10 +41306,8 @@
     "changes": {
       "newIds": [],
       "newCount": 0,
-      "removedIds": [
-        "38320505"
-      ],
-      "removedCount": 1,
+      "removedIds": [],
+      "removedCount": 0,
       "priceChanges": [],
       "priceChangeCount": 0
     },
