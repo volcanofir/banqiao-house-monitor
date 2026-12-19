@@ -33,6 +33,23 @@ def normalize_validator_compatibility():
         SNAPSHOT.write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def validate_road_pagination(road, st):
+    assert st.get("paginationCompleteAllPages") is True, (road, st)
+    assert st.get("paginationExhausted") is True, (road, st)
+    assert st.get("paginationLastPage") is not None, (road, st)
+    # An official empty page has no active pager control. Accept that shape
+    # only with independently verified zero results in both official scopes.
+    no_pager_for_verified_zero = (
+        st.get("paginationActivePage") is None
+        and st.get("paginationLastPage") == 1
+        and base.verified_empty_dom(st, road)
+    )
+    if not no_pager_for_verified_zero:
+        assert int(st.get("paginationActivePage") or 0) == int(st.get("paginationLastPage") or -1), (road, st)
+    if st.get("paginationExpected"):
+        assert int(st.get("paginationLastPage") or 0) >= 2, (road, st)
+
+
 def main():
     normalize_validator_compatibility()
     base.main()
@@ -41,12 +58,7 @@ def main():
 
     assert s.get("paginationGuardVersion") in {"all-pages-v5", "api-all-pages-v1"}, s.get("paginationGuardVersion")
     for road, st in (s.get("roadStatus") or {}).items():
-        assert st.get("paginationCompleteAllPages") is True, (road, st)
-        assert st.get("paginationExhausted") is True, (road, st)
-        assert st.get("paginationLastPage") is not None, (road, st)
-        assert int(st.get("paginationActivePage") or 0) == int(st.get("paginationLastPage") or -1), (road, st)
-        if st.get("paginationExpected"):
-            assert int(st.get("paginationLastPage") or 0) >= 2, (road, st)
+        validate_road_pagination(road, st)
 
     assert p.get("safeFloorParser") is True, p.get("safeFloorParser")
     reuse = p.get("companyCandidateReuseGuard") or {}

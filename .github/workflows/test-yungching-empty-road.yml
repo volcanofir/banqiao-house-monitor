@@ -6,10 +6,16 @@ on:
       - 'scripts/yungching_dom_snapshot.py'
       - 'scripts/compare_yungching_preview_v6.py'
       - 'scripts/validate_scheme_a_preview.py'
+      - 'scripts/validate_scheme_a_preview_v2.py'
       - 'tests/test_yungching_empty_road.py'
       - '.github/workflows/test-yungching-empty-road.yml'
   push:
-    branches: ['fix/preview-verified-empty-roads']
+    branches: ['main', 'fix/preview-verified-empty-roads']
+    paths:
+      - 'scripts/yungching_empty_road.py'
+      - 'scripts/validate_scheme_a_preview*.py'
+      - 'tests/test_yungching_empty_road.py'
+      - '.github/workflows/test-yungching-empty-road.yml'
 permissions:
   contents: read
 jobs:
