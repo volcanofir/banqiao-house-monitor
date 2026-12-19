@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-19T01:32:41+00:00",
+  "capturedAt": "2026-12-19T02:10:27+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -211,7 +211,7 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 58688,
+      "primaryApiListDataLength": 58776,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
       "roadTextCount": 26,
@@ -367,7 +367,7 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 6720,
+      "primaryApiListDataLength": 4504,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
       "roadTextCount": 1,
@@ -395,13 +395,13 @@
           "7623115"
         ]
       },
-      "rawHouseIdCount": 3,
+      "rawHouseIdCount": 2,
       "rawExactAddressTextCount": 1,
       "paginationError": null,
       "apiTotalCount": 1,
       "apiTotalItemCount": 2,
-      "apiRawRowCount": 3,
-      "apiUniqueRowCount": 3,
+      "apiRawRowCount": 2,
+      "apiUniqueRowCount": 2,
       "emptyResultVerified": false,
       "skippedConfirmedEmpty": false,
       "transportEvidence": "official_api_v2_decrypted",
@@ -1506,6 +1506,33 @@
       "floorEvidence": "verified cache 2026-09-15T05:19:42+00:00"
     },
     {
+      "id": "7629464",
+      "road": "板橋區三民路二段",
+      "title": "板橋裝潢邊間美寓｜近板橋第二運動中心｜一層一戶",
+      "price": 1358,
+      "area": 25.62,
+      "floor": "4/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7629464",
+      "sourceMode": "yungching_official_api",
+      "text": "板橋裝潢邊間美寓｜近板橋第二運動中心｜一層一戶 新北市板橋區三民路二段 公寓 建坪25.62 4/5樓 2房(室)2廳1衛 1358萬",
+      "rawText": "板橋裝潢邊間美寓｜近板橋第二運動中心｜一層一戶 新北市板橋區三民路二段 公寓 建坪25.62 4/5樓 2房(室)2廳1衛 1358萬",
+      "patternInfo": {
+        "room": 2,
+        "livingRoom": 2,
+        "bathRoom": 1,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 5
+      }
+    },
+    {
       "id": "7277820",
       "road": "板橋區三民路二段",
       "title": "埔墘優質三樓三房|三房皆可放雙人床",
@@ -1884,33 +1911,6 @@
         "fromFloor": 12,
         "toFloor": 12,
         "upFloor": 12
-      }
-    },
-    {
-      "id": "7629464",
-      "road": "板橋區三民路二段",
-      "title": "近北市邊間裝潢宅",
-      "price": 1358,
-      "area": 25.62,
-      "floor": "4/5樓",
-      "address": "新北市板橋區三民路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7629464",
-      "sourceMode": "yungching_official_api",
-      "text": "近北市邊間裝潢宅 新北市板橋區三民路二段 公寓 建坪25.62 4/5樓 2房(室)2廳1衛 1358萬",
-      "rawText": "近北市邊間裝潢宅 新北市板橋區三民路二段 公寓 建坪25.62 4/5樓 2房(室)2廳1衛 1358萬",
-      "patternInfo": {
-        "room": 2,
-        "livingRoom": 2,
-        "bathRoom": 1,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 4,
-        "toFloor": 4,
-        "upFloor": 5
       }
     },
     {
@@ -2397,7 +2397,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-19T01:32:57+00:00",
+    "generatedAt": "2026-12-19T02:10:45+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
