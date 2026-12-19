@@ -15,19 +15,102 @@ async function prepare(){
    const addr=norm(r[0]),road=addr.match(/^(三民路[12]段|中山路2段|光復街|林森街|翠華街|萬安街)/)?.[0];
    if(!road||!addr.includes('號')||/[~至]/.test(addr))continue;
    if(!byRoad.has(road))byRoad.set(road,[]);
-   byRoad.get(road).push({addr,total:r[1],main:r[2],aux:r[3],balcony:r[4],f:floor(r[5]),h:floor(r[6]),parking:r[7],car:r[8],year:r[9]});
+   byRoad.get(road).push({addr,total:r[1],main:r[2],aux:r[3],balcony:r[4],f:floor(r[5]),floorLabel:r[5],h:floor(r[6]),parking:r[7],car:r[8],year:r[9]});
  }
  return {extras,byRoad};
 }
 const near=(x,y)=>Math.abs(x-y)<=.010001;
+// Sinyi object type 1 includes high-rise homes. Prefer building descriptions.
+function apartmentGroup(rows,extras){
+ const labels=rows.map(m=>[m.housepriceCaseType,m.sourceKind,extras.get(m.id)?.caseType].join(' ')).join(' ');
+ if(/公寓/.test(labels))return true;
+ if(/華廈|華夏|大樓|透天/.test(labels))return false;
+ const titles=rows.map(m=>m.title||'').join(' ');
+ if(/公寓|美寓|雅寓/.test(titles))return true;
+ if(/華廈|華夏|大樓|透天|電梯/.test(titles))return false;
+ return rows.some(m=>{
+   const x=extras.get(m.id)||{};
+   const h=floor(m.structuredTotalFloor||String(m.floor||m.structuredFloor||x.floor||'').split('/')[1]||x.totalFloor);
+   return h>0&&h<=5;
+ });
+}
+const insufficient=reason=>({insufficient:true,note:'資料不足｜'+reason,hits:[]});
+function area(v){
+ if(typeof v==='number')return Number.isFinite(v)&&v>=0?v:null;
+ const s=String(v??'').trim().replaceAll(',','');
+ return /^\d+(?:\.\d+)?\s*坪?$/.test(s)?parseFloat(s):null;
+}
+function strictApartment(rows,extras,road,pool,total){
+ const near=(x,y)=>Math.abs(x-y)<=.01+1e-9;
+ const values={total:[total],main:[],aux:[],f:[],h:[],lane:[],age:[]};
+ for(const m of rows){
+   const x=extras.get(m.id)||{};
+   if(m.road&&norm(m.road)!==road)return insufficient('跨平台路段不一致');
+   for(const item of [m,x]){
+     const size=area(item.size??item.areaBuilding);
+     if(size>0)values.total.push(size);
+     for(const raw of [item.floor,item.structuredFloor]){
+       if(!raw)continue;
+       const [part,height]=String(raw).split('/');
+       if(/[-~～至、,，地下]|B\d/i.test(part))return insufficient('複合或地下樓層，請人工確認');
+       if(floor(part))values.f.push(floor(part));
+       if(floor(height))values.h.push(floor(height));
+     }
+     const h=floor(item.structuredTotalFloor||item.totalFloor);
+     if(h)values.h.push(h);
+     const addr=norm(item.address);
+     const lane=addr.startsWith(road)&&addr.slice(road.length).match(/^(?:[^號~巷弄]+巷(?:\d+弄)?|\d+弄)/)?.[0];
+     if(lane)values.lane.push(lane);
+     const main=area(item.mainArea),aux=area(item.attachedArea);
+     if(main>0)values.main.push(main);
+     if(aux!==null)values.aux.push(aux);
+     const age=numeric(item.age||item.buildingAge||item.sourceHouseAge||item.housepriceBuildingAge);
+     if(age>0&&age<120)values.age.push(age);
+   }
+ }
+ const {main,aux,f,h,lane,age}=values;
+ const missing=[!f.length&&'所在樓層',!main.length&&'主建物',!aux.length&&'附屬建物'].filter(Boolean);
+ if(missing.length)return insufficient('缺少'+missing.join('、')+'，請人工確認');
+ const longest=lane.sort((a,b)=>b.length-a.length)[0];
+ if(new Set(f).size>1||new Set(h).size>1||f[0]>h[0]||
+    lane.some(l=>l!==longest&&!(l.endsWith('巷')&&longest.startsWith(l)))||
+    [values.total,main,aux].some(a=>!near(Math.min(...a),Math.max(...a))))
+   return insufficient('跨平台坪數、樓層或巷弄不一致');
+ const unique=new Map();
+ let incomplete=false;
+ for(const r of pool){
+   if(!values.total.every(v=>near(v,r.total)))continue;
+   const tail=r.addr.slice(road.length);
+   if(longest&&!(longest.includes('巷')?tail.startsWith(longest):tail.replace(/^[^號巷]+巷/,'').startsWith(longest)))continue;
+   const af=Number(tail.match(/號(\d+)樓/)?.[1]||0);
+   const rf=r.f||floor(String(r.floorLabel||"").split(/[，,]/)[0]);
+   if(/[、~～至]/.test(r.floorLabel)|| (af&&af!==f[0])||(rf&&rf!==f[0])||(h.length&&r.h&&r.h!==h[0]))continue;
+   if(!(af||rf)||(h.length&&!r.h)||!(r.main>0)||area(r.aux)===null||area(r.balcony)===null){incomplete=true;continue}
+   // 5168 attachedPin is compared with the combined accessory area once.
+   const attached=Number(r.aux)+Number(r.balcony);
+   if(!main.every(v=>near(v,r.main))||!aux.every(v=>near(v,attached)))continue;
+   const reasons=['總坪差 '+Math.abs(total-r.total).toFixed(2)+' 坪','主建物','附屬建物（含陽台）','樓層'];
+   if(longest)reasons.push('巷弄');
+   if(h.length&&r.h)reasons.push('總樓層');
+   const ageRisk=!!r.year&&age.some(a=>Math.abs(new Date().getFullYear()-r.year-a)>2);
+   if(ageRisk)reasons.push('屋齡差超過 2 年，請複核');
+   unique.set(r.addr,{addr:r.addr,reasons,ageRisk});
+ }
+ const hits=[...unique.values()];
+ if(!hits.length&&incomplete)return insufficient('實價登錄缺少樓層或分項坪數');
+ for(const hit of hits)hit.rank=hits.length===1&&!hit.ageRisk?'高度符合':'可能符合';
+ return {hits};
+}
 function compare(g,{extras,byRoad}){
  const road=norm(g.road),total=numeric(g.size),pool=byRoad.get(road);
- if(!pool||!total)return {note:'缺少路段或總坪數'};
+ if(!pool||!total)return insufficient('缺少路段或總坪數');
  const clues={f:new Set,h:new Set,main:new Set,aux:new Set,lane:new Set,parking:new Set};
  let park=false,multi=false;
  const ages=[],add=(k,v)=>{if(v)clues[k].add(v)};
  const members=(g.sourceListings||[]).flatMap(m=>[m,...(m.mergedListings||[])]);
- for(const m of [g,...members]){
+ const rows=[g,...members];
+ if(apartmentGroup(rows,extras))return strictApartment(rows,extras,road,pool,total);
+ for(const m of rows){
    let x=extras.get(m.id)||{};
    if(numeric(m.size)&&!near(numeric(m.size),total))continue;
    if(!near(numeric(x.areaBuilding),total))x={};
@@ -171,7 +254,8 @@ function renderCorrections(box,key,hits,note,state,error='',message=''){
    node(area,'strong','✓ 人工已確認 '+addresses.length+' 個門牌');for(const a of addresses)node(area,'div',a);
    action(area,'修正／新增門牌',()=>edit(area,addresses));action(area,'取消確認',()=>save('clear',''))
  }
- const summary=node(box,'div',note||(!hits.length?'無符合門牌':visible.length+' 個其他候選 · 尚未確認'),'margin:6px 0');
+ if(current&&!visible.length)note='';
+ const summary=node(box,'div',current&&!visible.length?'':note||(!visible.length?'無符合門牌':visible.length+' 個其他候選 · 尚未確認'),'margin:6px 0');
  if(!current)summary.textContent=summary.textContent.replace('個其他候選','個候選');
  if(!pending&&!current)action(summary,'填寫正確門牌',()=>edit(summary));
  for(const h of visible){
