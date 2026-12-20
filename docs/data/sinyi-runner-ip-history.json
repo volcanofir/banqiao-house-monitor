@@ -1,29 +1,8 @@
 {
   "description": "GitHub Actions runner public egress IP samples and approximate GeoIP locations for Sinyi Banqiao 16-store workflow.",
   "locationAccuracy": "Approximate IP geolocation; not a precise host/runner location.",
-  "updatedAtUtc": "2026-12-20T09:50:21+00:00",
+  "updatedAtUtc": "2026-12-20T12:45:19+00:00",
   "entries": [
-    {
-      "sampledAtUtc": "2026-10-11T13:06:44+00:00",
-      "runId": "38141870836",
-      "runAttempt": "1",
-      "workflow": "信義板橋 16 店相對店資料",
-      "runnerOs": "Linux",
-      "ip": "20.83.53.71",
-      "ipVersion": 4,
-      "status": "ok",
-      "locationNote": "Approximate GeoIP database location, not a physical runner or GPS location.",
-      "geoProvider": "ipwho.is",
-      "country": "United States",
-      "countryCode": "US",
-      "region": "Iowa",
-      "city": "Des Moines",
-      "latitude": 41.6005429,
-      "longitude": -93.6091115,
-      "isp": "Microsoft Corporation",
-      "org": "Microsoft Corporation",
-      "asn": 8075
-    },
     {
       "sampledAtUtc": "2026-10-11T18:25:34+00:00",
       "runId": "38163746172",
@@ -10501,6 +10480,27 @@
       "longitude": -112.0740433,
       "isp": "Microsoft Corporation",
       "org": "Microsoft Corporation",
+      "asn": 8075
+    },
+    {
+      "sampledAtUtc": "2026-12-20T12:39:27+00:00",
+      "runId": "50626280177",
+      "runAttempt": "1",
+      "workflow": "信義板橋 16 店相對店資料",
+      "runnerOs": "Linux",
+      "ip": "172.134.250.120",
+      "ipVersion": 4,
+      "status": "ok",
+      "locationNote": "Approximate GeoIP database location, not a physical runner or GPS location.",
+      "geoProvider": "ipwho.is",
+      "country": "United States",
+      "countryCode": "US",
+      "region": "Iowa",
+      "city": "Des Moines",
+      "latitude": 41.6005429,
+      "longitude": -93.6091115,
+      "isp": "Microsoft Corporation",
+      "org": "Microsoft Limited",
       "asn": 8075
     }
   ]
