@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-20T02:48:40+00:00",
+  "capturedAt": "2026-12-20T03:03:31+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -1506,6 +1506,33 @@
       "floorEvidence": "verified cache 2026-09-15T05:19:42+00:00"
     },
     {
+      "id": "7198515",
+      "road": "板橋區三民路二段",
+      "title": "國泰建設公寓｜代收垃圾｜一層一戶｜稀有邊間",
+      "price": 1598,
+      "area": 36.55,
+      "floor": "5/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7198515",
+      "sourceMode": "yungching_official_api",
+      "text": "國泰建設公寓｜代收垃圾｜一層一戶｜稀有邊間 新北市板橋區三民路二段 公寓 建坪36.55 5/5樓 4房(室)3廳2衛 1598萬",
+      "rawText": "國泰建設公寓｜代收垃圾｜一層一戶｜稀有邊間 新北市板橋區三民路二段 公寓 建坪36.55 5/5樓 4房(室)3廳2衛 1598萬",
+      "patternInfo": {
+        "room": 4,
+        "livingRoom": 3,
+        "bathRoom": 2,
+        "addRoom": 0,
+        "addLivingRoom": 1,
+        "addBathRoom": 0
+      },
+      "floorInfo": {
+        "fromFloor": 5,
+        "toFloor": 5,
+        "upFloor": 5
+      }
+    },
+    {
       "id": "7277820",
       "road": "板橋區三民路二段",
       "title": "埔墘優質三樓三房|三房皆可放雙人床",
@@ -1640,33 +1667,6 @@
       "floorInfo": {
         "fromFloor": 1,
         "toFloor": 1,
-        "upFloor": 5
-      }
-    },
-    {
-      "id": "7198515",
-      "road": "板橋區三民路二段",
-      "title": "國泰建設公寓｜代收垃圾｜一層一戶｜稀有邊間",
-      "price": 1598,
-      "area": 36.55,
-      "floor": "5/5樓",
-      "address": "新北市板橋區三民路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7198515",
-      "sourceMode": "yungching_official_api",
-      "text": "國泰建設公寓｜代收垃圾｜一層一戶｜稀有邊間 新北市板橋區三民路二段 公寓 建坪36.55 5/5樓 4房(室)3廳2衛 1598萬",
-      "rawText": "國泰建設公寓｜代收垃圾｜一層一戶｜稀有邊間 新北市板橋區三民路二段 公寓 建坪36.55 5/5樓 4房(室)3廳2衛 1598萬",
-      "patternInfo": {
-        "room": 4,
-        "livingRoom": 3,
-        "bathRoom": 2,
-        "addRoom": 0,
-        "addLivingRoom": 1,
-        "addBathRoom": 0
-      },
-      "floorInfo": {
-        "fromFloor": 5,
-        "toFloor": 5,
         "upFloor": 5
       }
     },
@@ -2397,7 +2397,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-20T02:48:53+00:00",
+    "generatedAt": "2026-12-20T03:03:43+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
