@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-21T12:18:15+00:00",
+  "capturedAt": "2026-12-21T12:33:27+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -1533,6 +1533,33 @@
       }
     },
     {
+      "id": "7445785",
+      "road": "板橋區三民路二段",
+      "title": "大坪數好規劃｜光復完全中學｜近家樂福傳統市場",
+      "price": 1598,
+      "area": 36.82,
+      "floor": "5/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7445785",
+      "sourceMode": "yungching_official_api",
+      "text": "大坪數好規劃｜光復完全中學｜近家樂福傳統市場 新北市板橋區三民路二段 公寓 建坪36.82 5/5樓 5房(室)2廳2衛 1598萬",
+      "rawText": "大坪數好規劃｜光復完全中學｜近家樂福傳統市場 新北市板橋區三民路二段 公寓 建坪36.82 5/5樓 5房(室)2廳2衛 1598萬",
+      "patternInfo": {
+        "room": 5,
+        "livingRoom": 2,
+        "bathRoom": 2,
+        "addRoom": 2,
+        "addLivingRoom": 0,
+        "addBathRoom": 1
+      },
+      "floorInfo": {
+        "fromFloor": 5,
+        "toFloor": 5,
+        "upFloor": 5
+      }
+    },
+    {
       "id": "7078318",
       "road": "板橋區三民路二段",
       "title": "一樓免爬高｜住辦皆宜活巷進出｜近埔墘公園傳統市場",
@@ -1561,33 +1588,6 @@
       "officialCaseId": "YC1235235",
       "floorSourceMode": "yungching_verified_detail_cache",
       "floorEvidence": "verified cache 2026-08-24T10:31:44+00:00"
-    },
-    {
-      "id": "7445785",
-      "road": "板橋區三民路二段",
-      "title": "大坪數好規劃｜光復完全中學｜近家樂福傳統市場",
-      "price": 1598,
-      "area": 36.82,
-      "floor": "5/5樓",
-      "address": "新北市板橋區三民路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7445785",
-      "sourceMode": "yungching_official_api",
-      "text": "大坪數好規劃｜光復完全中學｜近家樂福傳統市場 新北市板橋區三民路二段 公寓 建坪36.82 5/5樓 5房(室)2廳2衛 1598萬",
-      "rawText": "大坪數好規劃｜光復完全中學｜近家樂福傳統市場 新北市板橋區三民路二段 公寓 建坪36.82 5/5樓 5房(室)2廳2衛 1598萬",
-      "patternInfo": {
-        "room": 5,
-        "livingRoom": 2,
-        "bathRoom": 2,
-        "addRoom": 2,
-        "addLivingRoom": 0,
-        "addBathRoom": 1
-      },
-      "floorInfo": {
-        "fromFloor": 5,
-        "toFloor": 5,
-        "upFloor": 5
-      }
     },
     {
       "id": "7277820",
@@ -2397,7 +2397,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-21T12:18:30+00:00",
+    "generatedAt": "2026-12-21T12:33:42+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
