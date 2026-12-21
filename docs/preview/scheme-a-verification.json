@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-12-21T14:02:19+00:00",
+  "verifiedAt": "2026-12-21T14:18:50+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-21T13:48:56+00:00",
+  "sourceDataUpdatedAt": "2026-12-21T14:17:55+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-21T14:02:07+00:00",
+    "generatedAt": "2026-12-21T14:18:38+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-21T14:00:42+00:00",
+    "sourceRunCheckedAt": "2026-12-21T14:15:25+00:00",
     "activeSinyiCount": 70,
     "matchedOfficialCount": 70,
     "appliedCount": 70,
@@ -30,7 +30,7 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-21T11:47:42+00:00",
+    "updatedAt": "2026-12-21T14:18:25+00:00",
     "status": "ok",
     "totalCount": 224,
     "uniqueListingCount": 224,
@@ -72,28 +72,13 @@
       }
     ],
     "changes": {
-      "newCount": 3,
-      "newIds": [
-        "0b3555366845102",
-        "0c11a8366808984",
-        "0dadf8366808758"
-      ],
-      "priceChangeCount": 1,
-      "priceChanges": [
-        {
-          "listingId": "0e594d345113203",
-          "from": 1238,
-          "to": 1198,
-          "at": "2026-12-21T11:47:42+00:00"
-        }
-      ],
-      "removedCount": 3,
-      "removedIds": [
-        "0274ae366675489",
-        "07bb9c366601829",
-        "0aa1c636667540f"
-      ],
-      "currentChangeCount": 7
+      "newCount": 0,
+      "newIds": [],
+      "priceChangeCount": 0,
+      "priceChanges": [],
+      "removedCount": 0,
+      "removedIds": [],
+      "currentChangeCount": 0
     },
     "complete": true
   },
@@ -197,7 +182,7 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-21T14:02:19+00:00",
+    "auditedAt": "2026-12-21T14:18:50+00:00",
     "propertyGroupCount": 162,
     "companyListingCount": 68,
     "companyMatchCount": 39,
@@ -205,9 +190,9 @@
     "chosenCandidateRecomputeMismatchCount": 0,
     "weakIdentityAlreadyMergedPairCount": 1453
   },
-  "snapshotCapturedAt": "2026-12-21T13:49:11+00:00",
-  "companySnapshotCapturedAt": "2026-12-21T13:49:11+00:00",
-  "companyGapGeneratedAt": "2026-12-21T14:02:15+00:00",
+  "snapshotCapturedAt": "2026-12-21T14:18:11+00:00",
+  "companySnapshotCapturedAt": "2026-12-21T14:18:11+00:00",
+  "companyGapGeneratedAt": "2026-12-21T14:18:45+00:00",
   "browserListingCount": 68,
   "companyListingCount": 68,
   "propertyGroupCount": 162,
@@ -361,7 +346,7 @@
   "candidatesWithFloor": 158,
   "candidatesWithYcCaseId": 4,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-21T13:49:23+00:00",
+    "generatedAt": "2026-12-21T14:18:24+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
