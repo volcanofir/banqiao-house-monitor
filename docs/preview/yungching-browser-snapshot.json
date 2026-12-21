@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-21T10:33:05+00:00",
+  "capturedAt": "2026-12-21T10:48:06+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -1098,6 +1098,33 @@
       }
     },
     {
+      "id": "7544661",
+      "road": "板橋區中山路二段",
+      "title": "埔墘商圈中山路挑高一樓近台北",
+      "price": 1298,
+      "area": 23.88,
+      "floor": "1/4樓",
+      "address": "新北市板橋區中山路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7544661",
+      "sourceMode": "yungching_official_api",
+      "text": "埔墘商圈中山路挑高一樓近台北 新北市板橋區中山路二段 公寓 建坪23.88 1/4樓 1房(室)1廳1衛 1298萬",
+      "rawText": "埔墘商圈中山路挑高一樓近台北 新北市板橋區中山路二段 公寓 建坪23.88 1/4樓 1房(室)1廳1衛 1298萬",
+      "patternInfo": {
+        "room": 1,
+        "livingRoom": 1,
+        "bathRoom": 1,
+        "addRoom": 1,
+        "addLivingRoom": 0,
+        "addBathRoom": 0
+      },
+      "floorInfo": {
+        "fromFloor": 1,
+        "toFloor": 1,
+        "upFloor": 4
+      }
+    },
+    {
       "id": "7472136",
       "road": "板橋區中山路二段",
       "title": "正中山路門牌邊間三樓捷運出站即到家",
@@ -1149,33 +1176,6 @@
         "fromFloor": 2,
         "toFloor": 2,
         "upFloor": 11
-      }
-    },
-    {
-      "id": "7544661",
-      "road": "板橋區中山路二段",
-      "title": "埔墘商圈中山路挑高一樓近台北",
-      "price": 1298,
-      "area": 23.88,
-      "floor": "1/4樓",
-      "address": "新北市板橋區中山路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7544661",
-      "sourceMode": "yungching_official_api",
-      "text": "埔墘商圈中山路挑高一樓近台北 新北市板橋區中山路二段 公寓 建坪23.88 1/4樓 1房(室)1廳1衛 1298萬",
-      "rawText": "埔墘商圈中山路挑高一樓近台北 新北市板橋區中山路二段 公寓 建坪23.88 1/4樓 1房(室)1廳1衛 1298萬",
-      "patternInfo": {
-        "room": 1,
-        "livingRoom": 1,
-        "bathRoom": 1,
-        "addRoom": 1,
-        "addLivingRoom": 0,
-        "addBathRoom": 0
-      },
-      "floorInfo": {
-        "fromFloor": 1,
-        "toFloor": 1,
-        "upFloor": 4
       }
     },
     {
@@ -2397,7 +2397,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-21T10:33:17+00:00",
+    "generatedAt": "2026-12-21T10:48:17+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
