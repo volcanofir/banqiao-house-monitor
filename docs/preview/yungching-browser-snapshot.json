@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-22T05:48:30+00:00",
+  "capturedAt": "2026-12-22T06:18:29+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -29,7 +29,7 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 76568,
+      "primaryApiListDataLength": 76588,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
       "roadTextCount": 30,
@@ -1263,15 +1263,15 @@
       "id": "7625213",
       "road": "板橋區中山路二段",
       "title": "騰飛大道景觀套房",
-      "price": 820,
+      "price": 790,
       "area": 9.89,
       "floor": "8/12樓",
       "address": "新北市板橋區中山路二段",
       "type": "住宅大樓",
       "url": "https://buy.yungching.com.tw/house/7625213",
       "sourceMode": "yungching_official_api",
-      "text": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 820萬",
-      "rawText": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 820萬",
+      "text": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 790萬",
+      "rawText": "騰飛大道景觀套房 新北市板橋區中山路二段 住宅大樓 建坪9.89 8/12樓 1房(室)1廳1衛 790萬",
       "patternInfo": {
         "room": 1,
         "livingRoom": 1,
@@ -2322,6 +2322,33 @@
       }
     },
     {
+      "id": "7589182",
+      "road": "板橋區光復街",
+      "title": "法國賞面河景4房",
+      "price": 3718,
+      "area": 80.27,
+      "floor": "10/14樓",
+      "address": "新北市板橋區光復街",
+      "type": "住宅大樓",
+      "url": "https://buy.yungching.com.tw/house/7589182",
+      "sourceMode": "yungching_official_api",
+      "text": "法國賞面河景4房 新北市板橋區光復街 住宅大樓 建坪80.27 10/14樓 4房(室)2廳2衛 3718萬",
+      "rawText": "法國賞面河景4房 新北市板橋區光復街 住宅大樓 建坪80.27 10/14樓 4房(室)2廳2衛 3718萬",
+      "patternInfo": {
+        "room": 4,
+        "livingRoom": 2,
+        "bathRoom": 2,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 10,
+        "toFloor": 10,
+        "upFloor": 14
+      }
+    },
+    {
       "id": "7562907",
       "road": "板橋區光復街",
       "title": "埔墘靜巷稀有透天近河濱公園生活圈",
@@ -2347,33 +2374,6 @@
         "toFloor": 2,
         "upFloor": 2
       }
-    },
-    {
-      "id": "7589182",
-      "road": "板橋區光復街",
-      "title": "法國賞面河景4房",
-      "price": 3980,
-      "area": 80.27,
-      "floor": "10/14樓",
-      "address": "新北市板橋區光復街",
-      "type": "住宅大樓",
-      "url": "https://buy.yungching.com.tw/house/7589182",
-      "sourceMode": "yungching_official_api",
-      "text": "法國賞面河景4房 新北市板橋區光復街 住宅大樓 建坪80.27 10/14樓 4房(室)2廳2衛 3980萬",
-      "rawText": "法國賞面河景4房 新北市板橋區光復街 住宅大樓 建坪80.27 10/14樓 4房(室)2廳2衛 3980萬",
-      "patternInfo": {
-        "room": 4,
-        "livingRoom": 2,
-        "bathRoom": 2,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 10,
-        "toFloor": 10,
-        "upFloor": 14
-      }
     }
   ],
   "paginationGuard": true,
@@ -2397,7 +2397,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-22T05:48:45+00:00",
+    "generatedAt": "2026-12-22T06:18:42+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
