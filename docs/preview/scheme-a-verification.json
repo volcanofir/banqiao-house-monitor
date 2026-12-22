@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-22T05:49:14+00:00",
+  "verifiedAt": "2026-12-22T06:02:48+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,12 +8,12 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-22T05:48:46+00:00",
+    "generatedAt": "2026-12-22T06:02:35+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-22T05:45:32+00:00",
+    "sourceRunCheckedAt": "2026-12-22T06:00:38+00:00",
     "activeSinyiCount": 69,
     "matchedOfficialCount": 69,
     "appliedCount": 69,
@@ -191,22 +191,22 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-22T05:49:14+00:00",
-    "propertyGroupCount": 164,
+    "auditedAt": "2026-12-22T06:02:48+00:00",
+    "propertyGroupCount": 162,
     "companyListingCount": 68,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1493
+    "weakIdentityAlreadyMergedPairCount": 1514
   },
   "snapshotCapturedAt": "2026-12-22T05:48:30+00:00",
   "companySnapshotCapturedAt": "2026-12-22T05:48:30+00:00",
-  "companyGapGeneratedAt": "2026-12-22T05:49:02+00:00",
+  "companyGapGeneratedAt": "2026-12-22T06:02:44+00:00",
   "browserListingCount": 68,
   "companyListingCount": 68,
-  "propertyGroupCount": 164,
-  "rawListingCount": 894,
-  "comparisonCount": 164,
+  "propertyGroupCount": 162,
+  "rawListingCount": 879,
+  "comparisonCount": 162,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -272,14 +272,14 @@
   "counts": {
     "company_match": 40,
     "review": 1,
-    "missing": 123,
+    "missing": 121,
     "unavailable": 0
   },
   "crossPlatformMergedGroupCount": 108,
-  "crossSourceReviewCount": 13,
+  "crossSourceReviewCount": 12,
   "preview591Regroup": {
-    "original591TopLevel": 99,
-    "regrouped591TopLevel": 85,
+    "original591TopLevel": 94,
+    "regrouped591TopLevel": 80,
     "regrouped591ClusterCount": 10,
     "regrouped591AbsorbedCount": 14,
     "clusterFloorConflictBlocked": 0
@@ -288,18 +288,18 @@
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-22T02:46:09+00:00",
-    "totalCount": 212,
-    "uniqueListingCount": 212,
-    "groupCount": 99,
+    "updatedAt": "2026-12-22T06:01:46+00:00",
+    "totalCount": 204,
+    "uniqueListingCount": 204,
+    "groupCount": 94,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 108
+        "count": 100
       },
       {
         "road": "三民路二段",
-        "count": 68
+        "count": 69
       },
       {
         "road": "光復街",
@@ -319,21 +319,21 @@
       },
       {
         "road": "翠華街",
-        "count": 4
+        "count": 3
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 203,
-      "layout": 212,
-      "community": 119,
-      "houseAge": 212,
-      "parkingFlag": 212,
+      "floor": 195,
+      "layout": 204,
+      "community": 116,
+      "houseAge": 204,
+      "parkingFlag": 204,
       "unverifiedFloor": 9,
-      "total": 212
+      "total": 204
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 203,
-    "historyNotPresentUnconfirmed": 572,
+    "historyMatchedIdCount": 195,
+    "historyNotPresentUnconfirmed": 580,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -351,8 +351,8 @@
     "removed": [],
     "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
   },
-  "candidateCount": 160,
-  "candidatesWithFloor": 160,
+  "candidateCount": 158,
+  "candidatesWithFloor": 158,
   "candidatesWithYcCaseId": 5,
   "detailFloorEnrichment": {
     "generatedAt": "2026-12-22T05:48:45+00:00",
