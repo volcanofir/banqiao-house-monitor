@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-12-22T23:02:33+00:00",
+  "verifiedAt": "2026-12-22T23:12:20+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-22T22:17:03+00:00",
+  "sourceDataUpdatedAt": "2026-12-22T23:11:05+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-22T23:02:15+00:00",
+    "generatedAt": "2026-12-22T23:12:10+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-22T22:30:39+00:00",
+    "sourceRunCheckedAt": "2026-12-22T23:00:31+00:00",
     "activeSinyiCount": 69,
     "matchedOfficialCount": 69,
     "appliedCount": 69,
@@ -30,7 +30,7 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-22T23:00:43+00:00",
+    "updatedAt": "2026-12-22T23:11:54+00:00",
     "status": "ok",
     "totalCount": 223,
     "uniqueListingCount": 223,
@@ -78,8 +78,15 @@
         "0f9b39367013632",
         "0fcbf9367013551"
       ],
-      "priceChangeCount": 0,
-      "priceChanges": [],
+      "priceChangeCount": 1,
+      "priceChanges": [
+        {
+          "listingId": "03648d361357938",
+          "from": 3980,
+          "to": 3718,
+          "at": "2026-12-22T23:11:54+00:00"
+        }
+      ],
       "removedCount": 7,
       "removedIds": [
         "00f22536538895d",
@@ -90,7 +97,7 @@
         "094433357802567",
         "0beb9b366274902"
       ],
-      "currentChangeCount": 10
+      "currentChangeCount": 11
     },
     "complete": true
   },
@@ -107,7 +114,7 @@
   },
   "housepriceIntegrated": true,
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-22T23:00:45+00:00",
+    "updatedAt": "2026-12-22T23:01:14+00:00",
     "status": "ok",
     "totalCount": 55,
     "uniqueListingCount": 55,
@@ -192,22 +199,22 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-22T23:02:33+00:00",
-    "propertyGroupCount": 162,
+    "auditedAt": "2026-12-22T23:12:20+00:00",
+    "propertyGroupCount": 163,
     "companyListingCount": 68,
     "companyMatchCount": 39,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1493
+    "weakIdentityAlreadyMergedPairCount": 1514
   },
-  "snapshotCapturedAt": "2026-12-22T22:17:21+00:00",
-  "companySnapshotCapturedAt": "2026-12-22T22:17:21+00:00",
-  "companyGapGeneratedAt": "2026-12-22T23:02:26+00:00",
+  "snapshotCapturedAt": "2026-12-22T23:11:40+00:00",
+  "companySnapshotCapturedAt": "2026-12-22T23:11:40+00:00",
+  "companyGapGeneratedAt": "2026-12-22T23:12:16+00:00",
   "browserListingCount": 68,
   "companyListingCount": 68,
-  "propertyGroupCount": 162,
-  "rawListingCount": 897,
-  "comparisonCount": 162,
+  "propertyGroupCount": 163,
+  "rawListingCount": 903,
+  "comparisonCount": 163,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -273,16 +280,16 @@
   "counts": {
     "company_match": 39,
     "review": 1,
-    "missing": 122,
+    "missing": 123,
     "unavailable": 0
   },
   "crossPlatformMergedGroupCount": 108,
   "crossSourceReviewCount": 12,
   "preview591Regroup": {
     "original591TopLevel": 98,
-    "regrouped591TopLevel": 85,
-    "regrouped591ClusterCount": 10,
-    "regrouped591AbsorbedCount": 13,
+    "regrouped591TopLevel": 86,
+    "regrouped591ClusterCount": 9,
+    "regrouped591AbsorbedCount": 12,
     "clusterFloorConflictBlocked": 0
   },
   "preview591Warelist": {
@@ -333,8 +340,8 @@
       "total": 213
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 199,
-    "historyNotPresentUnconfirmed": 576,
+    "historyMatchedIdCount": 200,
+    "historyNotPresentUnconfirmed": 583,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -352,11 +359,11 @@
     "removed": [],
     "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
   },
-  "candidateCount": 158,
-  "candidatesWithFloor": 158,
+  "candidateCount": 159,
+  "candidatesWithFloor": 159,
   "candidatesWithYcCaseId": 13,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-22T22:17:34+00:00",
+    "generatedAt": "2026-12-22T23:11:54+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
