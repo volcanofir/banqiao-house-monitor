@@ -1,15 +1,15 @@
 {
-  "lastSuccessfulFullCheckAt": "2026-12-21T21:15:38+00:00",
+  "lastSuccessfulFullCheckAt": "2026-12-22T18:00:24+00:00",
   "cadenceMinutes": 180,
   "sourceStatuses": {
     "591": "ok",
     "信義房屋": "ok"
   },
   "policy": "one full-check attempt about every 180 minutes, even when a source fails; success advances only after both sources and publication validate",
-  "lastFullCheckAttemptAt": "2026-12-22T17:45:20+00:00",
+  "lastFullCheckAttemptAt": "2026-12-22T18:00:24+00:00",
   "lastAttemptSourceStatuses": {
-    "591": "error",
+    "591": "ok",
     "信義房屋": "ok"
   },
-  "lastAttemptOutcome": "incomplete"
+  "lastAttemptOutcome": "verified"
 }
