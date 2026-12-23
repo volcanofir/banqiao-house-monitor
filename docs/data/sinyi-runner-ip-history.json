@@ -1,29 +1,8 @@
 {
   "description": "GitHub Actions runner public egress IP samples and approximate GeoIP locations for Sinyi Banqiao 16-store workflow.",
   "locationAccuracy": "Approximate IP geolocation; not a precise host/runner location.",
-  "updatedAtUtc": "2026-12-22T19:31:29+00:00",
+  "updatedAtUtc": "2026-12-23T01:32:58+00:00",
   "entries": [
-    {
-      "sampledAtUtc": "2026-10-14T05:07:17+00:00",
-      "runId": "38514927944",
-      "runAttempt": "1",
-      "workflow": "信義板橋 16 店相對店資料",
-      "runnerOs": "Linux",
-      "ip": "104.209.12.68",
-      "ipVersion": 4,
-      "status": "ok",
-      "locationNote": "Approximate GeoIP database location, not a physical runner or GPS location.",
-      "geoProvider": "ipwho.is",
-      "country": "United States",
-      "countryCode": "US",
-      "region": "California",
-      "city": "San Jose",
-      "latitude": 37.3393854,
-      "longitude": -121.894959,
-      "isp": "Microsoft Corporation",
-      "org": "Microsoft Corporation",
-      "asn": 8075
-    },
     {
       "sampledAtUtc": "2026-10-14T12:07:36+00:00",
       "runId": "38561470025",
@@ -10501,6 +10480,27 @@
       "longitude": -121.894959,
       "isp": "Microsoft Corporation",
       "org": "Microsoft Limited",
+      "asn": 8075
+    },
+    {
+      "sampledAtUtc": "2026-12-23T01:29:01+00:00",
+      "runId": "51218733712",
+      "runAttempt": "1",
+      "workflow": "信義板橋 16 店相對店資料",
+      "runnerOs": "Linux",
+      "ip": "68.220.62.103",
+      "ipVersion": 4,
+      "status": "ok",
+      "locationNote": "Approximate GeoIP database location, not a physical runner or GPS location.",
+      "geoProvider": "ipwho.is",
+      "country": "United States",
+      "countryCode": "US",
+      "region": "California",
+      "city": "San Jose",
+      "latitude": 37.3393854,
+      "longitude": -121.894959,
+      "isp": "Microsoft Corporation",
+      "org": "Microsoft Corporation",
       "asn": 8075
     }
   ]
