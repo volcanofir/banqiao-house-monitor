@@ -13130,7 +13130,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/banqiao-house-monitor/icon-safe-180.png?v=202608211301" />
 <link rel="icon" type="image/png" sizes="32x32" href="/banqiao-house-monitor/icon-safe-32.png?v=202608211301" />
 <link rel="shortcut icon" href="/banqiao-house-monitor/favicon.ico?v=202608211301" />
-<meta name="theme-color" content="#f5d331" />
+<meta name="theme-color" content="#ffc600" />
 <title>Banqiao House Monitor Preview</title>
 <style>
 :root{--cream:#fff8df;--paper:#fffef8;--yellow:#f5d331;--green:#124b37;--red:#cf3f4a;--ink:#30312f;--muted:#756f64;--line:#e3ca73;--gray:#515861}
@@ -13569,6 +13569,82 @@ main{width:min(1180px,calc(100% - 24px));margin:auto;padding:22px 0 60px}.hero{b
 
 .compare-card strong.metric-filter-link,.metric strong.metric-filter-link{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .compare-card strong.metric-filter-link:focus-visible,.metric strong.metric-filter-link:focus-visible{outline:3px solid #124b37;outline-offset:4px;border-radius:8px}
+</style>
+<style id="bqm-preview-yungching-colors">
+/* P 版限定。取自永慶參考圖的黃底、字色及雙色橫條。 */
+:root {
+  --yc-top: #ffd230;
+  --yellow: #ffc600;
+  --yc-bottom: #fcbb00;
+  --yc-mark: #474741;
+  --gray: #585851;
+  --red: #c82c40;
+  --green: var(--yc-mark);
+  --ink: #302f2b;
+  --muted: #635f56;
+  --cream: #f6f5f1;
+  --paper: #fff;
+  --line: #dfded7;
+  --yc-soft: #fff5d1;
+  --yc-gold-line: #e4bc42;
+  --yc-alert: #a32134;
+  --yc-blush: #fff0f1;
+  --yc-dark: #373732;
+  --yc-neutral: #eeede8;
+  accent-color: var(--red);
+}
+.preview-banner { background:var(--yc-dark); color:var(--yc-top) }
+.top { background:var(--paper); color:var(--yc-mark); border-color:var(--line) }
+.hero { background:linear-gradient(180deg,var(--yc-top),var(--yellow) 51%,var(--yc-bottom)) }
+.hero h1, .hero p, .hero .eyebrow { color:var(--yc-dark) }
+.eyebrow { color:var(--gray) }
+.stripe { background:linear-gradient(90deg,var(--red) 0 71%,var(--gray) 71% 100%) }
+.metric, .compare-card { background:var(--paper); border-color:var(--line) }
+.metric { border-color:#eab322 }
+.metric strong, .compare-card strong, .item-title, .merge-title, .source-head strong { color:var(--ink) }
+#mNew, .compare-card.missing strong, .rent-price { color:var(--red) }
+.compare-card.review { background:var(--yc-soft); border-color:var(--yc-gold-line) }
+.compare-card.review strong, .compare-card.unavailable strong { color:var(--yc-mark) }
+.source-card, .empty { background:#faf9f6; border-color:var(--line) }
+.source-tab, .market-btn, main select, .tools select { background:var(--paper); color:var(--ink); border-color:#c5c2b9 }
+.market-btn.active, .source-tab.active { background:var(--yellow); color:var(--ink); border-color:#cf9a00 }
+.market-btn.active { box-shadow:0 5px 14px rgba(92,67,0,.10) }
+.road-group>summary { background:var(--yc-soft); color:var(--ink) }
+.road-group[open]>summary { background:var(--yellow) }
+.count, .pill.primary, .pill.stock { background:var(--yc-mark); color:var(--paper) }
+.row, .candidate, .merge-meta, .sublist, .market-note { color:var(--muted) }
+.item, .merge-row, .merge-list, .merge-details { border-color:var(--line) }
+.merge-details, .company-note { background:#fffbec; border-color:#e6ce7c; color:var(--yc-dark) }
+.merge-details>summary { color:var(--yc-dark) }
+.pill, .pill.sinyi, .pill.m591, .pill.rakuya, .pill.houseprice, .badge.ok,
+.pill.change-removed, .pill.unavailable { background:var(--yc-neutral); color:var(--yc-mark) }
+.pill.today-new, .pill.change-new, .item .row :is(.stock,.review,.missing,.unavailable) ~ .pill.sinyi {
+  background:var(--yellow); color:var(--ink); border-color:var(--yc-gold-line)
+}
+.pill.review, .pill.merged, .badge.stale { background:var(--yc-soft); color:#704804; border-color:var(--yc-gold-line) }
+.pill.missing, .pill.change-down, .badge.err, .change-price-line.down {
+  background:var(--yc-blush); color:var(--yc-alert); border-color:#eab4bc
+}
+.pill.change-up, .change-price-line.up { background:var(--yc-neutral); color:var(--ink); border-color:var(--line) }
+#doorCenter [data-door-link], #realPriceRelease summary { color:var(--yc-alert) }
+/* 門牌和實價明細由程式動態加入行內顏色，覆蓋範圍限於這些元件。 */
+#realPriceRelease [data-counts] > div[style*="color"] { color:var(--yc-alert) !important }
+[data-seq] > div:first-child { color:var(--yc-mark) !important }
+#realPriceRelease [data-list] > div, [data-door-list] article, [data-seq] > div,
+.doorEdit input { border-color:var(--line) !important }
+.bqDoor, [data-door-list] article > button, [data-door-refresh] {
+  background:var(--yc-soft) !important; color:var(--ink) !important; border-color:var(--yc-gold-line) !important
+}
+.bqDoor[title]:not([title=""]), .bqDoor[aria-expanded="true"] {
+  background:var(--yc-mark) !important; color:var(--paper) !important; border-color:var(--yc-mark) !important
+}
+[data-seq] > div[style*="background"] { background:var(--yc-soft) !important; color:var(--ink) !important }
+[data-seq] button { background:var(--paper) !important; color:var(--ink) !important; border-color:#c5c2b9 !important }
+[data-seq] button[style*="rgb(9, 105, 86)"], [data-seq] button[style*="#096956"] {
+  background:var(--yellow) !important; border-color:#cf9a00 !important
+}
+main :focus-visible, .compare-card strong.metric-filter-link:focus-visible,
+.metric strong.metric-filter-link:focus-visible { outline-color:var(--red) }
 </style>
 </head>
 <body>
