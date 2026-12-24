@@ -410,6 +410,10 @@ if "scheme-a-canonical-v4-sinyi-rakuya-floor-neartie" in final_text:
 if final_text.count("function verificationMatches(") != 1:
     raise RuntimeError("Canonical Preview UI composition failed; duplicate verificationMatches runtime")
 
+# Keep the preview navigation separate from the production homepage.
+if 'src="monitor-ui.js?' not in final_text:
+    final_text = final_text.replace('</head>', '<link rel="stylesheet" href="monitor-ui.css?v=1" />\n<script src="monitor-ui.js?v=1" defer></script>\n</head>', 1)
+
 # Preserve official releases and shared door management on every canonical rebuild.
 for panel_id, markup, anchor in [
     ("doorCenter", "<section class=\"panel\" id=\"doorCenter\"><div class=\"stripe\"></div><div class=\"inside\"><div class=\"eyebrow\">DOOR MANAGEMENT</div><h2>門牌確認中心</h2><p data-door-status aria-live=\"polite\">等待監控資料…</p><a data-door-link href=\"?view=doors\">進入門牌管理中心</a><div data-door-controls hidden><div style=\"display:flex;gap:8px;flex-wrap:wrap;margin:12px 0\"><select data-door-road aria-label=\"路段\"><option value=\"all\">全部七路段</option></select><select data-door-filter aria-label=\"門牌狀態\"><option value=\"pending\">全部待確認</option><option value=\"high\">高度符合</option><option value=\"none\">無符合門牌</option><option value=\"confirmed\">已確認</option><option value=\"unknown\">未讀取</option></select><button type=\"button\" data-door-refresh>重新讀取</button></div><div data-door-list></div></div></div></section>", '<section class="panel"><div class="stripe"></div><div class="inside">\n<div class="eyebrow">PROPERTY GROUPS'),
@@ -419,7 +423,7 @@ for panel_id, markup, anchor in [
         if anchor not in final_text:
             raise RuntimeError("Missing panel anchor: " + panel_id)
         final_text = final_text.replace(anchor, markup + "\n" + anchor, 1)
-for filename, version in [("door-lookup.js", "9"), ("door-center.js", "6"), ("real-price-releases.js", "1")]:
+for filename, version in [("door-lookup.js", "9"), ("door-center.js", "7"), ("real-price-releases.js", "1")]:
     final_text = re.sub(r'<script src="' + re.escape(filename) + r'(?:\?[^"]*)?"[^>]*></script>', '', final_text)
     final_text = final_text.replace('</body>', f'<script src="{filename}?v={version}" defer></script>\n</body>', 1)
 PATH.write_text(final_text, encoding="utf-8")
