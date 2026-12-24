@@ -27,7 +27,7 @@
   }
   const navTitles={cases:'案件',doors:'門牌',prices:'實價',sources:'來源'};
   const top=node('header','bp-header'), bar=node('div','bp-bar');
-  bar.innerHTML='<a href="#bp-cases" class="bp-name" aria-label="板橋監控 P 版首頁"><span class="bp-logo">'+icon('house')+'</span>板橋監控<span class="bp-mark">P 版</span></a>';
+  bar.innerHTML='<a href="#bp-cases" class="bp-name" aria-label="板橋監控 Preview首頁"><span class="bp-logo">'+icon('house')+'</span>板橋監控<span class="bp-mark">Preview</span></a>';
   const nav=node('nav','bp-nav');
   nav.setAttribute('aria-label','監控功能');
   for(const [key,label] of Object.entries(navTitles)){
@@ -35,7 +35,7 @@
   }
   bar.append(market,nav);top.append(bar);
   $('.preview-banner').replaceWith(top);$('.top').remove();
-  document.title='板橋監控｜P 版';
+  document.title='板橋監控｜Preview';
   document.querySelector('meta[name="viewport"]').content='width=device-width, initial-scale=1, viewport-fit=cover';
   const overview=node('div','bp-overview');
   const quick=node('div','bp-quick'), sub=node('div','bp-sub');
