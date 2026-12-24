@@ -27,6 +27,24 @@ button{width:100%;margin-top:18px;border:0;border-radius:14px;padding:14px 16px;
 button:disabled{opacity:.65;cursor:wait}
 .msg{min-height:22px;margin-top:12px;color:var(--danger);font-size:13px;font-weight:800;text-align:center}
 .note{margin-top:14px;text-align:center;color:#8a816f;font-size:12px;line-height:1.6}
+/* Match the Preview dashboard without changing the shared production login. */
+:root.preview-login {
+  --cream:#f5f5f2; --paper:#fff; --yellow:#ffc600; --green:#34342f;
+  --ink:#272723; --muted:#60605a; --line:#e4e3de; --danger:#a32134;
+  --brand-red:#c82c40; --brand-gray:#585851;
+}
+.preview-login body {
+  background:linear-gradient(145deg,#ffda48,#ffc600 57%,#ffbf0b) top / 100% 35% no-repeat,var(--cream);
+}
+.preview-login .card { box-shadow:0 16px 45px rgba(47,42,23,.11) }
+.preview-login .stripe { background:linear-gradient(90deg,var(--brand-red) 0 71%,var(--brand-gray) 71%) }
+.preview-login .badge { background:#393934; color:#ffda55 }
+.preview-login input { border-color:#96958e; color:var(--ink); caret-color:var(--ink) }
+.preview-login input:focus { border-color:#594508; box-shadow:0 0 0 3px rgba(255,198,0,.42) }
+.preview-login button { background:linear-gradient(130deg,#ffda48,#ffc600 65%,#ffbf0b); color:var(--ink) }
+.preview-login button:focus-visible { outline:3px solid var(--brand-red); outline-offset:3px }
+.preview-login button:active:not(:disabled) { background:#efb400 }
+.preview-login .note { color:#696961 }
 </style>
 </head>
 <body>
@@ -67,6 +85,8 @@ button:disabled{opacity:.65;cursor:wait}
   const isProduction = nextPath === BASE || nextPath === BASE + 'index.html';
   const isDoorSite = isPreview || isProduction;
   if (isPreview) {
+    document.documentElement.classList.add('preview-login');
+    document.querySelector('meta[name="theme-color"]').content = '#ffc600';
     document.getElementById('loginTitle').textContent = '板橋房屋監控 · Preview';
   }
 
