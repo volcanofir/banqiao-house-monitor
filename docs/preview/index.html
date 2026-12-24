@@ -13026,6 +13026,9 @@
 
 .compare-card strong.metric-filter-link,.metric strong.metric-filter-link{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .compare-card strong.metric-filter-link:focus-visible,.metric strong.metric-filter-link:focus-visible{outline:3px solid #124b37;outline-offset:4px;border-radius:8px}
+
+.compare-card strong.metric-filter-link,.metric strong.metric-filter-link{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.compare-card strong.metric-filter-link:focus-visible,.metric strong.metric-filter-link:focus-visible{outline:3px solid #124b37;outline-offset:4px;border-radius:8px}
 </style>
 <script>
 /* BQM_INLINE_AUTH_V5 */
@@ -13656,7 +13659,7 @@ main :focus-visible, .compare-card strong.metric-filter-link:focus-visible,
 .metric strong.metric-filter-link:focus-visible { outline-color:var(--red) }
 </style>
 <link rel="stylesheet" href="monitor-ui.css?v=1" />
-<script src="monitor-ui.js?v=2" defer></script>
+<script src="monitor-ui.js?v=1" defer></script>
 </head>
 <body>
 <div class="preview-banner">🧪 PREVIEW 測試版本｜不影響正式網站</div>
@@ -13869,6 +13872,7 @@ function renderGroups(){
   document.querySelector('#groups').innerHTML=html||'<div class="empty">目前沒有符合條件的房屋群組。</div>';
   bindRoadAccordion();
 }
+
 
 
 
@@ -18801,6 +18805,9 @@ function bindCompanyMetricFilters(){
 }
 bindCompanyMetricFilters();
 </script>
+
+
+
 
 
 
