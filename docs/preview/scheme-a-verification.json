@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-24T08:03:37+00:00",
+  "verifiedAt": "2026-12-24T08:12:52+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,7 +8,7 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-24T08:03:24+00:00",
+    "generatedAt": "2026-12-24T08:12:34+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
@@ -192,7 +192,7 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-24T08:03:37+00:00",
+    "auditedAt": "2026-12-24T08:12:52+00:00",
     "propertyGroupCount": 164,
     "companyListingCount": 68,
     "companyMatchCount": 39,
@@ -200,9 +200,9 @@
     "chosenCandidateRecomputeMismatchCount": 0,
     "weakIdentityAlreadyMergedPairCount": 1561
   },
-  "snapshotCapturedAt": "2026-12-24T08:03:08+00:00",
-  "companySnapshotCapturedAt": "2026-12-24T08:03:08+00:00",
-  "companyGapGeneratedAt": "2026-12-24T08:03:32+00:00",
+  "snapshotCapturedAt": "2026-12-24T08:08:47+00:00",
+  "companySnapshotCapturedAt": "2026-12-24T08:08:47+00:00",
+  "companyGapGeneratedAt": "2026-12-24T08:12:45+00:00",
   "browserListingCount": 68,
   "companyListingCount": 68,
   "propertyGroupCount": 164,
@@ -344,31 +344,106 @@
   },
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 68,
+    "beforeCount": 74,
     "afterCount": 68,
-    "removedCount": 0,
-    "collisionIds": [],
+    "removedCount": 6,
+    "collisionIds": [
+      "4308114"
+    ],
     "remainingCollisionIds": [],
-    "removed": [],
-    "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
+    "removed": [
+      {
+        "id": "4308114",
+        "road": "板橋區中山路二段",
+        "title": "正中山路人潮店面,埔墘核心地點",
+        "area": 30.36,
+        "price": 2180.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "6482848"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區三民路一段",
+        "title": "近北市，榮光教會對面電梯大樓，管理嚴謹",
+        "area": 19.84,
+        "price": 1350.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7532014"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區三民路二段",
+        "title": "埔墘商圈黃金店面｜傳統市場旁人潮多｜近新板特區",
+        "area": 27.16,
+        "price": 1350.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7629795"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區林森街",
+        "title": "林森街靜巷｜四樓頂加｜前後陽台｜低總價",
+        "area": 20.04,
+        "price": 888.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7623115"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區萬安街",
+        "title": "萬安幸福透天",
+        "area": 33.75,
+        "price": 1888.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7619044"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區光復街",
+        "title": "法國賞面河景4房",
+        "area": 80.27,
+        "price": 3718.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7589182"
+        ],
+        "replacementFound": true
+      }
+    ],
+    "rule": "同一永慶 house ID 不得跨不同精確道路；跨路碰撞視為 stale href 並從 Preview 公司資料排除"
   },
   "candidateCount": 160,
-  "candidatesWithFloor": 160,
-  "candidatesWithYcCaseId": 4,
+  "candidatesWithFloor": 144,
+  "candidatesWithYcCaseId": 144,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-24T08:03:24+00:00",
+    "generatedAt": "2026-12-24T08:12:19+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
-    "eligibleBeforeCache": 3,
-    "cacheHitCount": 3,
+    "eligibleBeforeCache": 60,
+    "cacheHitCount": 53,
     "seededFromPreviousDiagnosticCount": 0,
-    "liveAttempted": 0,
-    "responseFastHitCount": 0,
+    "liveAttempted": 7,
+    "responseFastHitCount": 7,
     "domFallbackCount": 0,
-    "enriched": 3,
-    "liveEnriched": 0,
-    "officialCaseIdEnriched": 3,
-    "cacheWriteCount": 0,
-    "cacheEntryCount": 111,
+    "enriched": 60,
+    "liveEnriched": 7,
+    "officialCaseIdEnriched": 60,
+    "cacheWriteCount": 7,
+    "cacheEntryCount": 118,
     "rejectedTitleFloorConflicts": 0,
     "remainingMissing": 0,
     "skippedTypes": [
