@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-25T13:49:35+00:00",
+  "verifiedAt": "2026-12-25T14:02:29+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,12 +8,12 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-25T13:49:22+00:00",
+    "generatedAt": "2026-12-25T14:02:10+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-25T13:45:24+00:00",
+    "sourceRunCheckedAt": "2026-12-25T14:00:44+00:00",
     "activeSinyiCount": 70,
     "matchedOfficialCount": 70,
     "appliedCount": 70,
@@ -184,21 +184,21 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-25T13:49:35+00:00",
+    "auditedAt": "2026-12-25T14:02:29+00:00",
     "propertyGroupCount": 169,
     "companyListingCount": 69,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1657
+    "weakIdentityAlreadyMergedPairCount": 1664
   },
   "snapshotCapturedAt": "2026-12-25T13:49:06+00:00",
   "companySnapshotCapturedAt": "2026-12-25T13:49:06+00:00",
-  "companyGapGeneratedAt": "2026-12-25T13:49:30+00:00",
+  "companyGapGeneratedAt": "2026-12-25T14:02:22+00:00",
   "browserListingCount": 69,
   "companyListingCount": 69,
   "propertyGroupCount": 169,
-  "rawListingCount": 911,
+  "rawListingCount": 905,
   "comparisonCount": 169,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -264,35 +264,35 @@
   },
   "counts": {
     "company_match": 40,
-    "review": 2,
-    "missing": 127,
+    "review": 1,
+    "missing": 128,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 106,
-  "crossSourceReviewCount": 16,
+  "crossPlatformMergedGroupCount": 107,
+  "crossSourceReviewCount": 15,
   "preview591Regroup": {
-    "original591TopLevel": 96,
+    "original591TopLevel": 100,
     "regrouped591TopLevel": 87,
-    "regrouped591ClusterCount": 7,
-    "regrouped591AbsorbedCount": 9,
+    "regrouped591ClusterCount": 9,
+    "regrouped591AbsorbedCount": 13,
     "clusterFloorConflictBlocked": 0
   },
   "preview591Warelist": {
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-25T10:51:51+00:00",
-    "totalCount": 192,
-    "uniqueListingCount": 192,
-    "groupCount": 96,
+    "updatedAt": "2026-12-25T14:01:35+00:00",
+    "totalCount": 196,
+    "uniqueListingCount": 196,
+    "groupCount": 100,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 98
+        "count": 96
       },
       {
         "road": "三民路二段",
-        "count": 62
+        "count": 68
       },
       {
         "road": "光復街",
@@ -316,17 +316,17 @@
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 181,
-      "layout": 192,
-      "community": 105,
-      "houseAge": 192,
-      "parkingFlag": 192,
+      "floor": 185,
+      "layout": 196,
+      "community": 113,
+      "houseAge": 196,
+      "parkingFlag": 196,
       "unverifiedFloor": 11,
-      "total": 192
+      "total": 196
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 173,
-    "historyNotPresentUnconfirmed": 615,
+    "historyMatchedIdCount": 179,
+    "historyNotPresentUnconfirmed": 609,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -346,7 +346,7 @@
   },
   "candidateCount": 165,
   "candidatesWithFloor": 165,
-  "candidatesWithYcCaseId": 12,
+  "candidatesWithYcCaseId": 13,
   "detailFloorEnrichment": {
     "generatedAt": "2026-12-25T13:49:22+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
