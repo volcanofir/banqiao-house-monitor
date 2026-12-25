@@ -308,7 +308,7 @@ const companyClass=s=>s==='company_match'?'stock':s==='review'?'review':(s==='mi
 function sourceClass(s){return s==='信義房屋'?'sinyi':s==='樂屋網'?'rakuya':s==='5168'?'houseprice':'m591'}
 function sourcePills(g){return (g.sources||[]).map(s=>`<span class="pill ${sourceClass(s)}">${esc(s)}</span>`).join('')}
 function sourcePublishedText(m){if(m.source==='樂屋網'){if(m.rakuyaSourcePublishedDate)return `上架：${esc(m.rakuyaSourcePublishedDate)}`;if(m.sourcePublishedAt){const n=Number(m.sourcePublishedAt),d=new Date(Number.isFinite(n)?(n<1e12?n*1000:n):m.sourcePublishedAt);if(!Number.isNaN(d.getTime()))return `上架：${new Intl.DateTimeFormat('zh-TW',{dateStyle:'medium',timeZone:'Asia/Taipei'}).format(d)}`}return '上架：日期未取得'}if(m.source==='5168'){if(m.sourcePublishedAtType==='housepriceGroupNewKeyInDate'&&m.housepriceSourcePublishedDate)return `群組首次上架：${esc(m.housepriceSourcePublishedDate)}`;if(m.housepriceSourcePublishedDate)return `上架：約 ${esc(m.housepriceSourcePublishedDate)}（${esc(m.housepricePublishDaysTag||'來源相對標籤推算')}）`;return m.housepricePublishDaysTag?`上架：${esc(m.housepricePublishDaysTag)}`:'上架：日期未取得'}return `上架：${fmtUnix(m.sourcePublishedAt)}`}
-function sourceDetails(g){const rows=(g.sourceListings||[]).map((m,i)=>{const primary=m.id===g.primaryId;const nested=(m.mergedListings||[]);const nestedHtml=nested.length>1?`<ul class="sublist">${nested.map(n=>`<li><a href="${esc(n.url||'#')}" target="_blank" rel="noopener noreferrer">${esc(n.title||n.houseId||n.id||'591刊登')}</a>｜${esc(n.price||'')} ${esc(n.size||'')}${n.structuredFloor?`｜樓層：${esc(n.structuredFloor)}`:''}${n.structuredLayout?`｜房型：${esc(n.structuredLayout)}`:''}</li>`).join('')}</ul>`:'';return `<div class="merge-row"><div>${primary?'<span class="pill primary">主資料</span>':''}<span class="pill ${sourceClass(m.source)}">${esc(m.source)}</span></div><a class="merge-title" href="${esc(m.url||'#')}" target="_blank" rel="noopener noreferrer">${esc(m.title||m.id)}</a><div class="merge-meta"><span>${esc(displayPrice(m))}</span><span>${esc(m.size||'-')}</span><span>${esc(m.address||'-')}</span><span>${sourcePublishedText(m)}</span>${m.source==='591'&&m.structuredFloor?`<span>591來源樓層：${esc(m.structuredFloor)}</span>`:''}${m.source==='591'&&m.structuredLayout?`<span>房型：${esc(m.structuredLayout)}</span>`:''}${m.source==='591'&&m.structuredCommunity?`<span>社區：${esc(m.structuredCommunity)}</span>`:''}${nested.length?`<span>${esc(m.source)}原始刊登 ${nested.length} 筆</span>`:''}</div>${nestedHtml}</div>`}).join('');return `<details class="merge-details"><summary>查看來源整併明細（${g.rawListingCount||1} 筆原始刊登）</summary><div class="merge-list">${rows}</div></details>`}
+function sourceDetails(g){const rows=(g.sourceListings||[]).map((m,i)=>{const primary=m.id===g.primaryId;if(!g.offMarket)m=currentSaleAd(m);const nested=[...(m.mergedListings||[])].sort((a,b)=>Number(a.active===false)-Number(b.active===false));const nestedHtml=nested.length>1?`<ul class="sublist">${nested.map(n=>`<li>${n.active===false?'【歷史刊登】':''}<a href="${esc(n.url||'#')}" target="_blank" rel="noopener noreferrer">${esc(n.title||n.houseId||n.id||'591刊登')}</a>｜${esc(n.price||'')} ${esc(n.size||'')}${n.structuredFloor?`｜樓層：${esc(n.structuredFloor)}`:''}${n.structuredLayout?`｜房型：${esc(n.structuredLayout)}`:''}</li>`).join('')}</ul>`:'';return `<div class="merge-row"><div>${primary?'<span class="pill primary">主資料</span>':''}<span class="pill ${sourceClass(m.source)}">${esc(m.source)}</span></div><a class="merge-title" href="${esc(m.url||'#')}" target="_blank" rel="noopener noreferrer">${esc(m.title||m.id)}</a><div class="merge-meta"><span>${esc(displayPrice(m))}</span><span>${esc(m.size||'-')}</span><span>${esc(m.address||'-')}</span><span>${sourcePublishedText(m)}</span>${m.source==='591'&&m.structuredFloor?`<span>591來源樓層：${esc(m.structuredFloor)}</span>`:''}${m.source==='591'&&m.structuredLayout?`<span>房型：${esc(m.structuredLayout)}</span>`:''}${m.source==='591'&&m.structuredCommunity?`<span>社區：${esc(m.structuredCommunity)}</span>`:''}${nested.length?`<span>${esc(m.source)}原始刊登 ${nested.length} 筆</span>`:''}</div>${nestedHtml}</div>`}).join('');return `<details class="merge-details"><summary>查看來源整併明細（${g.rawListingCount||1} 筆原始刊登）</summary><div class="merge-list">${rows}</div></details>`}
 function candidateLine(g){
   const c=cmp(g);
   if(!c||!c.companyCandidate||!['company_match','review'].includes(c.status))return '';
@@ -354,6 +354,21 @@ function latestPriceChange(row){
   if(!Number.isFinite(from)||!Number.isFinite(to)||from<=0||to<=0||delta===0)return null;
   return {from,to,delta,at:last.at,id:row.id,source:row.source};
 }
+// 591 may retain a historic ID as the group's stable key. Never change the
+// identity used by price history, company matching or door confirmations.
+function currentSaleAd(m){
+  if(m.source!=='591'||!m.mergedListings?.length)return m;
+  const live=m.mergedListings.filter(x=>x.active!==false&&!x.removedAt&&x.url);
+  const samePrice=live.filter(x=>priceValue({price:x.price})===priceValue(m));
+  const ad=samePrice.find(x=>x.id===m.id)||samePrice[0];
+  if(!ad)return {...m,id:'',url:'',title:'刊登開價待核對｜'+(m.title||m.id)};
+  return {...ad,source:m.source,effectivePrice:priceValue(m),mergedListings:m.mergedListings};
+}
+function saleCardAd(g){
+  if(g.offMarket)return g;
+  const m=g.sourceListings?.find(x=>x.id===g.primaryId);
+  return m?.source==='591'&&m.mergedListings?.length?currentSaleAd(m):g;
+}
 function groupChangeInfo(g){
   if(!monitorIndex||indexedListings!==DATA.listings){
     indexedListings=DATA.listings;
@@ -372,7 +387,10 @@ function groupChangeInfo(g){
     const event=latestPriceChange(row);
     if(!event||event.to!==amount)continue;
     if([row,member].some(x=>priceValue(x)>0&&priceValue(x)!==amount))continue;
-    priceChanges.push({...event,primary,source:member.source||row.source});
+    const ad=currentSaleAd(member);
+    // A change in the group's effective offer is not necessarily a price edit
+    // on the replacement ad. Keep this history explicitly at group level.
+    priceChanges.push({...event,primary,groupOffer:ad.id!==member.id,source:member.source||row.source});
   }
   priceChanges.sort((a,b)=>Number(b.primary)-Number(a.primary)||Math.abs(b.delta)-Math.abs(a.delta));
   const priceChange=priceChanges.find(p=>p.primary)||null;
@@ -394,12 +412,16 @@ function currentChangedGroups(){
   const removed=(GAP.recentOffMarketGroups||[]).filter(g=>groupChangeInfo(g).changed);
   return [...active,...removed];
 }
+function priceChangeLabel(p){
+  if(p.groupOffer)return '591 整併開價';
+  return p.primary?'主刊登':'其他刊登';
+}
 function changeBadges(g){
   const info=groupChangeInfo(g),out=[];
   if(info.hasNew)out.push('<span class="pill change-new">本次新進</span>');
   for(const p of info.priceChanges){
     const d=p.delta;
-    out.push(`<span class="pill ${d<0?'change-down':'change-up'}">${p.primary?'主刊登':'其他刊登'}${d<0?'降價':'漲價'} ${Math.abs(d).toLocaleString('zh-TW')}萬</span>`);
+    out.push(`<span class="pill ${d<0?'change-down':'change-up'}">${priceChangeLabel(p)}${d<0?'降價':'漲價'} ${Math.abs(d).toLocaleString('zh-TW')}萬</span>`);
   }
   if(info.hasRemoved)out.push('<span class="pill change-removed">本次下架</span>');
   return out.join('');
@@ -408,10 +430,11 @@ function changePriceLine(g){
   const {range,priceChanges}=groupChangeInfo(g);
   const money=n=>n.toLocaleString('zh-TW');
   const lines=[];
-  if(range)lines.push(`<div class="change-price-line price-range">各刊登開價 ${money(range[0])}～${money(range[1])} 萬｜主刊登 ${esc(g.primaryId)}</div>`);
+  const main=saleCardAd(g),id=main===g?g.primaryId:main.id;
+  if(range)lines.push(`<div class="change-price-line price-range">各刊登開價 ${money(range[0])}～${money(range[1])} 萬｜主刊登 ${esc(id||'待核對')}</div>`);
   for(const p of priceChanges){
     const down=p.delta<0;
-    lines.push(`<div class="change-price-line ${down?'down':'up'}">${p.primary?'主刊登':'其他刊登'} ${esc(p.id)}｜${money(p.from)} → ${money(p.to)} 萬（${down?'降':'漲'} ${money(Math.abs(p.delta))} 萬）</div>`);
+    lines.push(`<div class="change-price-line ${down?'down':'up'}">${priceChangeLabel(p)}${p.groupOffer?'':' '+esc(p.id)}｜${money(p.from)} → ${money(p.to)} 萬（${down?'降':'漲'} ${money(Math.abs(p.delta))} 萬）</div>`);
   }
   return lines.join('');
 }
@@ -447,8 +470,9 @@ function renderGroups(){
     if(!items.length)continue;
     html+=`<details class="road-group"><summary><span>${esc(road)}</span><span class="count">${items.length} 戶</span></summary><div class="list">${items.map(g=>{
       const c=cmp(g),st=g.offMarket?'offmarket':(c?.status||'unavailable'),change=groupChangeInfo(g);
+      const ad=saleCardAd(g);
       const removedLine=g.offMarket&&g.removedAt?`<span>下架：${fmt(g.removedAt)}</span>`:'';
-      return `<article class="item" data-change="${change.changed?'1':'0'}"><a class="item-title" href="${esc(g.url||'#')}" target="_blank" rel="noopener noreferrer">${esc(g.title||g.primaryId)}</a><div class="row">${sourcePills(g)}<span class="pill ${companyClass(st)}">${companyLabel(st)}</span>${changeBadges(g)}${g.crossPlatformMerged?'<span class="pill merged">跨平台整併</span>':''}${!g.offMarket&&isNew(g)?'<span class="pill sinyi">新進案件</span>':''}<span>${esc(displayPrice(g))}</span><span>${esc(g.size||'-')}</span><span>${esc(g.address||'-')}</span>${removedLine}<span>首次上架：${groupFirstPublishedMs(g)>0?fmt(groupFirstPublishedMs(g)):'日期未取得'}</span></div>${changePriceLine(g)}${g.offMarket?'':candidateLine(g)}${g.offMarket?'':'<div style="margin:8px 0"><button type="button" class="bqDoor" aria-expanded="false" style="border:1px solid #87b8ac;background:#edf8f4;color:#135b50;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600" data-group="'+esc(g.groupId||g.primaryId)+'">比對門牌</button><div hidden style="padding:10px 0;font-size:14px;max-height:320px;overflow:auto" aria-live="polite"></div></div>'}${sourceDetails(g)}</article>`;
+      return `<article class="item" data-change="${change.changed?'1':'0'}"><a class="item-title" href="${esc(ad.url||'#')}" target="_blank" rel="noopener noreferrer">${esc(ad.title||g.primaryId)}</a><div class="row">${sourcePills(g)}<span class="pill ${companyClass(st)}">${companyLabel(st)}</span>${changeBadges(g)}${g.crossPlatformMerged?'<span class="pill merged">跨平台整併</span>':''}${!g.offMarket&&isNew(g)?'<span class="pill sinyi">新進案件</span>':''}<span>${esc(displayPrice(g))}</span><span>${esc(g.size||'-')}</span><span>${esc(g.address||'-')}</span>${removedLine}<span>首次上架：${groupFirstPublishedMs(g)>0?fmt(groupFirstPublishedMs(g)):'日期未取得'}</span></div>${changePriceLine(g)}${g.offMarket?'':candidateLine(g)}${g.offMarket?'':'<div style="margin:8px 0"><button type="button" class="bqDoor" aria-expanded="false" style="border:1px solid #87b8ac;background:#edf8f4;color:#135b50;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600" data-group="'+esc(g.groupId||g.primaryId)+'">比對門牌</button><div hidden style="padding:10px 0;font-size:14px;max-height:320px;overflow:auto" aria-live="polite"></div></div>'}${sourceDetails(g)}</article>`;
     }).join('')}</div></details>`;
   }
   document.querySelector('#groups').innerHTML=html||'<div class="empty">目前沒有符合條件的房屋群組。</div>';

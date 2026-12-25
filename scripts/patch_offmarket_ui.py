@@ -87,6 +87,21 @@ function latestPriceChange(row){
   if(!Number.isFinite(from)||!Number.isFinite(to)||from<=0||to<=0||delta===0)return null;
   return {from,to,delta,at:last.at,id:row.id,source:row.source};
 }
+// 591 may retain a historic ID as the group's stable key. Never change the
+// identity used by price history, company matching or door confirmations.
+function currentSaleAd(m){
+  if(m.source!=='591'||!m.mergedListings?.length)return m;
+  const live=m.mergedListings.filter(x=>x.active!==false&&!x.removedAt&&x.url);
+  const samePrice=live.filter(x=>priceValue({price:x.price})===priceValue(m));
+  const ad=samePrice.find(x=>x.id===m.id)||samePrice[0];
+  if(!ad)return {...m,id:'',url:'',title:'刊登開價待核對｜'+(m.title||m.id)};
+  return {...ad,source:m.source,effectivePrice:priceValue(m),mergedListings:m.mergedListings};
+}
+function saleCardAd(g){
+  if(g.offMarket)return g;
+  const m=g.sourceListings?.find(x=>x.id===g.primaryId);
+  return m?.source==='591'&&m.mergedListings?.length?currentSaleAd(m):g;
+}
 function groupChangeInfo(g){
   if(!monitorIndex||indexedListings!==DATA.listings){
     indexedListings=DATA.listings;
@@ -105,7 +120,10 @@ function groupChangeInfo(g){
     const event=latestPriceChange(row);
     if(!event||event.to!==amount)continue;
     if([row,member].some(x=>priceValue(x)>0&&priceValue(x)!==amount))continue;
-    priceChanges.push({...event,primary,source:member.source||row.source});
+    const ad=currentSaleAd(member);
+    // A change in the group's effective offer is not necessarily a price edit
+    // on the replacement ad. Keep this history explicitly at group level.
+    priceChanges.push({...event,primary,groupOffer:ad.id!==member.id,source:member.source||row.source});
   }
   priceChanges.sort((a,b)=>Number(b.primary)-Number(a.primary)||Math.abs(b.delta)-Math.abs(a.delta));
   const priceChange=priceChanges.find(p=>p.primary)||null;
@@ -127,12 +145,16 @@ function currentChangedGroups(){
   const removed=(GAP.recentOffMarketGroups||[]).filter(g=>groupChangeInfo(g).changed);
   return [...active,...removed];
 }
+function priceChangeLabel(p){
+  if(p.groupOffer)return '591 整併開價';
+  return p.primary?'主刊登':'其他刊登';
+}
 function changeBadges(g){
   const info=groupChangeInfo(g),out=[];
   if(info.hasNew)out.push('<span class="pill change-new">本次新進</span>');
   for(const p of info.priceChanges){
     const d=p.delta;
-    out.push(`<span class="pill ${d<0?'change-down':'change-up'}">${p.primary?'主刊登':'其他刊登'}${d<0?'降價':'漲價'} ${Math.abs(d).toLocaleString('zh-TW')}萬</span>`);
+    out.push(`<span class="pill ${d<0?'change-down':'change-up'}">${priceChangeLabel(p)}${d<0?'降價':'漲價'} ${Math.abs(d).toLocaleString('zh-TW')}萬</span>`);
   }
   if(info.hasRemoved)out.push('<span class="pill change-removed">本次下架</span>');
   return out.join('');
@@ -141,10 +163,11 @@ function changePriceLine(g){
   const {range,priceChanges}=groupChangeInfo(g);
   const money=n=>n.toLocaleString('zh-TW');
   const lines=[];
-  if(range)lines.push(`<div class="change-price-line price-range">各刊登開價 ${money(range[0])}～${money(range[1])} 萬｜主刊登 ${esc(g.primaryId)}</div>`);
+  const main=saleCardAd(g),id=main===g?g.primaryId:main.id;
+  if(range)lines.push(`<div class="change-price-line price-range">各刊登開價 ${money(range[0])}～${money(range[1])} 萬｜主刊登 ${esc(id||'待核對')}</div>`);
   for(const p of priceChanges){
     const down=p.delta<0;
-    lines.push(`<div class="change-price-line ${down?'down':'up'}">${p.primary?'主刊登':'其他刊登'} ${esc(p.id)}｜${money(p.from)} → ${money(p.to)} 萬（${down?'降':'漲'} ${money(Math.abs(p.delta))} 萬）</div>`);
+    lines.push(`<div class="change-price-line ${down?'down':'up'}">${priceChangeLabel(p)}${p.groupOffer?'':' '+esc(p.id)}｜${money(p.from)} → ${money(p.to)} 萬（${down?'降':'漲'} ${money(Math.abs(p.delta))} 萬）</div>`);
   }
   return lines.join('');
 }'''
@@ -209,6 +232,21 @@ if not already_patched:
             break
     if replaced != 1:
         raise RuntimeError(f'Off-market/current-change UI patch failed to replace renderGroups: {replaced}')
+
+# Resolve links at display time. Archived ads remain in the source history.
+if "const ad=saleCardAd(g);" not in text:
+    text = text.replace("const removedLine=g.offMarket", "const ad=saleCardAd(g);\n      const removedLine=g.offMarket", 1)
+text = text.replace("${esc(g.url||'#')}", "${esc(ad.url||'#')}", 1)
+text = text.replace("${esc(g.title||g.primaryId)}", "${esc(ad.title||g.primaryId)}", 1)
+text = text.replace(
+    'const primary=m.id===g.primaryId;const nested=(m.mergedListings||[]);',
+    'const primary=m.id===g.primaryId;if(!g.offMarket)m=currentSaleAd(m);'
+    'const nested=[...(m.mergedListings||[])].sort((a,b)=>Number(a.active===false)-Number(b.active===false));',
+    1,
+)
+text = text.replace('nested.map(n=>`<li><a ', "nested.map(n=>`<li>${n.active===false?'【歷史刊登】':''}<a ", 1)
+if not all(x in text for x in ('const ad=saleCardAd(g);', "${esc(ad.url||'#')}", 'm=currentSaleAd(m);', '【歷史刊登】')):
+    raise RuntimeError("Sale link or history annotation missing")
 
 accordion_helper = r'''function bindRoadAccordion(){
   document.querySelectorAll('#groups details.road-group').forEach(group=>{
