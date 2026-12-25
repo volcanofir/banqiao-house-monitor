@@ -52,6 +52,58 @@ text = text.replace('function renderGroups(){\n  const source=', "function rende
 rent_js = r'''
 function rentalPrice(x){const n=Number(x?.rent);return Number.isFinite(n)&&n>0?`${Math.round(n).toLocaleString('zh-TW')} 元/月`:'租金未取得'}
 function rentalFirstSeenMs(x){const t=new Date(x?.firstSeenAt||0).getTime();return Number.isFinite(t)?t:0}
+// Only a direct link to the same original ad can join two rental feeds.
+// Avoid grouping lookalikes at a common address or on a generic search page.
+const rentalCache=new WeakMap();
+function rentalGroups(listings){
+  if(rentalCache.has(listings))return rentalCache.get(listings);
+  const buckets=new Map(),groups=[];
+  for(const row of listings){
+    const direct=/^https:\/\/(?:rent\.591\.com\.tw\/\d+|www\.sinyi\.com\.tw\/rent\/houseno\/[A-Za-z0-9]+)\/?$/.test(row.url||'');
+    const key=direct?row.url:row;
+    if(!buckets.has(key))buckets.set(key,[]);
+    buckets.get(key).push(row);
+  }
+  function add(members,conflict=''){
+    const main=members.find(x=>x.source!=='5168')||members[0];
+    const first=members.filter(x=>rentalFirstSeenMs(x)>0).sort((a,b)=>rentalFirstSeenMs(a)-rentalFirstSeenMs(b))[0];
+    groups.push({...main,firstSeenAt:first?.firstSeenAt,floor:main.floor||members.find(x=>x.floor)?.floor,
+                 members,conflict,index:groups.length});
+  }
+  for(const rows of buckets.values()){
+    if(rows.length===1){add(rows);continue}
+    const first=rows[0],sizes=rows.map(x=>Number(x.size));
+    const floors=rows.map(x=>String(x.floor||'').replace(/[Ff樓\s]/g,'')).filter(Boolean);
+    const conflicts=[];
+    if(!first.road||!first.address||rows.some(x=>x.road!==first.road||x.address!==first.address))conflicts.push('地址');
+    if(!Number.isFinite(+first.rent)||+first.rent<=0||rows.some(x=>+x.rent!==+first.rent))conflicts.push('租金');
+    if(sizes.some(n=>!Number.isFinite(n)||n<=0)||Math.max(...sizes)-Math.min(...sizes)>0.01000001)conflicts.push('坪數');
+    if(new Set(floors).size>1)conflicts.push('樓層');
+    if(conflicts.length){
+      const values=rows.map(x=>{
+        const fields=[];
+        if(conflicts.includes('租金'))fields.push(rentalPrice(x));
+        if(conflicts.includes('坪數'))fields.push(x.size?x.size+' 坪':'坪數未提供');
+        if(conflicts.includes('樓層'))fields.push(x.floor||'樓層未提供');
+        if(conflicts.includes('地址'))fields.push(x.address||'地址未提供');
+        return x.source+' '+fields.join('、');
+      });
+      const note='同連結的'+conflicts.join('、')+'待核對｜'+values.join('，');
+      for(const row of rows)add([row],note);
+    }else add(rows);
+  }
+  rentalCache.set(listings,groups);
+  return groups;
+}
+function rentalSources(x){
+  if(x.conflict)return `<div class="change-price-line rental-conflict">${esc(x.conflict)}</div>`;
+  if(x.members.length<2)return '';
+  const rows=x.members.map(m=>`<div class="merge-row"><strong>${esc(m.source)}</strong>
+    <a class="merge-title" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.title||m.houseId||m.id)}</a>
+    <div class="merge-meta"><span>${esc(rentalPrice(m))}</span><span>${esc(m.size)} 坪</span>
+    <span>${esc(m.floor||'樓層未提供')}</span><span>首次抓到：${fmt(m.firstSeenAt)}</span></div></div>`).join('');
+  return `<details class="merge-details"><summary>刊登來源（${x.members.length} 筆）</summary><div class="merge-list">${rows}</div></details>`;
+}
 function rentalIsNew(x){
   const first=rentalFirstSeenMs(x);
   const configured=new Date(RENT.newListingBaselineAt||0).getTime();
@@ -75,13 +127,13 @@ function renderRentGroups(){
   const source=SOURCE_FILTER;
   const state=document.querySelector('#state')?.value||'all';
   const sort=document.querySelector('#sort').value;
-  let rows=(RENT.listings||[]).filter(x=>
+  let rows=rentalGroups(RENT.listings||[]).filter(group=>group.members.some(x=>
     source==='all'
     ||(source==='sinyi'&&x.source==='信義房屋')
     ||(source==='591'&&x.source==='591')
     ||(source==='rakuya'&&x.source==='樂屋網')
     ||(source==='houseprice'&&x.source==='5168')
-  );
+  ));
   if(state==='new')rows=rows.filter(rentalIsNew);
   if(sort==='priceDesc')rows.sort((a,b)=>(Number(b.rent)||0)-(Number(a.rent)||0));
   if(sort==='priceAsc')rows.sort((a,b)=>(Number(a.rent)||0)-(Number(b.rent)||0));
@@ -91,27 +143,27 @@ function renderRentGroups(){
   for(const road of roads){
     const items=rows.filter(x=>x.road===road);
     if(!items.length)continue;
-    html+=`<details class="road-group"><summary><span>${esc(road)}</span><span class="count">${items.length} 戶</span></summary><div class="list">${items.map(x=>{
-      const cls=x.source==='信義房屋'?'sinyi':x.source==='樂屋網'?'rakuya':x.source==='5168'?'houseprice':'m591';
-      const label=x.source==='信義房屋'?'信義':x.source==='樂屋網'?'樂屋':x.source==='5168'?'5168':'591';
+    html+=`<details class="road-group"><summary><span>${esc(road)}</span><span class="count">${items.length} 組</span></summary><div class="list">${items.map(x=>{
+      const labels=[...new Set(x.members.map(m=>m.source))].map(name=>
+        `<span class="pill ${sourceClass(name)}">${esc(name==='信義房屋'?'信義':name==='樂屋網'?'樂屋':name)}</span>`).join('');
       const size=Number(x.size); const sizeText=Number.isFinite(size)&&size>0?`${size}坪`:'坪數未取得';
       const newBadge=rentalIsTodayNew(x)?'<span class="pill today-new">今日新案</span>':(rentalIsNew(x)?'<span class="pill sinyi">新案</span>':'');
-      return `<article class="item rent-item"><a class="item-title" href="${esc(x.url||'#')}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.houseId||'租屋案件')}</a><div class="row"><span class="pill ${cls}">${label}</span>${newBadge}<span class="rent-price">${esc(rentalPrice(x))}</span><span>${esc(sizeText)}</span><span>${esc(x.address||road)}</span><span>首次抓到：${fmt(x.firstSeenAt)}</span></div></article>`;
+      return `<article class="item rent-item" data-rental-index="${x.index}"><a class="item-title" href="${esc(x.url||'#')}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.houseId||'租屋案件')}</a><div class="row">${labels}${newBadge}<span class="rent-price">${esc(rentalPrice(x))}</span><span>${esc(sizeText)}</span><span>${esc(x.address||road)}</span><span>首次抓到：${fmt(x.firstSeenAt)}</span></div>${rentalSources(x)}</article>`;
     }).join('')}</div></details>`;
   }
   document.querySelector('#groups').innerHTML=html||'<div class="empty">目前這 7 條路沒有抓到符合條件的租屋案件。</div>';
 }
 function renderRent(){
   const roads=RENT.watchRoads||defaultRoads;
-  const listings=RENT.listings||[];
+  const listings=rentalGroups(RENT.listings||[]);
   const newCount=listings.filter(rentalIsNew).length;
   document.querySelector('#mRoads').textContent=`${roads.length} 條`;
-  document.querySelector('#mGroups').textContent=`${listings.length} 戶`;
-  document.querySelector('#mNew').textContent=`${newCount} 戶`;
-  document.querySelector('#mMerged').textContent=`${listings.length} 筆`;
+  document.querySelector('#mGroups').textContent=`${listings.length} 組`;
+  document.querySelector('#mNew').textContent=`${newCount} 組`;
+  document.querySelector('#mMerged').textContent=`${(RENT.listings||[]).length} 筆`;
   const cards=['591','信義房屋','樂屋網','5168'].map(name=>{const r=RENT.runs?.[name],ok=r?.status==='ok';return `<div class="source-card"><div class="source-head"><strong>${name}</strong><span class="badge ${ok?'ok':'err'}">${ok?'正常':'異常'}</span></div><div class="note">目前刊登 ${r?.totalCount??0} 筆<br>最近更新：${fmt(RENT.updatedAt)}</div></div>`});
   document.querySelector('#sources').innerHTML=cards.join('');
-  document.querySelector('#updated').innerHTML=`租屋資料最近更新：${fmt(RENT.updatedAt)}<br>新案以本監控首次抓到時間計算；今日新案依台灣日期判斷，新案標籤保留 ${RENT.newListingWindowDays??3} 天。`;
+  document.querySelector('#updated').innerHTML=`租屋資料最近更新：${fmt(RENT.updatedAt)}，${(RENT.listings||[]).length} 筆刊登整併為 ${listings.length} 組<br>新案以本監控首次抓到時間計算，同一組取最早紀錄。今日新案依台灣日期判斷，新案標籤保留 ${RENT.newListingWindowDays??3} 天。`;
   renderRentGroups();
 }
 function setMarket(mode){
@@ -149,7 +201,7 @@ start = text.find('function rentalPrice(x)')
 end_marker = "document.querySelectorAll('.source-tab').forEach(btn=>btn.addEventListener('click'"
 end = text.find(end_marker, start if start >= 0 else 0)
 if start >= 0 and end > start:
-    text = text[:start] + rent_js + '\n' + text[end:]
+    text = text[:start].rstrip() + '\n' + rent_js + '\n' + text[end:]
 elif 'function renderRentGroups()' not in text:
     idx = text.find(end_marker)
     if idx < 0:

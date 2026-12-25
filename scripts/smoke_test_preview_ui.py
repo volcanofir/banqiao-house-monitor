@@ -90,7 +90,7 @@ def main():
     rakuya_payload = json.loads(RAKUYA_DATA.read_text(encoding="utf-8"))
     offmarket_count = int(gap_payload.get("recentOffMarketCount") or 0)
     rental_count = len(rental_payload.get("listings") or [])
-    rental_new_count = expected_rental_new(rental_payload)
+    raw_rental_new_count = expected_rental_new(rental_payload)
     assert gap_payload.get("recentOffMarketRetentionDays") == 10
     assert offmarket_count == len(gap_payload.get("recentOffMarketGroups") or [])
     assert rental_payload.get("market") == "rent"
@@ -193,6 +193,24 @@ def main():
                 assert f"刊登 ID {metrics['ids']} 筆" in card_text, (i,card_text,metrics)
                 assert f"最近整併 {metrics['homes']} 戶" in card_text, (i,card_text,metrics)
                 assert "最近成功檢查：" in card_text, (i,card_text)
+            sinyi_status = page.evaluate("""() => {
+                const real=liveSourceReports['信義房屋'], run=DATA.runs['信義房屋'];
+                const now=Date.now();
+                try {
+                    DATA.runs['信義房屋']={...run,status:'ok',checkedAt:new Date(now).toISOString()};
+                    liveSourceReports['信義房屋']={...real,ok:true,at:new Date(now-5*3600000).toISOString()};
+                    applyLiveSourceReports();
+                    const card=document.querySelectorAll('#sources .source-card')[1];
+                    return [card.querySelector('.badge').textContent,
+                            card.textContent.includes('清單採用的檢查時間'),
+                            card.textContent.includes('獨立來源待更新')];
+                } finally {
+                    DATA.runs['信義房屋']=run;
+                    liveSourceReports['信義房屋']=real;
+                    applyLiveSourceReports();
+                }
+            }""")
+            assert sinyi_status == ["資料過期", True, True], sinyi_status
             known_591=json.loads((ROOT / "591-preview" / "snapshot.json").read_text(encoding="utf-8"))
             assert source_metrics[0]["ids"] == known_591["counts"]["totalListings"]
             # Verified 591 wareList must not be mislabeled abnormal by the UI parser.
@@ -241,6 +259,29 @@ def main():
             assert page.evaluate("typeof currentChangedGroups === 'function'") is True
             assert page.locator('#state option[value="changed"]').count() == 1
             assert page.locator('#state option[value="changed"]').inner_text() == "本次異動"
+
+            # A price change on a nested ad must not be attributed to its parent.
+            price_case = page.evaluate("""() => {
+                const at=new Date(monitorRunMs()).toISOString();
+                const change=(id,price,old)=>({id,effectivePrice:price,
+                  priceHistory:[{at:'2026-01-01',price:old},{at,price}]});
+                const other=change('test:other',1488,1480);
+                const main={id:'test:main',effectivePrice:1480,mergedListings:[other]};
+                const g={primaryId:main.id,effectivePrice:1480,sourceListings:[main]};
+                const info=groupChangeInfo(g);
+                const line=changePriceLine(g);
+                other.effectivePrice=1470;
+                const mismatch=groupChangeInfo(g).changed;
+                main.mergedListings=[change('test:other',1470,1510)];
+                main.priceHistory=change(main.id,1480,1460).priceHistory;
+                const both=groupChangeInfo(g);
+                return [info.priceChange,info.priceChanges.length,info.changed,info.range,
+                        line.includes('其他刊登 test:other'),mismatch,
+                        both.priceChange?.id,both.priceChanges.some(p=>p.delta<0)];
+            }""")
+            assert price_case == [None, 1, True, [1480, 1488], True, False, "test:main", True], price_case
+            assert (ROOT / "preview" / "index.html").read_text(encoding="utf-8").count(
+                ".compare-card strong.metric-filter-link,.metric strong.metric-filter-link{") == 1
 
             current_changed = int(page.evaluate("currentChangedGroups().length") or 0)
             page.select_option("#state", "changed")
@@ -294,7 +335,7 @@ def main():
             # after switching tabs (a race on slower GitHub runners).
             try:
                 page.wait_for_function(
-                    "() => MARKET_MODE==='rent' && !!RENT && document.querySelector('#updated')?.textContent.includes('租屋資料最近更新')",
+                    "() => MARKET_MODE==='rent' && RENT?.market==='rent' && document.querySelector('#updated')?.textContent.includes('租屋資料最近更新')",
                     timeout=15000,
                 )
             except Exception:
@@ -312,7 +353,42 @@ def main():
             assert page.locator("#state option").count() == 2
             assert page.locator("#state option").nth(0).inner_text() == "全部案件"
             assert page.locator("#state option").nth(1).inner_text() == "新案"
-            assert number(page.locator("#mGroups").inner_text()) == rental_count
+            # Every source row belongs to exactly one card, including conflicts.
+            assert page.evaluate("RENT.listings.filter(rentalIsNew).length") == raw_rental_new_count
+            partitions = page.evaluate("""() => {
+                const ids=new Map(RENT.listings.map((x,i)=>[x,i]));
+                return rentalGroups(RENT.listings).map(g=>g.members.map(m=>ids.get(m)));
+            }""")
+            assert sorted(i for part in partitions for i in part) == list(range(rental_count))
+            rental_groups = []
+            for part in partitions:
+                members = [rental_payload["listings"][i] for i in part]
+                if len(members) > 1:
+                    for key in ("url", "road", "address", "rent"):
+                        assert members[0][key] and len({x[key] for x in members}) == 1, members
+                    sizes = [float(x["size"]) for x in members]
+                    assert min(sizes) > 0 and max(sizes) - min(sizes) <= 0.01000001
+                    floors = {re.sub(r"[Ff樓\s]", "", x["floor"]) for x in members if x.get("floor")}
+                    assert len(floors) <= 1
+                first = min((parse_stamp(x.get("firstSeenAt")) for x in members if parse_stamp(x.get("firstSeenAt"))), default=None)
+                rental_groups.append({"firstSeenAt": first.isoformat() if first else None})
+            rental_group_count = len(partitions)
+            rental_new_count = expected_rental_new(dict(rental_payload, listings=rental_groups))
+            assert number(page.locator("#mMerged").inner_text()) == rental_count
+            assert number(page.locator("#mGroups").inner_text()) == rental_group_count
+            assert page.locator("#groups .rent-item").count() == rental_group_count
+            assert page.locator("#groups .rent-item .merge-row").count() == sum(len(p) for p in partitions if len(p)>1)
+            rental_case = page.evaluate("""() => {
+                const a={url:'https://rent.591.com.tw/1234',source:'591',address:'A',road:'B',
+                    floor:'3F/5F',size:20,rent:16000,firstSeenAt:'2026-10-15'};
+                const b={...a,source:'5168',floor:'3/5樓',firstSeenAt:'2026-10-01'};
+                const pair=rentalGroups([a,b]);
+                const conflicts=['rent','size','floor','address'].map(k=>
+                  rentalGroups([a,{...b,[k]:k==='floor'?'2/5樓':'1'}]).filter(x=>x.conflict).length);
+                return [pair.length,pair[0].firstSeenAt,...conflicts,
+                        rentalGroups([a,{...b,url:''}]).length];
+            }""")
+            assert rental_case == [1, "2026-10-01", 2, 2, 2, 2, 2], rental_case
             assert number(page.locator("#mNew").inner_text()) == rental_new_count
             assert page.evaluate("typeof rentalIsNew === 'function'") is True
             assert page.locator("#sources .source-card").count() == 4
@@ -331,9 +407,12 @@ def main():
             assert page.locator("#groups .rent-item").count() == rental_new_count
             assert page.locator('#groups .rent-item .pill').filter(has_text="新案").count() == rental_new_count
             page.select_option("#state", "all")
-            assert page.locator("#groups .rent-item").count() == rental_count
+            assert page.locator("#groups .rent-item").count() == rental_group_count
 
-            page.locator('.source-tab[data-source="591"]').click()
+            for tab, name in (("sinyi", "信義房屋"), ("rakuya", "樂屋網"), ("houseprice", "5168"), ("591", "591")):
+                page.locator(f'.source-tab[data-source="{tab}"]').click()
+                expected = sum(any(rental_payload["listings"][i]["source"] == name for i in p) for p in partitions)
+                assert page.locator("#groups .rent-item").count() == expected, name
             page.select_option("#sort", "priceAsc")
 
             page.locator('.market-btn[data-market="sale"]').click()
@@ -348,6 +427,7 @@ def main():
             assert page.locator("#state option").nth(4).inner_text() == "已下架"
 
             # Only test the outer road details; cards contain their own nested details.
+            page.locator('button[data-mode="roads"]').click()
             road_groups = page.locator("#groups > details.road-group")
             if road_groups.count() >= 2:
                 road_groups.nth(0).locator(":scope > summary").click()
@@ -396,7 +476,7 @@ def main():
 
         print(
             f"Preview UI smoke test passed: sale integrity, {rakuya_group_count} integrated Rakuya group(s), {sale_new_count} clickable sale new group(s), "
-            f"{current_changed} current-change group(s), {offmarket_count} off-market group(s), {rental_count} rental listing(s), "
+            f"{current_changed} current-change group(s), {offmarket_count} off-market group(s), {rental_count} rental listing(s) in {rental_group_count} groups, "
             f"{rental_new_count} rental new badge/filter result(s), four rental source cards, two-line update notes, "
             "single-open road accordion, market switching and stale-source suppression"
         )

@@ -299,11 +299,22 @@ function applyLiveSourceReports(){
     badge.textContent=ok?'正常':stale?'資料過期':'異常/沿用';
     const homes=(GAP.propertyGroups||[]).filter(g=>(g.sources||[]).includes(name)).length;
     const count=Math.max(0,Number(r.count)||0);
-    const canonicalSinyiAt=Date.parse(DATA.runs?.['信義房屋']?.checkedAt||'');
-    const groupingOlder=name==='信義房屋'&&Number.isFinite(canonicalSinyiAt)&&
-      Number.isFinite(ms)&&ms>canonicalSinyiAt+60000;
+    const lines=['刊登 ID '+count+' 筆','最近整併 '+homes+' 戶'];
+    const label=name==='信義房屋'?'獨立來源':'';
+    lines.push(label+(r.ok?'最近成功檢查：':'最近檢查未通過：')+fmt(r.at));
+    if(stale)lines.push(age>=240*60000?'超過4小時未成功檢查，顯示上次有效資料':'來源時間異常，待確認');
+    if(name==='信義房屋'){
+      const run=DATA.runs?.[name],used=Date.parse(run?.checkedAt||'');
+      if(run?.status==='ok'&&Number.isFinite(used)){
+        lines.push('清單採用的檢查時間：'+fmt(run.checkedAt));
+        if(r.ok&&ms>used+60000)lines.push('來源較新，清單等待重新整併');
+        if(used>ms+60000)lines.push('清單已採用較新的信義資料，獨立來源待更新');
+      }
+    }
+    if(name==='591'&&Number.isInteger(r.pending))lines.push('歷次追蹤中連續未出現的 ID：'+r.pending.toLocaleString('zh-TW')+' 筆（待確認）');
+    if(name==='591'&&r.missingOnce>0)lines.push('本次首次未出現的 ID：'+r.missingOnce+' 筆');
     note.style.whiteSpace='pre-line';
-    note.textContent='刊登 ID '+count+' 筆\n最近整併 '+homes+' 戶\n最近成功檢查：'+fmt(r.at)+(stale?'\n超過4小時未成功檢查，顯示上次有效資料':'')+(name==='591'&&Number.isInteger(r.pending)?'\n連續未觀察、待確認：'+r.pending+' 筆':'')+(name==='591'&&r.missingOnce>0?'\n首次未觀察：'+r.missingOnce+' 筆':'')+(groupingOlder?'\n來源已更新；下方整併案件仍使用上次驗證版本':'');
+    note.textContent=lines.join('\n');
   });
 }
 async function refreshLiveSourceReports(){
@@ -350,6 +361,16 @@ async function refreshLiveSourceReports(){
     applyLiveSourceReports();
   }));
 
+  // Fetch the large per-ID report only when the sources tab is used.
+  if(document.body.dataset.page==='sources')loadPresenceReport();
+}
+let presenceRequested=false;
+document.addEventListener('bqm-preview-view',event=>{
+  if(event.detail==='sources')loadPresenceReport();
+});
+async function loadPresenceReport(){
+  if(presenceRequested||!liveSourceReports['591']?.ok)return;
+  presenceRequested=true;
   // Exact-ID absence is diagnostic only; never create confirmed delistings.
   try{
     const observation=await fetchJson('591-presence-status.json?ts='+Date.now(),'591待確認狀態');
@@ -360,14 +381,23 @@ async function refreshLiveSourceReports(){
       src.pending=Number(observation.pendingConfirmationIdCount);
       src.missingOnce=Number(observation.unobservedOnceIdCount);
     }
-  }catch(e){console.warn('591 pending status unavailable',e)}
-  applyLiveSourceReports();}
+  }catch(e){presenceRequested=false;console.warn('591 pending status unavailable',e)}
+  applyLiveSourceReports();
+}
 '''
-if "function refreshLiveSourceReports()" not in final_text:
-    anchor = "function sameCounts(a,b){"
-    if anchor not in final_text:
-        raise RuntimeError("Source health insertion anchor absent")
+# Replace the generated block, so older pages also receive source-status fixes.
+anchor = "function sameCounts(a,b){"
+start_marker = "// Source health is independent of the property comparison snapshot."
+if anchor not in final_text:
+    raise RuntimeError("Source health insertion anchor absent")
+start = final_text.find(start_marker)
+end = final_text.index(anchor)
+if start >= 0 and start < end:
+    final_text = final_text[:start] + live_source_script.lstrip() + final_text[end:]
+elif "function refreshLiveSourceReports()" not in final_text:
     final_text = final_text.replace(anchor, live_source_script + anchor, 1)
+else:
+    raise RuntimeError("Source health block boundaries missing")
 sale_section_start=final_text.find("function render(){")
 sale_section_end=final_text.find("function monitorRunMs()",sale_section_start)
 if sale_section_start < 0 or sale_section_end < sale_section_start:
@@ -412,7 +442,9 @@ if final_text.count("function verificationMatches(") != 1:
 
 # Keep the preview navigation separate from the production homepage.
 if 'src="monitor-ui.js?' not in final_text:
-    final_text = final_text.replace('</head>', '<link rel="stylesheet" href="monitor-ui.css?v=1" />\n<script src="monitor-ui.js?v=1" defer></script>\n</head>', 1)
+    final_text = final_text.replace('</head>', '<link rel="stylesheet" href="monitor-ui.css?v=1" />\n<script src="monitor-ui.js?v=3" defer></script>\n</head>', 1)
+
+final_text = re.sub(r'src="monitor-ui\.js\?v=\d+"', 'src="monitor-ui.js?v=3"', final_text)
 
 # Preserve official releases and shared door management on every canonical rebuild.
 for panel_id, markup, anchor in [
@@ -424,7 +456,7 @@ for panel_id, markup, anchor in [
             raise RuntimeError("Missing panel anchor: " + panel_id)
         final_text = final_text.replace(anchor, markup + "\n" + anchor, 1)
 for filename, version in [("door-lookup.js", "9"), ("door-center.js", "7"), ("real-price-releases.js", "1")]:
-    final_text = re.sub(r'<script src="' + re.escape(filename) + r'(?:\?[^"]*)?"[^>]*></script>', '', final_text)
+    final_text = re.sub(r'\n*<script src="' + re.escape(filename) + r'(?:\?[^"]*)?"[^>]*></script>\n?', '\n', final_text)
     final_text = final_text.replace('</body>', f'<script src="{filename}?v={version}" defer></script>\n</body>', 1)
 PATH.write_text(final_text, encoding="utf-8")
 

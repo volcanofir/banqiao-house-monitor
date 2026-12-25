@@ -20,6 +20,20 @@ def run(minutes_ago, conclusion="failure", status="completed", source="rakuya"):
 
 
 class RefreshPolicyTests(unittest.TestCase):
+    def test_sinyi_backup_skip_does_not_extend_snapshot_age(self):
+        data = dict(snapshot(180, "信義房屋"), runs={"信義房屋": {"status": "ok"}})
+        backup = run(8, "success", source="sinyi")
+        self.assertTrue(decision("sinyi", data, [backup], NOW)[0])
+        self.assertFalse(decision("sinyi", data, [backup], NOW - timedelta(minutes=1))[0])
+        for status in ("queued", "in_progress"):
+            self.assertFalse(decision("sinyi", data, [dict(backup, status=status)], NOW)[0])
+
+    def test_sinyi_unpublished_attempt_waits_thirty_minutes(self):
+        data = dict(snapshot(240, "信義房屋"), runs={"信義房屋": {"status": "ok"}})
+        for result in ("success", "failure"):
+            self.assertFalse(decision("sinyi", data, [run(29, result, source="sinyi")], NOW)[0])
+            self.assertTrue(decision("sinyi", data, [run(30, result, source="sinyi")], NOW)[0])
+
     def test_recent_snapshot_prevents_unnecessary_retry(self):
         self.assertFalse(decision("rakuya", snapshot(40), [run(35)], NOW)[0])
 

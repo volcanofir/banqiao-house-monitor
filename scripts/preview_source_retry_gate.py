@@ -80,7 +80,18 @@ def decision(source, snapshot, runs, now=None):
             return False, "future timestamp"
         if age < 0:
             age = 0
-        cooldown = NORMAL_MINUTES if str(run.get("conclusion") or "").lower() == "success" else FAILED_RETRY_MINUTES
+        succeeded = str(run.get("conclusion") or "").lower() == "success"
+        cooldown = NORMAL_MINUTES if succeeded else FAILED_RETRY_MINUTES
+        if source == "sinyi" and succeeded:
+            # A backup scheduled before the snapshot expires can exit successfully
+            # without fetching anything. Do not start a new 3h period from that skip.
+            started = timestamp(run["createdAt"])
+            if (last_success and success_age >= NORMAL_MINUTES
+                    and 0 < (started - last_success).total_seconds() < NORMAL_MINUTES * 60):
+                return True, "Sinyi snapshot due; previous run started while still fresh"
+            # Even a successful job may not have published a usable new snapshot.
+            if not last_success or last_success < started:
+                cooldown = FAILED_RETRY_MINUTES
         if age < cooldown:
             return False, f"attempt cooldown {cooldown} minutes ({age:.1f} elapsed)"
     return True, "source stale or missing; independent attempt permitted"

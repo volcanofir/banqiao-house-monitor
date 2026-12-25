@@ -46,10 +46,15 @@ change_css = r'''
 .compare-card strong.metric-filter-link,.metric strong.metric-filter-link{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .compare-card strong.metric-filter-link:focus-visible,.metric strong.metric-filter-link:focus-visible{outline:3px solid #124b37;outline-offset:4px;border-radius:8px}
 '''
-if '.pill.change-new{' not in text:
-    text = text.replace('</style>', change_css + '\n</style>', 1)
-elif '.compare-card strong.metric-filter-link{' not in text:
-    text = text.replace('</style>', '\n.compare-card strong.metric-filter-link,.metric strong.metric-filter-link{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}\n.compare-card strong.metric-filter-link:focus-visible,.metric strong.metric-filter-link:focus-visible{outline:3px solid #124b37;outline-offset:4px;border-radius:8px}\n</style>', 1)
+# Remove only the exact generated rules, including copies in the temporary
+# login shield. Put them once in the persistent main stylesheet.
+metric_css = change_css[change_css.index('.compare-card strong.metric-filter-link,'):].strip()
+text = text.replace(metric_css, '')
+text = re.sub(r'(html\{visibility:hidden!important\})\s*(?=</style>)', r'\1', text, count=1)
+main = text.index('<style>')
+end = text.index('</style>', main)
+css_to_install = metric_css if '.pill.change-new{' in text[main:end] else change_css.strip()
+text = text[:end].rstrip() + '\n' + css_to_install + '\n' + text[end:]
 
 change_helpers = r'''function monitorRunMs(){
   const raw=DATA?.runs?.priceTracking?.checkedAt||DATA?.updatedAt;
@@ -60,58 +65,62 @@ function sameMonitorRun(value){
   const a=new Date(value||0).getTime(),b=monitorRunMs();
   return Number.isFinite(a)&&a>0&&b>0&&Math.abs(a-b)<=180000;
 }
-function allMonitorListings(){
-  const out=[],seen=new Set();
-  const visit=(row,parentRoad)=>{
-    if(!row||typeof row!=='object')return;
-    const id=row.id||null;
-    if(id&&!seen.has(id)){seen.add(id);out.push({...row,road:row.road||parentRoad});}
-    for(const child of (row.mergedListings||[]))visit(child,row.road||parentRoad);
-  };
-  for(const row of (DATA.listings||[]))visit(row,row?.road);
-  return out;
-}
-function groupListingIds(g){
-  const ids=new Set();
+// Top-level listings carry the history. Nested copies of those IDs often do not.
+function listingIndex(listings){
+  const index=new Map();
   const visit=row=>{
-    if(!row||typeof row!=='object')return;
-    if(row.id)ids.add(String(row.id));
-    for(const child of (row.mergedListings||[]))visit(child);
+    if(!row)return;
+    if(row.id&&!index.has(String(row.id)))index.set(String(row.id),row);
+    for(const child of row.mergedListings||[])visit(child);
   };
-  if(g?.primaryId)ids.add(String(g.primaryId));
-  for(const row of (g?.sourceListings||[]))visit(row);
-  return ids;
+  for(const row of listings||[])if(row?.id)index.set(String(row.id),row);
+  for(const row of listings||[])visit(row);
+  return index;
 }
-function monitorRowsForGroup(g){
-  const ids=groupListingIds(g);
-  const rows=allMonitorListings().filter(row=>row?.id&&ids.has(String(row.id)));
-  return rows.length?rows:(g?.sourceListings||[]);
-}
+let indexedListings,monitorIndex;
 function latestPriceChange(row){
-  const h=(row?.priceHistory||[]).filter(x=>x&&Number.isFinite(Number(x.price))&&x.at);
+  const h=row?.priceHistory||[];
   if(h.length<2)return null;
   const last=h[h.length-1],prev=h[h.length-2];
-  if(!sameMonitorRun(last.at))return null;
+  if(!prev?.at||!sameMonitorRun(last?.at))return null;
   const from=Number(prev.price),to=Number(last.price),delta=to-from;
-  if(!Number.isFinite(from)||!Number.isFinite(to)||delta===0)return null;
+  if(!Number.isFinite(from)||!Number.isFinite(to)||from<=0||to<=0||delta===0)return null;
   return {from,to,delta,at:last.at,id:row.id,source:row.source};
 }
 function groupChangeInfo(g){
-  const rows=monitorRowsForGroup(g);
-  const prices=rows.map(latestPriceChange).filter(Boolean).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+  if(!monitorIndex||indexedListings!==DATA.listings){
+    indexedListings=DATA.listings;
+    monitorIndex=listingIndex(indexedListings);
+  }
+  const members=listingIndex(g.sourceListings),primaryId=String(g.primaryId||'');
+  if(primaryId&&!members.has(primaryId))members.set(primaryId,g);
+  const rows=[],priceChanges=[],quotes=new Set();
+  for(const [id,member] of members){
+    const row=monitorIndex.get(id)||member,primary=id===primaryId;
+    rows.push(row);
+    if(g.offMarket||member.active===false||row.active===false||member.removedAt||row.removedAt)continue;
+    const amount=priceValue(primary?g:member);
+    if(!Number.isFinite(amount)||amount<=0)continue;
+    quotes.add(amount);
+    const event=latestPriceChange(row);
+    if(!event||event.to!==amount)continue;
+    if([row,member].some(x=>priceValue(x)>0&&priceValue(x)!==amount))continue;
+    priceChanges.push({...event,primary,source:member.source||row.source});
+  }
+  priceChanges.sort((a,b)=>Number(b.primary)-Number(a.primary)||Math.abs(b.delta)-Math.abs(a.delta));
+  const priceChange=priceChanges.find(p=>p.primary)||null;
+  const range=quotes.size>1?[Math.min(...quotes),Math.max(...quotes)]:null;
   // A property group is current-run new only when every underlying listing is new
   // in this run. Adding a new 591/Sinyi source to an already-known property is not new.
   const hasNew=rows.length>0&&rows.every(x=>sameMonitorRun(x?.newAt));
   const hasRemoved=!!(g?.offMarket&&sameMonitorRun(g?.removedAt))||rows.some(x=>sameMonitorRun(x?.removedAt));
-  const priceChange=prices[0]||null;
-  const stamps=[];
-  if(priceChange)stamps.push(new Date(priceChange.at).getTime());
+  const stamps=priceChanges.map(p=>new Date(p.at).getTime());
   if(hasNew)for(const x of rows)if(sameMonitorRun(x?.newAt))stamps.push(new Date(x.newAt).getTime());
   if(hasRemoved){
     if(g?.removedAt)stamps.push(new Date(g.removedAt).getTime());
     for(const x of rows)if(sameMonitorRun(x?.removedAt))stamps.push(new Date(x.removedAt).getTime());
   }
-  return {changed:!!(hasNew||hasRemoved||priceChange),hasNew,hasRemoved,priceChange,timestamp:Math.max(0,...stamps.filter(Number.isFinite))};
+  return {changed:!!(hasNew||hasRemoved||priceChanges.length),hasNew,hasRemoved,priceChange,priceChanges,range,timestamp:Math.max(0,...stamps.filter(Number.isFinite))};
 }
 function currentChangedGroups(){
   const active=(GAP.propertyGroups||[]).filter(g=>groupChangeInfo(g).changed);
@@ -121,34 +130,34 @@ function currentChangedGroups(){
 function changeBadges(g){
   const info=groupChangeInfo(g),out=[];
   if(info.hasNew)out.push('<span class="pill change-new">本次新進</span>');
-  if(info.priceChange){
-    const d=info.priceChange.delta;
-    out.push(`<span class="pill ${d<0?'change-down':'change-up'}">${d<0?'降價':'漲價'} ${Math.abs(d).toLocaleString('zh-TW')}萬</span>`);
+  for(const p of info.priceChanges){
+    const d=p.delta;
+    out.push(`<span class="pill ${d<0?'change-down':'change-up'}">${p.primary?'主刊登':'其他刊登'}${d<0?'降價':'漲價'} ${Math.abs(d).toLocaleString('zh-TW')}萬</span>`);
   }
   if(info.hasRemoved)out.push('<span class="pill change-removed">本次下架</span>');
   return out.join('');
 }
 function changePriceLine(g){
-  const p=groupChangeInfo(g).priceChange;
-  if(!p)return '';
-  const down=p.delta<0;
-  return `<div class="change-price-line ${down?'down':'up'}">${down?'🔻':'🔺'} ${p.from.toLocaleString('zh-TW')}萬 → ${p.to.toLocaleString('zh-TW')}萬｜${down?'降':'漲'} ${Math.abs(p.delta).toLocaleString('zh-TW')}萬</div>`;
+  const {range,priceChanges}=groupChangeInfo(g);
+  const money=n=>n.toLocaleString('zh-TW');
+  const lines=[];
+  if(range)lines.push(`<div class="change-price-line price-range">各刊登開價 ${money(range[0])}～${money(range[1])} 萬｜主刊登 ${esc(g.primaryId)}</div>`);
+  for(const p of priceChanges){
+    const down=p.delta<0;
+    lines.push(`<div class="change-price-line ${down?'down':'up'}">${p.primary?'主刊登':'其他刊登'} ${esc(p.id)}｜${money(p.from)} → ${money(p.to)} 萬（${down?'降':'漲'} ${money(Math.abs(p.delta))} 萬）</div>`);
+  }
+  return lines.join('');
 }'''
 
-# Canonical Preview can already contain the helpers from the previous published run.
-# Force the older listing-level new rule to the stricter property-group rule before
-# deciding whether the helper block needs to be inserted from scratch.
-text = text.replace(
-    "  const hasNew=rows.some(x=>sameMonitorRun(x?.newAt));",
-    "  const hasNew=rows.length>0&&rows.every(x=>sameMonitorRun(x?.newAt));",
-)
-
-if 'function groupChangeInfo(g)' not in text:
-    anchor = 'function bindRoadAccordion(){' if 'function bindRoadAccordion(){' in text else 'function renderGroups(){'
-    idx = text.find(anchor)
-    if idx < 0:
-        raise RuntimeError('Current-change helper anchor not found')
-    text = text[:idx] + change_helpers + '\n' + text[idx:]
+# Refresh existing helpers on every rebuild.
+anchor = 'function bindRoadAccordion(){' if 'function bindRoadAccordion(){' in text else 'function renderGroups(){'
+idx = text.index(anchor)
+start = text.find('function monitorRunMs(){')
+if start < 0:
+    start = idx
+elif start >= idx or 'function changePriceLine(g)' not in text[start:idx]:
+    raise RuntimeError('Unexpected current-change helper boundaries')
+text = text[:start] + change_helpers + '\n' + text[idx:]
 
 new_render_groups = r'''function renderGroups(){
   if(typeof MARKET_MODE!=='undefined' && MARKET_MODE==='rent' && typeof renderRentGroups==='function') return renderRentGroups();

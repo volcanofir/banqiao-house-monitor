@@ -81,7 +81,7 @@
     companyState:{all:'全部委託',review:'待確認',missing:'未接回',company_match:'庫存',unavailable:'尚未比對'},
     sort:{timeDesc:'最新優先',timeAsc:'最早優先',priceAsc:'價格低到高',priceDesc:'價格高到低',default:'預設排序'}};
   let page='',mode='cards',cut=false,savedData=null,dropCount=0,scrollPos={},savedMarket='';
-  let records=[],buckets=[],dealMap=new Map(),rentalMap=new Map(),soldMap=new Map();
+  let records=[],buckets=[],dealMap=new Map(),rentals=[],soldMap=new Map();
   const doorBack=node('a','bp-back');doorBack.href='#bp-cases';doorBack.innerHTML=icon('up')+'回案件';
   $('[data-door-status]',doors).before(doorBack);
   const validSale=()=>Boolean(VERIFY&&verificationMatches(DATA,GAP,VERIFY));
@@ -91,7 +91,7 @@
     if(!validSale())return;
     for(const g of GAP.propertyGroups||[]){
       dealMap.set(String(g.groupId||g.primaryId),g);
-      if(groupChangeInfo(g).priceChange?.delta<0)dropCount++;
+      if(groupChangeInfo(g).priceChanges.some(p=>p.delta<0))dropCount++;
     }
     for(const g of GAP.recentOffMarketGroups||[])soldMap.set(g.url||'#',g);
   };
@@ -103,10 +103,8 @@
   function card(el,road,rent){
     const title=$('.item-title',el),row=$('.row',el),door=$('.bqDoor',el);
     const url=title.getAttribute('href');
-    // A single URL can be shared by 591 and 5168. Match within the source first.
-    const source=rent?$('.pill',row)?.classList:null;
-    const platform=source?.contains('houseprice')?'5168':source?.contains('sinyi')?'信義房屋':source?.contains('rakuya')?'樂屋網':'591';
-    const obj=rent?rentalMap.get(platform+'|'+url):door?dealMap.get(door.dataset.group):soldMap.get(url);
+    // Match the exact group index, including unmerged rows sharing a URL.
+    const obj=rent?rentals[el.dataset.rentalIndex]:door?dealMap.get(door.dataset.group):soldMap.get(url);
     const primary=obj?.sourceListings?.find(x=>x.id===obj.primaryId)||obj?.sourceListings?.[0];
     const floor=obj?.floor||primary?.floor||primary?.structuredFloor;
     const time=obj?(rent?rentalFirstSeenMs(obj):groupFirstPublishedMs(obj)):0;
@@ -180,7 +178,8 @@
     try{
       updateControls();
       const chosen=cut?records.filter(r=>r.drop):records.slice();
-      results.textContent=MARKET_MODE==='sale'&&!validSale()?(VERIFY?'同步中':'讀取中'):chosen.length+' 戶';
+      const unit=MARKET_MODE==='rent'?' 組':' 戶';
+      results.textContent=MARKET_MODE==='sale'&&!validSale()?(VERIFY?'同步中':'讀取中'):chosen.length+unit;
       if(!records.length)return;
       if(!chosen.length){groups.replaceChildren(node('div','empty','本次沒有符合條件的降價案件。'));return}
       if(mode==='roads'){
@@ -189,7 +188,7 @@
           const items=b.rows.filter(r=>!cut||r.drop);
           if(!items.length)continue;
           const n=items.filter(r=>r.fresh).length;
-          b.count.textContent=items.length+' 戶';
+          b.count.textContent=items.length+unit;
           b.hint.textContent=n?'新案 '+n:'';
           b.list.replaceChildren(...items.map(r=>r.el));shown.push(b.box);
         }
@@ -212,7 +211,7 @@
     records=[];buckets=[];
     if(savedMarket!==MARKET_MODE){savedMarket=MARKET_MODE;cut=false}
     if(!rent)updateSales();
-    else rentalMap=new Map((RENT.listings||[]).map(x=>[x.source+'|'+(x.url||'#'),x]));
+    else rentals=rentalGroups(RENT.listings||[]);
     if(state.value!=='all')cut=false;
     if(!rent&&!validSale()){
       cut=false;
