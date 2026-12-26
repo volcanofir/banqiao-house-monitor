@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-26T06:48:32+00:00",
-  "sourceDataUpdatedAt": "2026-12-26T06:47:47+00:00",
+  "generatedAt": "2026-12-26T07:04:02+00:00",
+  "sourceDataUpdatedAt": "2026-12-26T07:03:25+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
   "company": "永慶房屋",
   "companyDataSource": "永慶房仲網官方公開搜尋頁：Surfshark → Chromium → 實際渲染 DOM；缺樓層時同路徑開官方案件頁補值",
-  "companyListingCount": 69,
-  "companySnapshotCapturedAt": "2026-12-26T06:48:06+00:00",
+  "companyListingCount": 70,
+  "companySnapshotCapturedAt": "2026-12-26T07:03:40+00:00",
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -35,7 +35,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 30,
-      "browserCapturedAt": "2026-12-26T06:48:06+00:00",
+      "browserCapturedAt": "2026-12-26T07:03:40+00:00",
       "paginationExpected": true,
       "paginationComplete": true,
       "paginationActivePage": 2,
@@ -53,7 +53,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 27,
-      "browserCapturedAt": "2026-12-26T06:48:06+00:00",
+      "browserCapturedAt": "2026-12-26T07:03:40+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -71,7 +71,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 2,
-      "browserCapturedAt": "2026-12-26T06:48:06+00:00",
+      "browserCapturedAt": "2026-12-26T07:03:40+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -89,7 +89,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 3,
-      "browserCapturedAt": "2026-12-26T06:48:06+00:00",
+      "browserCapturedAt": "2026-12-26T07:03:40+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -107,7 +107,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 1,
-      "browserCapturedAt": "2026-12-26T06:48:06+00:00",
+      "browserCapturedAt": "2026-12-26T07:03:40+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -120,12 +120,12 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     },
     "板橋區三民路一段": {
-      "count": 6,
+      "count": 7,
       "http": 200,
       "available": true,
       "mode": "yungching_official_api",
-      "officialCount": 6,
-      "browserCapturedAt": "2026-12-26T06:48:06+00:00",
+      "officialCount": 7,
+      "browserCapturedAt": "2026-12-26T07:03:40+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -143,7 +143,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 0,
-      "browserCapturedAt": "2026-12-26T06:48:06+00:00",
+      "browserCapturedAt": "2026-12-26T07:03:40+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -42272,6 +42272,35 @@
       "floorEvidence": "verified cache 2026-09-15T05:19:42+00:00",
       "officialId": "7519605",
       "captureSourceMode": "yungching_official_api"
+    },
+    {
+      "id": "YC:7653613",
+      "road": "板橋區三民路一段",
+      "title": "板橋大華商業大樓",
+      "price": 4780,
+      "area": 106.74,
+      "floor": "4/13樓",
+      "address": "新北市板橋區三民路一段",
+      "type": "廠辦",
+      "url": "https://buy.yungching.com.tw/house/7653613",
+      "sourceMode": "yungching_official_browser",
+      "text": "板橋大華商業大樓 新北市板橋區三民路一段 廠辦 建坪106.74 4/13樓 0房(室)1廳0衛 4780萬",
+      "rawText": "板橋大華商業大樓 新北市板橋區三民路一段 廠辦 建坪106.74 4/13樓 0房(室)1廳0衛 4780萬",
+      "patternInfo": {
+        "room": 0,
+        "livingRoom": 1,
+        "bathRoom": 0,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 13
+      },
+      "officialId": "7653613",
+      "captureSourceMode": "yungching_official_api"
     }
   ],
   "logs": [
@@ -42280,7 +42309,7 @@
     "永慶官方資料：板橋區光復街 採用官方 API 2 筆。",
     "永慶官方資料：板橋區萬安街 採用官方 API 3 筆。",
     "永慶官方資料：板橋區林森街 採用官方 API 1 筆。",
-    "永慶官方資料：板橋區三民路一段 採用官方 API 6 筆。",
+    "永慶官方資料：板橋區三民路一段 採用官方 API 7 筆。",
     "永慶官方瀏覽器資料：板橋區翠華街 已驗證無公司庫存；官方 HTTP 200，證據模式 yungching_official_api。",
     "PREVIEW v6：HAR fallback 已停用；公司資料僅允許本輪永慶官方 Chromium DOM。"
   ],
@@ -42304,7 +42333,7 @@
   },
   "officialBrowserCompany": {
     "enabled": true,
-    "capturedAt": "2026-12-26T06:48:06+00:00",
+    "capturedAt": "2026-12-26T07:03:40+00:00",
     "snapshotAgeMinutes": 0.3,
     "acceptedRoadCount": 7,
     "unavailableRoadCount": 0,
@@ -42366,7 +42395,7 @@
       },
       "板橋區三民路一段": {
         "mode": "official_api",
-        "officialCount": 6,
+        "officialCount": 7,
         "http": 200,
         "paginationComplete": true,
         "emptyResultVerified": false,
@@ -42399,12 +42428,12 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-26T06:48:20+00:00",
+    "generatedAt": "2026-12-26T07:03:54+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-26T06:45:25+00:00",
+    "sourceRunCheckedAt": "2026-12-26T07:00:31+00:00",
     "activeSinyiCount": 70,
     "matchedOfficialCount": 70,
     "appliedCount": 70,
@@ -42429,7 +42458,7 @@
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2026-12-26T06:48:33+00:00",
+  "recentOffMarketGeneratedAt": "2026-12-26T07:04:02+00:00",
   "recentOffMarketCount": 3,
   "recentOffMarketGroups": [
     {

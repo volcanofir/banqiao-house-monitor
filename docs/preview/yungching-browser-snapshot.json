@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-26T06:48:06+00:00",
+  "capturedAt": "2026-12-26T07:03:40+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -137,7 +137,7 @@
     },
     "板橋區三民路一段": {
       "mainHttp": 200,
-      "count": 6,
+      "count": 7,
       "primarySearchUrl": "https://buy.yungching.com.tw/list/%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80_c/%E4%B8%89%E6%B0%91%E8%B7%AF%E4%B8%80%E6%AE%B5_kw?od=80",
       "confirmationUsed": false,
       "primaryHttp": 200,
@@ -146,10 +146,10 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 16984,
+      "primaryApiListDataLength": 18648,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
-      "roadTextCount": 6,
+      "roadTextCount": 7,
       "summary": [],
       "searchUrl": "https://buy.yungching.com.tw/api/v2/list?area=%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80&pinType=0&isAddRoom=true&keyword=%E4%B8%89%E6%B0%91%E8%B7%AF%E4%B8%80%E6%AE%B5&filter=0&pg=1&ps=30",
       "loadRounds": 0,
@@ -171,7 +171,8 @@
           "7004701",
           "7271295",
           "7519605",
-          "7532014"
+          "7532014",
+          "7653613"
         ]
       },
       "paginationPageRawNewIds": {
@@ -181,21 +182,22 @@
           "7004701",
           "7271295",
           "7519605",
-          "7532014"
+          "7532014",
+          "7653613"
         ]
       },
-      "rawHouseIdCount": 8,
-      "rawExactAddressTextCount": 6,
+      "rawHouseIdCount": 9,
+      "rawExactAddressTextCount": 7,
       "paginationError": null,
-      "apiTotalCount": 6,
-      "apiTotalItemCount": 7,
-      "apiRawRowCount": 8,
-      "apiUniqueRowCount": 8,
+      "apiTotalCount": 7,
+      "apiTotalItemCount": 8,
+      "apiRawRowCount": 9,
+      "apiUniqueRowCount": 9,
       "emptyResultVerified": false,
       "skippedConfirmedEmpty": false,
       "transportEvidence": "official_api_v2_decrypted",
       "available": true,
-      "rawCountBeforeIdIntegrity": 6,
+      "rawCountBeforeIdIntegrity": 7,
       "idIntegrityRemoved": 0,
       "mode": "yungching_official_api",
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
@@ -530,7 +532,7 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     }
   },
-  "listingCount": 69,
+  "listingCount": 70,
   "listings": [
     {
       "id": "7076685",
@@ -1508,6 +1510,33 @@
       "floorEvidence": "verified cache 2026-09-15T05:19:42+00:00"
     },
     {
+      "id": "7653613",
+      "road": "板橋區三民路一段",
+      "title": "板橋大華商業大樓",
+      "price": 4780,
+      "area": 106.74,
+      "floor": "4/13樓",
+      "address": "新北市板橋區三民路一段",
+      "type": "廠辦",
+      "url": "https://buy.yungching.com.tw/house/7653613",
+      "sourceMode": "yungching_official_api",
+      "text": "板橋大華商業大樓 新北市板橋區三民路一段 廠辦 建坪106.74 4/13樓 0房(室)1廳0衛 4780萬",
+      "rawText": "板橋大華商業大樓 新北市板橋區三民路一段 廠辦 建坪106.74 4/13樓 0房(室)1廳0衛 4780萬",
+      "patternInfo": {
+        "room": 0,
+        "livingRoom": 1,
+        "bathRoom": 0,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 13
+      }
+    },
+    {
       "id": "6586357",
       "road": "板橋區三民路二段",
       "title": "板橋國泰建設｜邊間好停車｜天然瓦斯｜垃圾代收",
@@ -2409,8 +2438,8 @@
   "paginationGuardVersion": "api-all-pages-v1",
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 69,
-    "afterCount": 69,
+    "beforeCount": 70,
+    "afterCount": 70,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -2426,7 +2455,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-26T06:48:20+00:00",
+    "generatedAt": "2026-12-26T07:03:53+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
