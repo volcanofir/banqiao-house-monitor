@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-26T08:18:11+00:00",
+  "capturedAt": "2026-12-26T08:32:33+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -1480,6 +1480,33 @@
       }
     },
     {
+      "id": "7653613",
+      "road": "板橋區三民路一段",
+      "title": "板橋大華商業大樓",
+      "price": 4780,
+      "area": 106.74,
+      "floor": "4/13樓",
+      "address": "新北市板橋區三民路一段",
+      "type": "廠辦",
+      "url": "https://buy.yungching.com.tw/house/7653613",
+      "sourceMode": "yungching_official_api",
+      "text": "板橋大華商業大樓 新北市板橋區三民路一段 廠辦 建坪106.74 4/13樓 0房(室)1廳0衛 4780萬",
+      "rawText": "板橋大華商業大樓 新北市板橋區三民路一段 廠辦 建坪106.74 4/13樓 0房(室)1廳0衛 4780萬",
+      "patternInfo": {
+        "room": 0,
+        "livingRoom": 1,
+        "bathRoom": 0,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 13
+      }
+    },
+    {
       "id": "7519605",
       "road": "板橋區三民路一段",
       "title": "三民路大樓車位",
@@ -1508,33 +1535,6 @@
       "officialCaseId": "YC1282675",
       "floorSourceMode": "yungching_verified_detail_cache",
       "floorEvidence": "verified cache 2026-09-15T05:19:42+00:00"
-    },
-    {
-      "id": "7653613",
-      "road": "板橋區三民路一段",
-      "title": "板橋大華商業大樓",
-      "price": 4780,
-      "area": 106.74,
-      "floor": "4/13樓",
-      "address": "新北市板橋區三民路一段",
-      "type": "廠辦",
-      "url": "https://buy.yungching.com.tw/house/7653613",
-      "sourceMode": "yungching_official_api",
-      "text": "板橋大華商業大樓 新北市板橋區三民路一段 廠辦 建坪106.74 4/13樓 0房(室)1廳0衛 4780萬",
-      "rawText": "板橋大華商業大樓 新北市板橋區三民路一段 廠辦 建坪106.74 4/13樓 0房(室)1廳0衛 4780萬",
-      "patternInfo": {
-        "room": 0,
-        "livingRoom": 1,
-        "bathRoom": 0,
-        "addRoom": null,
-        "addLivingRoom": null,
-        "addBathRoom": null
-      },
-      "floorInfo": {
-        "fromFloor": 4,
-        "toFloor": 4,
-        "upFloor": 13
-      }
     },
     {
       "id": "6586357",
@@ -2455,7 +2455,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-26T08:18:27+00:00",
+    "generatedAt": "2026-12-26T08:32:42+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
