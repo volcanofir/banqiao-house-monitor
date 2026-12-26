@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-12-26T05:05:45+00:00",
+  "verifiedAt": "2026-12-26T05:21:53+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-26T05:04:49+00:00",
+  "sourceDataUpdatedAt": "2026-12-26T05:21:09+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-26T05:05:26+00:00",
+    "generatedAt": "2026-12-26T05:21:43+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-26T05:00:26+00:00",
+    "sourceRunCheckedAt": "2026-12-26T05:15:24+00:00",
     "activeSinyiCount": 70,
     "matchedOfficialCount": 70,
     "appliedCount": 70,
@@ -30,14 +30,14 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-26T02:45:37+00:00",
+    "updatedAt": "2026-12-26T05:21:33+00:00",
     "status": "ok",
-    "totalCount": 231,
-    "uniqueListingCount": 231,
+    "totalCount": 230,
+    "uniqueListingCount": 230,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 123,
+        "count": 122,
         "pages": 7
       },
       {
@@ -72,32 +72,25 @@
       }
     ],
     "changes": {
-      "newCount": 4,
-      "newIds": [
-        "074cb3367469913",
-        "07a1ed36747090a",
-        "0d9b9736746913e",
-        "0fd411367471344"
-      ],
+      "newCount": 0,
+      "newIds": [],
       "priceChangeCount": 0,
       "priceChanges": [],
-      "removedCount": 3,
+      "removedCount": 1,
       "removedIds": [
-        "079cbe36744800a",
-        "0b602c367447042",
-        "0c64a8367350973"
+        "01f70f35617861c"
       ],
-      "currentChangeCount": 7
+      "currentChangeCount": 1
     },
     "complete": true
   },
   "rakuyaGrouping": {
-    "inputCount": 231,
-    "regroupedCount": 129,
+    "inputCount": 230,
+    "regroupedCount": 128,
     "mergedClusterCount": 46,
     "absorbedCount": 102,
     "attachedToExistingGroupCount": 105,
-    "standaloneGroupCount": 24,
+    "standaloneGroupCount": 23,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -189,22 +182,22 @@
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-26T05:05:45+00:00",
-    "propertyGroupCount": 170,
+    "auditedAt": "2026-12-26T05:21:53+00:00",
+    "propertyGroupCount": 169,
     "companyListingCount": 69,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
     "weakIdentityAlreadyMergedPairCount": 1662
   },
-  "snapshotCapturedAt": "2026-12-26T05:05:08+00:00",
-  "companySnapshotCapturedAt": "2026-12-26T05:05:08+00:00",
-  "companyGapGeneratedAt": "2026-12-26T05:05:38+00:00",
+  "snapshotCapturedAt": "2026-12-26T05:21:22+00:00",
+  "companySnapshotCapturedAt": "2026-12-26T05:21:22+00:00",
+  "companyGapGeneratedAt": "2026-12-26T05:21:49+00:00",
   "browserListingCount": 69,
   "companyListingCount": 69,
-  "propertyGroupCount": 170,
-  "rawListingCount": 941,
-  "comparisonCount": 170,
+  "propertyGroupCount": 169,
+  "rawListingCount": 940,
+  "comparisonCount": 169,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -270,7 +263,7 @@
   "counts": {
     "company_match": 40,
     "review": 1,
-    "missing": 129,
+    "missing": 128,
     "unavailable": 0
   },
   "crossPlatformMergedGroupCount": 108,
@@ -349,11 +342,11 @@
     "removed": [],
     "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
   },
-  "candidateCount": 166,
-  "candidatesWithFloor": 166,
+  "candidateCount": 165,
+  "candidatesWithFloor": 165,
   "candidatesWithYcCaseId": 2,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-26T05:05:25+00:00",
+    "generatedAt": "2026-12-26T05:21:33+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
