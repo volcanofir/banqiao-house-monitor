@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-26T11:48:04+00:00",
+  "capturedAt": "2026-12-26T12:03:27+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -20,7 +20,7 @@
   "roadStatus": {
     "板橋區中山路二段": {
       "mainHttp": 200,
-      "count": 30,
+      "count": 31,
       "primarySearchUrl": "https://buy.yungching.com.tw/list/%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80_c/%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B5_kw?od=80",
       "confirmationUsed": false,
       "primaryHttp": 200,
@@ -29,10 +29,10 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 76676,
+      "primaryApiListDataLength": 78256,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
-      "roadTextCount": 30,
+      "roadTextCount": 31,
       "summary": [],
       "searchUrl": "https://buy.yungching.com.tw/api/v2/list?area=%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80&pinType=0&isAddRoom=true&keyword=%E4%B8%AD%E5%B1%B1%E8%B7%AF%E4%BA%8C%E6%AE%B5&filter=0&pg=1&ps=30",
       "loadRounds": 0,
@@ -80,7 +80,8 @@
           "7645301"
         ],
         "2": [
-          "6521665"
+          "6521665",
+          "7653753"
         ]
       },
       "paginationPageRawNewIds": {
@@ -116,21 +117,22 @@
           "7645301"
         ],
         "2": [
-          "6521665"
+          "6521665",
+          "7653753"
         ]
       },
-      "rawHouseIdCount": 36,
-      "rawExactAddressTextCount": 30,
+      "rawHouseIdCount": 37,
+      "rawExactAddressTextCount": 31,
       "paginationError": null,
-      "apiTotalCount": 34,
-      "apiTotalItemCount": 35,
-      "apiRawRowCount": 37,
-      "apiUniqueRowCount": 36,
+      "apiTotalCount": 35,
+      "apiTotalItemCount": 36,
+      "apiRawRowCount": 38,
+      "apiUniqueRowCount": 37,
       "emptyResultVerified": false,
       "skippedConfirmedEmpty": false,
       "transportEvidence": "official_api_v2_decrypted",
       "available": true,
-      "rawCountBeforeIdIntegrity": 30,
+      "rawCountBeforeIdIntegrity": 31,
       "idIntegrityRemoved": 0,
       "mode": "yungching_official_api",
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
@@ -534,7 +536,7 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     }
   },
-  "listingCount": 71,
+  "listingCount": 72,
   "listings": [
     {
       "id": "7076685",
@@ -1344,6 +1346,33 @@
         "fromFloor": 1,
         "toFloor": 1,
         "upFloor": 7
+      }
+    },
+    {
+      "id": "7653753",
+      "road": "板橋區中山路二段",
+      "title": "捷運陽台美妝三樓",
+      "price": 1520,
+      "area": 27.92,
+      "floor": "3/5樓",
+      "address": "新北市板橋區中山路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7653753",
+      "sourceMode": "yungching_official_api",
+      "text": "捷運陽台美妝三樓 新北市板橋區中山路二段 公寓 建坪27.92 3/5樓 3房(室)2廳2衛 1520萬",
+      "rawText": "捷運陽台美妝三樓 新北市板橋區中山路二段 公寓 建坪27.92 3/5樓 3房(室)2廳2衛 1520萬",
+      "patternInfo": {
+        "room": 3,
+        "livingRoom": 2,
+        "bathRoom": 2,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 3,
+        "toFloor": 3,
+        "upFloor": 5
       }
     },
     {
@@ -2467,8 +2496,8 @@
   "paginationGuardVersion": "api-all-pages-v1",
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 71,
-    "afterCount": 71,
+    "beforeCount": 72,
+    "afterCount": 72,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -2484,7 +2513,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-26T11:48:18+00:00",
+    "generatedAt": "2026-12-26T12:03:39+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
