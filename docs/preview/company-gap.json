@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-26T04:31:45+00:00",
-  "sourceDataUpdatedAt": "2026-12-26T04:17:57+00:00",
+  "generatedAt": "2026-12-26T04:49:22+00:00",
+  "sourceDataUpdatedAt": "2026-12-26T04:48:44+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
   "company": "永慶房屋",
   "companyDataSource": "永慶房仲網官方公開搜尋頁：Surfshark → Chromium → 實際渲染 DOM；缺樓層時同路徑開官方案件頁補值",
   "companyListingCount": 69,
-  "companySnapshotCapturedAt": "2026-12-26T04:18:11+00:00",
+  "companySnapshotCapturedAt": "2026-12-26T04:49:00+00:00",
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -35,7 +35,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 30,
-      "browserCapturedAt": "2026-12-26T04:18:11+00:00",
+      "browserCapturedAt": "2026-12-26T04:49:00+00:00",
       "paginationExpected": true,
       "paginationComplete": true,
       "paginationActivePage": 2,
@@ -53,7 +53,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 27,
-      "browserCapturedAt": "2026-12-26T04:18:11+00:00",
+      "browserCapturedAt": "2026-12-26T04:49:00+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -71,7 +71,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 2,
-      "browserCapturedAt": "2026-12-26T04:18:11+00:00",
+      "browserCapturedAt": "2026-12-26T04:49:00+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -89,7 +89,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 3,
-      "browserCapturedAt": "2026-12-26T04:18:11+00:00",
+      "browserCapturedAt": "2026-12-26T04:49:00+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -107,7 +107,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 1,
-      "browserCapturedAt": "2026-12-26T04:18:11+00:00",
+      "browserCapturedAt": "2026-12-26T04:49:00+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -125,7 +125,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 6,
-      "browserCapturedAt": "2026-12-26T04:18:11+00:00",
+      "browserCapturedAt": "2026-12-26T04:49:00+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -143,7 +143,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 0,
-      "browserCapturedAt": "2026-12-26T04:18:11+00:00",
+      "browserCapturedAt": "2026-12-26T04:49:00+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -42416,8 +42416,8 @@
   },
   "officialBrowserCompany": {
     "enabled": true,
-    "capturedAt": "2026-12-26T04:18:11+00:00",
-    "snapshotAgeMinutes": 13.5,
+    "capturedAt": "2026-12-26T04:49:00+00:00",
+    "snapshotAgeMinutes": 0.3,
     "acceptedRoadCount": 7,
     "unavailableRoadCount": 0,
     "roads": {
@@ -42511,12 +42511,12 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-26T04:31:36+00:00",
+    "generatedAt": "2026-12-26T04:49:13+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-26T04:15:31+00:00",
+    "sourceRunCheckedAt": "2026-12-26T04:45:29+00:00",
     "activeSinyiCount": 70,
     "matchedOfficialCount": 70,
     "appliedCount": 70,
@@ -42541,7 +42541,7 @@
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2026-12-26T04:31:45+00:00",
+  "recentOffMarketGeneratedAt": "2026-12-26T04:49:23+00:00",
   "recentOffMarketCount": 3,
   "recentOffMarketGroups": [
     {
@@ -42852,15 +42852,8 @@
       "offMarketPendingConfirmation": false
     }
   ],
-  "pendingOffMarketConfirmationCount": 1,
-  "pendingOffMarketConfirmationGroups": [
-    {
-      "groupId": "GROUP:信義房屋:2823PG",
-      "title": "爆發金雞母",
-      "road": "板橋區中山路二段",
-      "reason": "同屋仍有來源刊登缺乏確認下架時間，不能標示已下架"
-    }
-  ],
+  "pendingOffMarketConfirmationCount": 0,
+  "pendingOffMarketConfirmationGroups": [],
   "offMarketPolicy": "all represented listings must have independently verified removedAt; unknown 591 source absence is not a delisting; include active 5168 veto",
   "newListingWindowDays": 7,
   "newListingTimePolicy": "earliest_known_source_time_from_merged_ids_and_permanent_id_history_no_monitor_discovery",
