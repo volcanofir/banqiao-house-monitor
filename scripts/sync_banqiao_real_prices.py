@@ -1,4 +1,5 @@
 """Sync the Ministry of Interior's current sale release. No Telegram or secrets in Git."""
+import argparse
 import csv
 import datetime as dt
 import hashlib
@@ -22,6 +23,10 @@ AUDIENCE = "banqiao-moi-import-v1"
 INDEX = Path("docs/preview/door-areas-v2.json")
 STATUS = Path("docs/preview/real-price-sync.json")
 RELEASES = Path("docs/preview/real-price-releases.json")
+RECONCILIATION = Path("docs/preview/real-price-reconciliation.json")
+QUARTER_URL = "https://plvr.land.moi.gov.tw//DownloadSeason?fileName=lvr_landcsv.zip&season={}&type=zip"
+FIRST_QUARTER = "101S4"
+EXPORT_FIELDS = ("公布期別","編號","鄉鎮市區","交易標的","土地位置建物門牌","交易年月日","建物型態","移轉層次","總樓層數","建物移轉總面積平方公尺","主建物面積","附屬建物面積","陽台面積","車位移轉總面積平方公尺","車位移轉總面積(平方公尺)","建築完成年月","總價元","單價元平方公尺")
 ROADS = re.compile(r"^(三民路[12]段|中山路2段|光復街|林森街|翠華街|萬安街)")
 FIELDS = (
  "鄉鎮市區","交易標的","土地位置建物門牌","土地移轉總面積平方公尺","都市土地使用分區",
@@ -75,6 +80,8 @@ def normalize_key(s):
 
 
 def parse_archive(data, period):
+    quarterly = bool(re.fullmatch(r"[0-9]{3}S[1-4]",period))
+    if not quarterly and not re.fullmatch(r"[0-9]{8}",period): raise ValueError("invalid archive period")
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         candidates=[n for n in z.namelist() if n.rsplit("/",1)[-1].lower()=="f_lvr_land_a.csv"]
         if len(candidates)!=1: raise ValueError("New Taipei sale CSV missing or ambiguous")
@@ -82,9 +89,10 @@ def parse_archive(data, period):
         if not 0<info.file_size<40_000_000: raise ValueError("invalid CSV size")
         # ZIP dates are only a secondary stale-archive check, not a release label.
         date=dt.date(*info.date_time[:3])
-        expected=dt.datetime.strptime(period,"%Y%m%d").date()
-        if date.year>=2020 and not -14<=(date-expected).days<=14:
-            raise ValueError("ZIP member date inconsistent with announced release")
+        if not quarterly:
+            expected=dt.datetime.strptime(period,"%Y%m%d").date()
+            if date.year>=2020 and not -14<=(date-expected).days<=14:
+                raise ValueError("ZIP member date inconsistent with announced release")
         reader=csv.DictReader(io.StringIO(decode(z.read(info)),newline=""))
         if not reader.fieldnames: raise ValueError("no CSV header")
         reader.fieldnames=[normalize_key(k) for k in reader.fieldnames]
@@ -96,14 +104,16 @@ def parse_archive(data, period):
         for row in reader:
             if normalize_key(row.get("鄉鎮市區"))!="板橋區": continue
             if None in row or any(row.get(k) is None for k in required): raise ValueError("truncated CSV row")
-            item={k:str(row.get(k) or "").strip() for k in FIELDS}
+            item={k:str(row.get(k) or "").strip() for k in FIELDS if k in row}
+            # An absent optional historical field must not clear an existing
+            # value. Both parking spellings are normalized from the source.
             item["公布期別"]=period
             item["鄉鎮市區"]="板橋區"
             # The DB has both official historical parking-area column spellings.
-            park=item["車位移轉總面積平方公尺"] or item["車位移轉總面積(平方公尺)"]
+            park=item.get("車位移轉總面積平方公尺") or item.get("車位移轉總面積(平方公尺)") or ""
             item["車位移轉總面積平方公尺"]=park
             if not item["編號"] or item["編號"] in ids: raise ValueError("missing or duplicate transaction ID")
-            if not re.fullmatch(r"\d{7}",item["交易年月日"]): raise ValueError("invalid sale date")
+            if not re.fullmatch(r"\d{5,7}" if quarterly else r"\d{7}",item["交易年月日"]): raise ValueError("invalid sale date")
             if not re.fullmatch(r"\d+(?:\.\d+)?",item["建物移轉總面積平方公尺"]): raise ValueError("invalid building area")
             ids.add(item["編號"]);rows.append(item)
         if not 10<=len(rows)<=5000: raise ValueError("unexpected Banqiao row count")
@@ -138,7 +148,7 @@ def reference_rows(rows):
         if not ROADS.match(addr) or "號" not in addr or re.search(r"[~～至]",addr) or "建物" not in r["交易標的"]: continue
         total=ping(r["建物移轉總面積平方公尺"])
         if total<=0: continue
-        park=ping(r["車位移轉總面積平方公尺"])
+        park=ping(r.get("車位移轉總面積平方公尺") or r.get("車位移轉總面積(平方公尺)"))
         yield [addr,total,ping(r["主建物面積"]),ping(r["附屬建物面積"]),ping(r["陽台面積"]),r["移轉層次"],r["總樓層數"],park,park>0 or "車位" in r["交易標的"],completion_year(r["建築完成年月"])]
 
 
@@ -154,8 +164,7 @@ def merge_index(existing, rows):
     return out
 
 
-def publish_releases(rows, period):
-    history=json.loads(RELEASES.read_text(encoding="utf-8")) if RELEASES.exists() else {}
+def release_items(rows):
     items=[]
     for r in rows:
         addr=road_address(r["土地位置建物門牌"])
@@ -166,8 +175,7 @@ def publish_releases(rows, period):
             except (ValueError, TypeError): return None
         unit=number("單價元平方公尺")
         items.append({"id":r["編號"],"road":road.group(0),"address":addr,"date":r["交易年月日"],"type":r["建物型態"],"target":r["交易標的"],"floor":r["移轉層次"],"height":r["總樓層數"],"ping":ping(r["建物移轉總面積平方公尺"]),"price":number("總價元"),"unit":unit/0.3025 if unit is not None else None})
-    history[period]=items
-    RELEASES.write_text(json.dumps(history,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")
+    return items
 
 
 def oidc():
@@ -177,24 +185,168 @@ def oidc():
     return json.loads(body)["value"]
 
 
-def main():
-    period=release_period(decode(request(ANNOUNCEMENT,max_bytes=2_000_000)))
-    data=request(ZIP_URL)
-    sha=hashlib.sha256(data).hexdigest()
+def taipei_today():
+    return dt.datetime.now(ZoneInfo("Asia/Taipei")).date()
+
+
+def quarter_for(value):
+    if isinstance(value,str):
+        if re.fullmatch(r"[0-9]{3}S[1-4]",value): return value
+        value=dt.datetime.strptime(value,"%Y%m%d").date()
+    return f"{value.year-1911:03d}S{(value.month-1)//3+1}"
+
+
+def closed_quarters(today):
+    y,q=2012,4
+    result=[]
+    current=quarter_for(today)
+    while (key:=f"{y-1911:03d}S{q}")<current:
+        result.append(key)
+        if q==4: y,q=y+1,1
+        else: q+=1
+    return result
+
+
+def expected_periods(start,today):
+    d=dt.datetime.strptime(start,"%Y%m%d").date()
+    result=[]
+    while d<=today:
+        result.append(d.strftime("%Y%m%d"))
+        if d.day==1: d=d.replace(day=11)
+        elif d.day==11: d=d.replace(day=21)
+        else: d=(d.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
+    return result
+
+
+def plan_quarters(period_counts, checks, today, limit=2, attempts=None):
+    all_quarters=closed_quarters(today)
+    if not all_quarters or limit<=0: return []
+    seen={x["period"]:x["checked_at"] for x in checks if x.get("period") and x.get("checked_at")}
+    attempts=attempts or {}
+    priority=[]
+    newest=all_quarters[-1]
+    last=seen.get(newest)
+    if not last or (today-dt.datetime.fromisoformat(last.replace("Z","+00:00")).date()).days>=7:
+        priority.append(newest)
+    others=sorted((q for q in all_quarters if q not in priority),
+                  key=lambda q:(q in period_counts or any(quarter_for(p)==q for p in period_counts if re.fullmatch(r"[0-9]{8}",p)),bool(seen.get(q) or attempts.get(q)),max(seen.get(q,""),attempts.get(q,"")),q))
+    return (priority+others)[:limit]
+
+
+def batch(data,period):
     rows=parse_archive(data,period)
-    old=json.loads(INDEX.read_text(encoding="utf-8"))
-    new=merge_index(old,rows)
-    response=json.loads(request(INGEST,{"Authorization":"Bearer "+oidc(),"Content-Type":"application/json"},json.dumps({"period":period,"sha":sha,"rows":rows},ensure_ascii=False).encode(),max_bytes=100_000))
-    if response.get("period")!=period or response.get("received")!=len(rows):
-        raise ValueError("database import verification failed")
-    publish_releases(rows,period)
-    if new!=old: INDEX.write_text(json.dumps(new,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
-    previous=json.loads(STATUS.read_text(encoding="utf-8")) if STATUS.exists() else {}
-    info={"source":"內政部地政司 本期發布之不動產買賣實價登錄批次資料","sourceUrl":ZIP_URL,"period":period,"archiveSha256":sha,"received":len(rows),"referenceRows":len(new),"status":"success"}
-    if any(previous.get(k)!=v for k,v in info.items()):
-        info["verifiedAt"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-        STATUS.write_text(json.dumps(info,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Verified",period,"received",len(rows),"inserted",response.get("inserted"),"P reference rows",len(new))
+    sha=hashlib.sha256(data).hexdigest()
+    rows[0]["__export"]=True
+    content=json.dumps({"period":period,"sha":sha,"rows":rows},ensure_ascii=False,separators=(",",":")).encode()
+    response=json.loads(request(INGEST,{"Authorization":"Bearer "+oidc(),"Content-Type":"application/json"},content,max_bytes=12_000_000))
+    if (response.get("period")!=period or response.get("received")!=len(rows) or
+        not isinstance(response.get("checks"),list) or not isinstance(response.get("period_counts"),dict) or
+        not isinstance(response.get("road_rows"),list) or not isinstance(response.get("superseded_road_rows"),list)):
+        raise ValueError("database import verification/export failed")
+    print("Verified",period,"received",len(rows),"inserted",response.get("inserted"),"corrected",response.get("corrected"),"missing retained",response.get("missing"),flush=True)
+    return response,sha
+
+
+def export_rows(data):
+    if not all(isinstance(x,list) and len(x)==len(EXPORT_FIELDS) for x in data):
+        raise ValueError("invalid database export layout")
+    return [dict(zip(EXPORT_FIELDS,x)) for x in data]
+
+
+def write_json(path, value):
+    # Atomic on the runner, with stable compact JSON for existing web assets.
+    tmp=path.with_suffix(path.suffix+".tmp")
+    tmp.write_text(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")
+    tmp.replace(path)
+
+
+def build_public_files(response, old, history):
+    current=export_rows(response["road_rows"])
+    superseded=export_rows(response["superseded_road_rows"])
+    def key(x):
+        y=list(x);y[0]=road_address(str(y[0]))
+        return json.dumps(y,ensure_ascii=False,separators=(",",":"))
+    valid=list(reference_rows(current))
+    current_keys={key(x) for x in valid}
+    retired={key(x) for x in reference_rows(superseded)}-current_keys
+    # Retain non-database reference rows, removing only exact old official
+    # versions whose replacement is committed and no other transaction uses.
+    active=[x for x in old if key(x) not in retired]
+    merged=merge_index(active,current)
+    daily={p:[] for p in response["period_counts"] if re.fullmatch(r"[0-9]{8}",p)}
+    for r in current:
+        if r["公布期別"] in daily: daily[r["公布期別"]].append(r)
+    history={**history,**{p:release_items(rows) for p,rows in daily.items()}}
+    return merged,history
+
+
+def integrity_report(response,today,errors):
+    counts=response["period_counts"]
+    checks={x["period"]:x for x in response["checks"]}
+    quarters=closed_quarters(today)
+    known_quarters={quarter_for(p) for p in counts if re.fullmatch(r"[0-9]{3}S[1-4]|[0-9]{8}",p)}
+    daily=sorted(p for p in counts if re.fullmatch(r"[0-9]{8}",p))
+    # Exact day labels began after the initial quarterly history. A quarterly
+    # archive can recover missing transactions but cannot identify their exact
+    # original 1/11/21 publication date.
+    gaps=[p for p in expected_periods(daily[0],today) if p not in counts] if daily else []
+    return {"checkedAt":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "totalTransactions":sum(counts.values()),"periodCounts":counts,
+            "quarterCount":len(quarters),"quartersWithData":[p for p in quarters if p in known_quarters],
+            "quartersMissing":[p for p in quarters if p not in known_quarters],
+            "quartersVerified":[p for p in quarters if p in checks],
+            "quartersPendingVerification":[p for p in quarters if p not in checks],
+            "dailyPeriodsMissing":gaps,
+            "dailyGapsWithVerifiedQuarter":[p for p in gaps if quarter_for(p) in checks],
+            "dailyGapsAwaitingQuarter":[p for p in gaps if quarter_for(p) not in checks],
+            "retainedMissingByPeriod":{p:x["missing"] for p,x in checks.items() if x["missing"]},
+            "checks":list(checks.values()),"errors":errors,
+            "policy":"Official MOI current releases and closed-quarter archives; original period retained, no automatic deletion, exact day never invented."}
+
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--audit-history",action="store_true")
+    args=ap.parse_args()
+    today=taipei_today()
+    prior=json.loads(RECONCILIATION.read_text(encoding="utf-8")) if RECONCILIATION.exists() else {}
+    prior_status=json.loads(STATUS.read_text(encoding="utf-8")) if STATUS.exists() else {}
+    response=None; daily_status=None; errors={}
+    attempts=prior.get("quarterAttempts",{}).copy()
+    try:
+        period=release_period(decode(request(ANNOUNCEMENT,max_bytes=2_000_000)),now=today)
+        response,sha=batch(request(ZIP_URL),period)
+        daily_status={"source":"內政部地政司 本期發布之不動產買賣實價登錄批次資料","sourceUrl":ZIP_URL,"period":period,
+                      "archiveSha256":sha,"received":response["received"],"status":"success"}
+    except Exception as exc:
+        errors["current"]=str(exc)[:220]
+        print("Current release not verified:",errors["current"],flush=True)
+    if args.audit_history:
+        counts=(response or {}).get("period_counts") or prior.get("periodCounts",{})
+        checks=(response or {}).get("checks") or prior.get("checks",[])
+        for quarter in plan_quarters(counts,checks,today,attempts=attempts):
+            attempts[quarter]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+            try:
+                response,_=batch(request(QUARTER_URL.format(quarter),max_bytes=55_000_000),quarter)
+            except Exception as exc:
+                errors[quarter]=str(exc)[:220]
+                print("Historical archive not verified:",quarter,errors[quarter],flush=True)
+    if response:
+        old=json.loads(INDEX.read_text(encoding="utf-8"))
+        history=json.loads(RELEASES.read_text(encoding="utf-8")) if RELEASES.exists() else {}
+        new,history=build_public_files(response,old,history)
+        write_json(INDEX,new)
+        write_json(RELEASES,history)
+        if daily_status:
+            daily_status["referenceRows"]=len(new)
+            daily_status["verifiedAt"]=(prior_status.get("verifiedAt") or dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")) if all(prior_status.get(k)==v for k,v in daily_status.items()) else dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+            write_json(STATUS,daily_status)
+        report=integrity_report(response,today,errors)
+    else:
+        report={**prior,"lastAttemptAt":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),"errors":errors}
+    report["quarterAttempts"]=attempts
+    write_json(RECONCILIATION,report)
+    if errors: raise SystemExit("One or more official archive checks could not be verified; last verified records retained.")
 
 
 if __name__=="__main__":

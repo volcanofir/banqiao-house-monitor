@@ -3,7 +3,7 @@ import datetime as dt
 import io
 import unittest
 import zipfile
-from scripts.sync_banqiao_real_prices import FIELDS, release_period, parse_archive, merge_index, reference_rows
+from scripts.sync_banqiao_real_prices import FIELDS, release_period, parse_archive, merge_index, reference_rows, plan_quarters, integrity_report, build_public_files, EXPORT_FIELDS
 
 def archive(district="板橋區",duplicate=False):
     buf=io.StringIO(newline="")
@@ -35,4 +35,31 @@ class SyncTest(unittest.TestCase):
         first=merge_index([],rows)
         self.assertEqual(len(first),1)
         self.assertEqual(merge_index(first,rows),first)
+    def test_historical_archive(self):
+        self.assertEqual(len(parse_archive(archive(),"101S4")),12)
+    def test_missing_quarter_priority(self):
+        today=dt.date(2026,12,26)
+        checks=[{"period":"115S3","checked_at":"2026-12-25T00:00:00+00:00"}]
+        self.assertEqual(plan_quarters({"101S4":12,"115S3":12},checks,today),["102S1","102S2"])
+    def test_daily_gap(self):
+        response={"period_counts":{"115S3":12,"20261001":12,"20261021":12},"checks":[]}
+        report=integrity_report(response,dt.date(2026,10,21),{})
+        self.assertEqual(report["dailyPeriodsMissing"],["20261011"])
+        self.assertIn("20261011",report["dailyGapsAwaitingQuarter"])
+    def test_rebuild_corrected_reference(self):
+        rows=parse_archive(archive(),"20261211")
+        row=rows[0]
+        old=list(reference_rows([row]))
+        corrected={**row,"主建物面積":"81"}
+        def export(r): return [r.get(k,"") for k in EXPORT_FIELDS]
+        response={"road_rows":[export(corrected)],"superseded_road_rows":[export(row)],"period_counts":{"20261211":1}}
+        legacy=[*old[0]];legacy[0]="萬安街123號"
+        index,history=build_public_files(response,old+[legacy],{})
+        self.assertNotIn(old[0],index)
+        self.assertIn(legacy,index)
+        self.assertIn(list(reference_rows([corrected]))[0],index)
+        self.assertEqual(len(history["20261211"]),1)
+        response["road_rows"].append(export(row))
+        index,_=build_public_files(response,old,{})
+        self.assertIn(old[0],index)
 if __name__=="__main__": unittest.main()
