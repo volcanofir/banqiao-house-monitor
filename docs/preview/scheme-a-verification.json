@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2026-12-27T11:34:48+00:00",
+  "verifiedAt": "2026-12-27T11:49:15+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-27T11:34:02+00:00",
+  "sourceDataUpdatedAt": "2026-12-27T11:48:28+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-27T11:34:35+00:00",
+    "generatedAt": "2026-12-27T11:48:58+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-27T11:30:25+00:00",
+    "sourceRunCheckedAt": "2026-12-27T11:45:26+00:00",
     "activeSinyiCount": 70,
     "matchedOfficialCount": 70,
     "appliedCount": 70,
@@ -97,10 +97,10 @@
   },
   "housepriceIntegrated": true,
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-27T09:01:24+00:00",
+    "updatedAt": "2026-12-27T11:46:14+00:00",
     "status": "ok",
-    "totalCount": 54,
-    "uniqueListingCount": 54,
+    "totalCount": 53,
+    "uniqueListingCount": 53,
     "roadCounts": [
       {
         "road": "中山路二段",
@@ -114,7 +114,7 @@
       },
       {
         "road": "三民路二段",
-        "count": 18,
+        "count": 17,
         "pages": 2
       },
       {
@@ -141,15 +141,17 @@
     "changes": {
       "newIds": [],
       "newCount": 0,
-      "removedIds": [],
-      "removedCount": 0,
+      "removedIds": [
+        "39863222"
+      ],
+      "removedCount": 1,
       "priceChanges": [],
       "priceChangeCount": 0
     },
     "complete": true,
     "detailSummary": {
-      "requestedCount": 54,
-      "completeCount": 54,
+      "requestedCount": 53,
+      "completeCount": 53,
       "failedCount": 0,
       "allComplete": true
     },
@@ -163,12 +165,12 @@
     }
   },
   "housepriceGrouping": {
-    "inputCount": 54,
-    "regroupedCount": 43,
+    "inputCount": 53,
+    "regroupedCount": 42,
     "mergedClusterCount": 8,
     "absorbedCount": 11,
     "attachedToExistingGroupCount": 37,
-    "standaloneGroupCount": 6,
+    "standaloneGroupCount": 5,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 11
@@ -176,28 +178,28 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 41,
+    "examinedCompanyMatchCount": 40,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-27T11:34:48+00:00",
-    "propertyGroupCount": 169,
+    "auditedAt": "2026-12-27T11:49:14+00:00",
+    "propertyGroupCount": 168,
     "companyListingCount": 72,
-    "companyMatchCount": 41,
+    "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
     "weakIdentityAlreadyMergedPairCount": 1773
   },
-  "snapshotCapturedAt": "2026-12-27T11:34:18+00:00",
-  "companySnapshotCapturedAt": "2026-12-27T11:34:18+00:00",
-  "companyGapGeneratedAt": "2026-12-27T11:34:43+00:00",
+  "snapshotCapturedAt": "2026-12-27T11:48:46+00:00",
+  "companySnapshotCapturedAt": "2026-12-27T11:48:46+00:00",
+  "companyGapGeneratedAt": "2026-12-27T11:49:08+00:00",
   "browserListingCount": 72,
   "companyListingCount": 72,
-  "propertyGroupCount": 169,
-  "rawListingCount": 939,
-  "comparisonCount": 169,
+  "propertyGroupCount": 168,
+  "rawListingCount": 938,
+  "comparisonCount": 168,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -261,7 +263,7 @@
     }
   },
   "counts": {
-    "company_match": 41,
+    "company_match": 40,
     "review": 2,
     "missing": 126,
     "unavailable": 0
@@ -342,11 +344,11 @@
     "removed": [],
     "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
   },
-  "candidateCount": 166,
-  "candidatesWithFloor": 166,
+  "candidateCount": 165,
+  "candidatesWithFloor": 165,
   "candidatesWithYcCaseId": 13,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-27T11:34:34+00:00",
+    "generatedAt": "2026-12-27T11:48:58+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
