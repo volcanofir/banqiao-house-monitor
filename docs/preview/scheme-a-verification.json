@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-29T12:09:48+00:00",
+  "verifiedAt": "2026-12-29T12:17:42+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,7 +8,7 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-29T12:09:34+00:00",
+    "generatedAt": "2026-12-29T12:17:31+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
@@ -87,8 +87,8 @@
     "regroupedCount": 132,
     "mergedClusterCount": 48,
     "absorbedCount": 97,
-    "attachedToExistingGroupCount": 104,
-    "standaloneGroupCount": 28,
+    "attachedToExistingGroupCount": 106,
+    "standaloneGroupCount": 26,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -189,21 +189,21 @@
     "rule": "independent scoring must confirm the same strong top candidate without a strong near-tie; otherwise review, never choose an alternative"
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-29T12:09:48+00:00",
+    "auditedAt": "2026-12-29T12:17:42+00:00",
     "propertyGroupCount": 171,
     "companyListingCount": 72,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1746
+    "weakIdentityAlreadyMergedPairCount": 1731
   },
   "snapshotCapturedAt": "2026-12-29T12:09:06+00:00",
   "companySnapshotCapturedAt": "2026-12-29T12:09:06+00:00",
-  "companyGapGeneratedAt": "2026-12-29T12:09:43+00:00",
+  "companyGapGeneratedAt": "2026-12-29T12:17:38+00:00",
   "browserListingCount": 72,
   "companyListingCount": 72,
   "propertyGroupCount": 171,
-  "rawListingCount": 929,
+  "rawListingCount": 942,
   "comparisonCount": 171,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -273,31 +273,31 @@
     "missing": 129,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 106,
+  "crossPlatformMergedGroupCount": 108,
   "crossSourceReviewCount": 6,
   "preview591Regroup": {
     "original591TopLevel": 100,
-    "regrouped591TopLevel": 90,
-    "regrouped591ClusterCount": 9,
-    "regrouped591AbsorbedCount": 10,
+    "regrouped591TopLevel": 93,
+    "regrouped591ClusterCount": 7,
+    "regrouped591AbsorbedCount": 7,
     "clusterFloorConflictBlocked": 0
   },
   "preview591Warelist": {
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-29T07:27:23+00:00",
-    "totalCount": 199,
-    "uniqueListingCount": 199,
+    "updatedAt": "2026-12-29T12:16:52+00:00",
+    "totalCount": 201,
+    "uniqueListingCount": 201,
     "groupCount": 100,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 102
+        "count": 105
       },
       {
         "road": "三民路二段",
-        "count": 63
+        "count": 61
       },
       {
         "road": "光復街",
@@ -305,7 +305,7 @@
       },
       {
         "road": "萬安街",
-        "count": 10
+        "count": 9
       },
       {
         "road": "林森街",
@@ -313,25 +313,25 @@
       },
       {
         "road": "三民路一段",
-        "count": 17
+        "count": 18
       },
       {
         "road": "翠華街",
-        "count": 4
+        "count": 5
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 189,
-      "layout": 199,
-      "community": 119,
-      "houseAge": 199,
-      "parkingFlag": 199,
+      "floor": 191,
+      "layout": 201,
+      "community": 118,
+      "houseAge": 201,
+      "parkingFlag": 201,
       "unverifiedFloor": 10,
-      "total": 199
+      "total": 201
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 183,
-    "historyNotPresentUnconfirmed": 643,
+    "historyMatchedIdCount": 179,
+    "historyNotPresentUnconfirmed": 647,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
