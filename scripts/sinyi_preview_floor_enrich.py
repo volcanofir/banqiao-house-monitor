@@ -47,9 +47,16 @@ def overlay_verified_sinyi(state, snapshot, previous=None, now=None):
     if run.get("status") == "ok" and checked and checked >= observed_at:
         return result
     rows = snapshot["listings"]
+    public = snapshot.get("captureMode") == "official_public_next_data"
+    def verified_row(x):
+        if public:
+            return (x.get("sinyiSourceMode") == "official_public_next_data"
+                    and _stamp(x.get("sinyiSourceVerifiedAt")) == observed_at
+                    and x.get("floorSourceMode") == "sinyi_official_public_ssr")
+        return (x.get("sinyiApiSource") == "filterObject.php"
+                and _stamp(x.get("sinyiApiVerifiedAt")) == observed_at)
     if any(str(x.get("id")) != source + ":" + str(x.get("houseId") or "")
-           or not x.get("houseId") or x.get("sinyiApiSource") != "filterObject.php"
-           or _stamp(x.get("sinyiApiVerifiedAt")) != observed_at
+           or not x.get("houseId") or not verified_row(x)
            or x.get("sinyiIsOff") is not False for x in rows):
         print("Sinyi independent overlay skipped: invalid API identity/status")
         return result
@@ -106,7 +113,7 @@ def overlay_verified_sinyi(state, snapshot, previous=None, now=None):
     result["listings"] = [x for x in result.get("listings", []) if x.get("source") != source] + current
     result.setdefault("runs", {})[source] = {
         **run, "status": "ok", "checkedAt": stamp, "totalCount": len(rows),
-        "mode": "official_filterObject_api_browser_auth", "newCount": 0, "removedCount": 0,
+        "mode": "official_public_next_data" if public else "official_filterObject_api_browser_auth", "newCount": 0, "removedCount": 0,
         "message": "信義獨立七路段驗證資料已匯入 Preview；未觀察不等於下架。",
     }
     result.setdefault("previewSources", {})[source] = {
@@ -145,7 +152,11 @@ def main():
             continue
 
         hid = str(item.get("houseId"))
-        if item.get("sinyiApiSource") != "filterObject.php" or not item.get("sinyiApiVerifiedAt"):
+        public_row = (item.get("sinyiSourceMode") == "official_public_next_data"
+                      and item.get("sinyiSourceVerifiedAt")
+                      and item.get("floorSourceMode") == "sinyi_official_public_ssr")
+        api_row = item.get("sinyiApiSource") == "filterObject.php" and item.get("sinyiApiVerifiedAt")
+        if not (public_row or api_row):
             missing_api_verified.append(hid)
 
         # New canonical rows already contain structured fields from filterObject.
@@ -155,7 +166,7 @@ def main():
             item["structuredFloor"] = str(fl)
         if tf not in (None, ""):
             item["structuredTotalFloor"] = str(tf)
-        item["floorSourceMode"] = "sinyi_official_filterObject_api"
+        item["floorSourceMode"] = "sinyi_official_public_ssr" if public_row else "sinyi_official_filterObject_api"
 
         if item.get("floor"):
             with_floor_value += 1
@@ -169,7 +180,7 @@ def main():
         applied == len(active_ids)
         and not missing_api_verified
         and all(
-            x.get("floorSourceMode") == "sinyi_official_filterObject_api"
+            x.get("floorSourceMode") in ("sinyi_official_filterObject_api", "sinyi_official_public_ssr")
             for x in enriched.get("listings", [])
             if x.get("active", True) and x.get("source") == "信義房屋" and x.get("houseId")
         )
@@ -178,7 +189,7 @@ def main():
     stats = {
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "previewOnly": True,
-        "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
+        "source": "Sinyi official public search Next.js listing state" if run.get("mode") == "official_public_next_data" else "Sinyi official filterObject.php API via runtime browser-issued auth",
         "sourceRunMode": run.get("mode"),
         "sourceRunStatus": run.get("status"),
         "sourceRunCheckedAt": run.get("checkedAt"),

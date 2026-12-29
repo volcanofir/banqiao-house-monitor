@@ -88,7 +88,7 @@ def _trusted_floor_tokens(x):
     mode = x.get("floorSourceMode")
     if source == "591":
         return source_floor_tokens(x)
-    if source == "信義房屋" and mode == "sinyi_official_filterObject_api":
+    if source == "信義房屋" and mode in ("sinyi_official_filterObject_api", "sinyi_official_public_ssr"):
         return title_floor_tokens(x.get("floor") or x.get("structuredFloor"))
     if source == "5168" and mode == "5168-app-detail":
         return title_floor_tokens(x.get("structuredFloor") or x.get("floor"))

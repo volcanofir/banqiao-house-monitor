@@ -21,6 +21,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/preview-source-refresh.yml"
+      - "scripts/sinyi_public_ssr_preview.py"
 
 permissions:
   contents: write
@@ -51,6 +52,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_preview_source_retry_gate.py -v
           python -m unittest discover -s tests -p test_sinyi_independent_preview.py -v
+          python -m unittest discover -s tests -p test_sinyi_public_ssr_preview.py -v
           python -m unittest discover -s tests -p test_sinyi_preview_overlay.py -v
           python -m py_compile scripts/refresh_sinyi_preview_source.py scripts/preview_source_retry_gate.py
 

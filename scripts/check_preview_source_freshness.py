@@ -49,6 +49,20 @@ def sinyi_snapshot_error(payload):
         return "Sinyi seven-road coverage/counts mismatch"
     expected = {r["road"]: r["count"] for r in roads}
     observed = {road: 0 for road in SINYI_ROADS}
+    is_public = payload.get("captureMode") == "official_public_next_data"
+    if is_public:
+        coverage = payload.get("publicSearchCoverage")
+        if (not isinstance(coverage, list) or len(coverage) != 7
+                or any(not isinstance(r, dict) for r in coverage)
+                or {r.get("road") for r in coverage} != SINYI_ROADS):
+            return "Sinyi public search coverage missing"
+        for r in coverage:
+            total, matched, pages = r.get("sourceTotal"), r.get("matchedCount"), r.get("pages")
+            if (r.get("allHttp200") is not True or type(total) is not int or total < 0
+                    or type(matched) is not int or not 0 <= matched <= total
+                    or r.get("observedSearchIds") != total or matched != expected[r["road"]]
+                    or type(pages) is not int or pages != max(1, (total + 17) // 18)):
+                return "Sinyi public search pagination/count mismatch"
     ids = set()
     for row in rows:
         if not isinstance(row, dict):
@@ -57,7 +71,13 @@ def sinyi_snapshot_error(payload):
         if (row.get("source") != "信義房屋" or
                 not isinstance(rid, str) or not rid.startswith("信義房屋:") or
                 rid == "信義房屋:" or rid in ids or road not in SINYI_ROADS or
-                not row.get("sinyiApiVerifiedAt")):
+                (not is_public and not row.get("sinyiApiVerifiedAt")) or
+                (is_public and (row.get("sinyiSourceMode") != "official_public_next_data"
+                                or row.get("sinyiSourceVerifiedAt") != payload["updatedAt"]
+                                or row.get("floorSourceMode") != "sinyi_official_public_ssr"
+                                or row.get("sinyiIsOff") is not False
+                                or row.get("sinyiApiVerifiedAt") is not None
+                                or row.get("sinyiApiSource") is not None))):
             return "Duplicate, unverified, or out-of-scope Sinyi listing"
         ids.add(rid)
         observed[road] += 1
