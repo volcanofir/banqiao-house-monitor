@@ -1,23 +1,23 @@
 {
-  "verifiedAt": "2026-12-29T10:53:17+00:00",
+  "verifiedAt": "2026-12-29T11:09:24+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-29T10:52:40+00:00",
+  "sourceDataUpdatedAt": "2026-12-29T11:08:36+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-29T10:53:08+00:00",
+    "generatedAt": "2026-12-29T11:09:07+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
-    "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-29T07:01:13+00:00",
-    "activeSinyiCount": 71,
-    "matchedOfficialCount": 71,
-    "appliedCount": 71,
-    "withStructuredFloorValueCount": 69,
+    "sourceRunStatus": "error",
+    "sourceRunCheckedAt": "2026-12-29T11:00:30+00:00",
+    "activeSinyiCount": 70,
+    "matchedOfficialCount": 70,
+    "appliedCount": 70,
+    "withStructuredFloorValueCount": 68,
     "withoutStructuredFloorValueCount": 2,
     "withoutStructuredFloorValueIds": [
       "18830N",
@@ -234,21 +234,21 @@
     "rule": "independent scoring must confirm the same strong top candidate without a strong near-tie; otherwise review, never choose an alternative"
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-29T10:53:17+00:00",
+    "auditedAt": "2026-12-29T11:09:24+00:00",
     "propertyGroupCount": 171,
     "companyListingCount": 72,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1747
+    "weakIdentityAlreadyMergedPairCount": 1746
   },
-  "snapshotCapturedAt": "2026-12-29T10:52:56+00:00",
-  "companySnapshotCapturedAt": "2026-12-29T10:52:56+00:00",
-  "companyGapGeneratedAt": "2026-12-29T10:53:13+00:00",
+  "snapshotCapturedAt": "2026-12-29T11:08:53+00:00",
+  "companySnapshotCapturedAt": "2026-12-29T11:08:53+00:00",
+  "companyGapGeneratedAt": "2026-12-29T11:09:17+00:00",
   "browserListingCount": 72,
   "companyListingCount": 72,
   "propertyGroupCount": 171,
-  "rawListingCount": 931,
+  "rawListingCount": 930,
   "comparisonCount": 171,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -318,7 +318,7 @@
     "missing": 129,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 107,
+  "crossPlatformMergedGroupCount": 106,
   "crossSourceReviewCount": 6,
   "preview591Regroup": {
     "original591TopLevel": 100,
@@ -398,7 +398,7 @@
   "candidatesWithFloor": 168,
   "candidatesWithYcCaseId": 2,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-29T10:53:07+00:00",
+    "generatedAt": "2026-12-29T11:09:06+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
