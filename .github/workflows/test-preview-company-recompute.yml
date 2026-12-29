@@ -1,0 +1,23 @@
+name: Test Preview company recompute guard
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/audit_scheme_a_ambiguity*.py
+      - scripts/compare_yungching_preview_v*.py
+      - scripts/write_scheme_a_verification.py
+      - tests/test_preview_company_recompute_guard.py
+      - .github/workflows/test-preview-company-recompute.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python -m unittest discover -s tests -p test_preview_company_recompute_guard.py -v

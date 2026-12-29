@@ -183,6 +183,21 @@ def weak_identity_pair(a, b):
     return None
 
 
+def rank_company_candidates(group, road_candidates):
+    ranked = []
+    for yc in road_candidates:
+        best = None
+        for member in group.get("sourceListings") or []:
+            sc, info = score_pair(member, yc)
+            pri = 1 if member.get("source") == "信義房屋" else 0
+            cand = (sc, pri, info, member)
+            if best is None or (cand[0], cand[1]) > (best[0], best[1]): best = cand
+        if best:
+            ranked.append((best[0], best[1], yc, best[2], best[3]))
+    ranked.sort(key=lambda z:(z[0], z[1]), reverse=True)
+    return ranked
+
+
 def main():
     gap = json.loads(GAP.read_text(encoding="utf-8"))
     groups = gap.get("propertyGroups") or []
@@ -197,17 +212,7 @@ def main():
         cmp = comparisons.get(group.get("groupId")) or {}
         if cmp.get("status") != "company_match":
             continue
-        ranked = []
-        for yc in company_by_road.get(group.get("road"), []):
-            best = None
-            for member in group.get("sourceListings") or []:
-                sc, info = score_pair(member, yc)
-                pri = 1 if member.get("source") == "信義房屋" else 0
-                cand = (sc, pri, info, member)
-                if best is None or (cand[0], cand[1]) > (best[0], best[1]): best = cand
-            if best:
-                ranked.append((best[0], best[1], yc, best[2], best[3]))
-        ranked.sort(key=lambda z:(z[0], z[1]), reverse=True)
+        ranked = rank_company_candidates(group, company_by_road.get(group.get("road"), []))
         strong = [r for r in ranked if is_strong(r[0], r[3])]
         chosen_id = str((cmp.get("companyCandidate") or {}).get("id") or "")
         if ranked and str(ranked[0][2].get("id") or "") != chosen_id:

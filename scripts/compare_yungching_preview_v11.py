@@ -13,6 +13,7 @@ from pathlib import Path
 
 import compare_yungching_preview_v4 as v4
 import compare_yungching_preview_v8 as v8
+from audit_scheme_a_ambiguity_v2 import apply_company_recompute_guard
 
 ORIGINAL_BUILD_GROUPS = v4.build_groups
 ENRICHED = Path("docs/preview/scheme-a-external-enriched.json")
@@ -363,6 +364,10 @@ def main():
     payload=json.loads(path.read_text(encoding="utf-8"))
     source_state=json.loads(ENRICHED.read_text(encoding="utf-8"))
 
+    # Preview-only: retain uncertain candidates for review; the independent
+    # saved-output audit runs afterwards without relaxing its assertions.
+    apply_company_recompute_guard(payload)
+
     # "New property" is property-level, not platform-level. A later repost on
     # 591/Sinyi/Rakuya/5168 must not reset the earlier known source date.
     # Only exact advertisement IDs of already-matched house groups may draw
@@ -401,6 +406,7 @@ def main():
         "rakuyaGrouping":payload.get("rakuyaGrouping"),
         "housepriceGrouping":payload.get("housepriceGrouping"),
         "counts":payload.get("counts"),
+        "companyRecomputeGuard":payload.get("companyRecomputeGuard"),
     },ensure_ascii=False))
 
 

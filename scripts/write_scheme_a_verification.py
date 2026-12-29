@@ -30,6 +30,7 @@ def main():
         'housepriceSnapshot': p.get('housepriceSnapshot'),
         'housepriceGrouping': p.get('housepriceGrouping'),
         'companyNearTieGuard': near,
+        'companyRecomputeGuard': p.get('companyRecomputeGuard'),
         'ambiguityAudit': {
             'auditedAt': aa.get('auditedAt'),
             'propertyGroupCount': aa.get('propertyGroupCount'),
@@ -81,6 +82,11 @@ def main():
     assert sf.get('complete') is True, sf
     assert sf.get('activeSinyiCount') == sf.get('matchedOfficialCount') == sf.get('appliedCount'), sf
     assert int(near.get('remainingAutoNearTieCount') or 0) == 0, near
+    recompute = manifest.get('companyRecomputeGuard') or {}
+    assert recompute.get('enabled') is True, recompute
+    flagged = [r for r in comparisons if r.get('companyRecomputeGuardReview') is True]
+    assert all(r.get('status') == 'review' for r in flagged), flagged
+    assert len(flagged) == recompute.get('downgradedCount'), recompute
     assert int(aa.get('companyNearTieStrongCount') or 0) == 0, aa
     assert int(aa.get('chosenCandidateRecomputeMismatchCount') or 0) == 0, aa
     assert manifest['snapshotCapturedAt'] == manifest['companySnapshotCapturedAt'], manifest

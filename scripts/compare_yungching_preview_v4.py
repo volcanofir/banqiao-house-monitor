@@ -95,16 +95,24 @@ def _trusted_floor_tokens(x):
     return set()
 
 
+def verified_listing_floor_tokens(x):
+    """Collect only source-verified floors across a compact listing and its members."""
+    if not x:
+        return set()
+    verified = _trusted_floor_tokens(x)
+    for member in x.get("mergedListings") or []:
+        child = dict(member)
+        child.setdefault("source", x.get("source"))
+        verified |= _trusted_floor_tokens(child)
+    return verified
+
+
 def listing_floor_tokens(x):
     floors = set()
     if not x:
         return floors
     # Never allow an advertising headline to override a structured floor.
-    verified = _trusted_floor_tokens(x)
-    for member in (x.get("mergedListings") or []):
-        child = dict(member)
-        child.setdefault("source", x.get("source"))
-        verified |= _trusted_floor_tokens(child)
+    verified = verified_listing_floor_tokens(x)
     if verified:
         return verified
     floors |= title_floor_tokens(x.get("title"))

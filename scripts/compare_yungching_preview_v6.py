@@ -211,8 +211,8 @@ def structured_listing_floors(x, company=False):
     The official list DOM can concatenate area and floor text (for example
     `主32.333/3樓`). Scanning the entire company text can therefore invent a fake
     33rd floor. Once a structured `floor` field exists, do not union text-inferred
-    company floors back into it. External 591/Sinyi matching keeps the legacy title
-    inference because those feeds do not have the same structured field guarantee.
+    company floors back into it. Verified 591, Sinyi and 5168 source floors
+    likewise take precedence over promotional titles and inferred address text.
     """
     if not x:
         return set()
@@ -220,6 +220,11 @@ def structured_listing_floors(x, company=False):
     raw = x.get("floor")
     if company and raw not in (None, ""):
         return floors_from_structured_value(raw)
+
+    if not company:
+        verified = v5.v4.verified_listing_floor_tokens(x)
+        if verified:
+            return verified
 
     floors = set(ORIGINAL_LISTING_FLOORS(x, company=company))
     if raw not in (None, ""):

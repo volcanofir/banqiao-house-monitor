@@ -42,9 +42,12 @@ def compact_listing_with_structured_floor(x):
 
 
 def safe_listing_floor_tokens_with_structured(x):
-    floors = set(ORIGINAL_SAFE_LISTING_FLOORS(x))
     if not x:
-        return floors
+        return set()
+    verified = v4.verified_listing_floor_tokens(x)
+    if verified:
+        return verified
+    floors = set(ORIGINAL_SAFE_LISTING_FLOORS(x))
     raw = x.get("floor")
     if raw not in (None, ""):
         floors |= v7.safe_floor_numbers(raw)
