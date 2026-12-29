@@ -1,0 +1,22 @@
+name: Test Preview source pagination recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch_rakuya_seven_roads_preview.py
+      - scripts/monitor_591_web_fallback.py
+      - tests/test_preview_source_pagination_recovery.py
+      - .github/workflows/test-preview-source-pagination.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python -m unittest discover -s tests -p test_preview_source_pagination_recovery.py -v

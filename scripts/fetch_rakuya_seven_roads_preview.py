@@ -244,21 +244,78 @@ def enrich_source_publish_dates(current_by_id, prev_rows, checked_at):
 def search_url(road, page):
     return (
         f"{BASE}?zipcode=220&search=route&landmark={quote(road)}"
-        f"&sort=11&page={int(page)}"
+        f"&page={int(page)}"
     )
 
 
-def parse_sell_search(soup):
+def parse_script_object(soup, name):
+    """Read only the exact named public SSR object, never a similarly named key."""
+    pattern = re.compile(r"window\." + re.escape(name) + r"\s*=\s*")
     for script in soup.find_all("script"):
         body = script.string or script.get_text() or ""
-        if "window.sellSearch" not in body:
-            continue
-        m = re.search(r"window\.sellSearch\s*=\s*(\{.*?\});", body, re.S)
-        if not m:
-            continue
-        return json.loads(m.group(1))
-    raise RuntimeError("window.sellSearch metadata missing")
+        match = pattern.search(body)
+        if match:
+            value, _ = json.JSONDecoder().raw_decode(body[match.end():])
+            if not isinstance(value, dict):
+                raise RuntimeError(f"window.{name} is not an object")
+            return value
+    return None
 
+
+def strict_count(value, label):
+    if isinstance(value, bool) or not (
+        isinstance(value, int) or isinstance(value, str) and value.isdecimal()
+    ):
+        raise RuntimeError(f"Rakuya missing or invalid {label}: {value!r}")
+    value = int(value)
+    if value < 0:
+        raise RuntimeError(f"Rakuya negative {label}: {value}")
+    return value
+
+
+def parse_sell_search(soup):
+    meta = parse_script_object(soup, "sellSearch")
+    if meta is None:
+        raise RuntimeError("window.sellSearch metadata missing")
+    new = parse_script_object(soup, "sellSearchListData")
+    if new is not None:
+        initial = new.get("initialList")
+        if not isinstance(initial, dict) or not isinstance(initial.get("items"), list):
+            raise RuntimeError("Rakuya initialList/items missing")
+        pagination = initial.get("pagination")
+        if not isinstance(pagination, dict):
+            raise RuntimeError("Rakuya initialList.pagination missing")
+        if strict_count(meta.get("count"), "sellSearch.count") != strict_count(pagination.get("total"), "total"):
+            raise RuntimeError("Rakuya search count disagrees with initialList pagination")
+        ids = [str(row.get("ehid") or "") if isinstance(row, dict) else "" for row in initial["items"]]
+        if not all(ids) or len(ids) != len(set(ids)):
+            raise RuntimeError("Rakuya initialList has missing or duplicate listing IDs")
+        return {**meta, "pagination": pagination, "structuredIds": ids, "structuredRows": dict(zip(ids, initial["items"]))}
+    if not isinstance(meta.get("pagination"), dict):
+        raise RuntimeError("Rakuya pagination missing; not zero inventory")
+    return meta
+
+
+def validate_page_metadata(meta, road, page):
+    condition = meta.get("condition")
+    if isinstance(condition, dict):
+        if condition.get("search") not in (None, "", "route") or condition.get("landmark") not in (None, "", road):
+            raise RuntimeError(f"{road}: response applied a different search")
+        zipcodes = condition.get("zipcode")
+        if zipcodes is not None and "220" not in [str(z) for z in (zipcodes if isinstance(zipcodes, list) else [zipcodes])]:
+            raise RuntimeError(f"{road}: response is outside Banqiao")
+    p = meta["pagination"]
+    total = strict_count(p.get("total"), "total")
+    count = strict_count(p.get("pageCount"), "pageCount")
+    size = strict_count(p.get("pageSize"), "pageSize")
+    current = strict_count(p.get("currentPage"), "currentPage")
+    if current != page and not (total == 0 and count == 0 and page == 1 and current == 0):
+        raise RuntimeError(f"{road}: requested page {page}, got {current}")
+    if total and (not size or count != math.ceil(total / size)):
+        raise RuntimeError(f"{road}: inconsistent pagination {p}")
+    if not total and count not in (0, 1):
+        raise RuntimeError(f"{road}: inconsistent empty pagination {p}")
+    return total, count, size
 
 def parse_item_list(soup):
     for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
@@ -391,6 +448,30 @@ def parse_product(entry, soup, road):
     }
 
 
+def apply_structured_fields(row, item):
+    """New public SSR cards no longer expose the full floor/area in anchor text."""
+    if not item:
+        return row
+    # The caller has cross-checked page IDs against JSON-LD. Check numeric
+    # identity too before enriching; never overwrite a conflicting base row.
+    for source, target in (("price", "price"), ("totalsize", "areaBuilding")):
+        value = item.get(source)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and row.get(target) is not None:
+            if abs(float(value) - float(row[target])) > 0.01:
+                raise RuntimeError(f"Rakuya structured {source} conflicts with JSON-LD")
+    for source, target in (("floor", "floor"), ("hage", "age"), ("layout", "layout")):
+        value = item.get(source)
+        if isinstance(value, str) and value.strip():
+            row[target] = value.strip()
+    for source, target in (("mainsize", "mainArea"), ("unitPrice", "unitPrice")):
+        value = item.get(source)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0:
+            row[target] = value
+    if isinstance(item.get("isNew"), bool):
+        row["sourceNewLabel"] = item["isNew"]
+    return row
+
+
 def fetch_road(road):
     session = requests.Session()
     first_url = search_url(road, 1)
@@ -398,18 +479,16 @@ def fetch_road(road):
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
     meta = parse_sell_search(soup)
-    pagination = meta.get("pagination") or {}
-    total = int(pagination.get("total") or 0)
-    page_count = int(pagination.get("pageCount") or 0)
-    page_size = int(pagination.get("pageSize") or 0)
-
-    if total < 0 or page_count < 0:
-        raise RuntimeError(f"{road}: invalid pagination {pagination}")
-    expected_pages = math.ceil(total / page_size) if total and page_size else page_count
-    if expected_pages and page_count != expected_pages:
-        raise RuntimeError(
-            f"{road}: pageCount mismatch source={page_count} calculated={expected_pages}"
-        )
+    total, page_count, page_size = validate_page_metadata(meta, road, 1)
+    # Even explicit zero must have a verified empty listing payload.
+    if total == 0:
+        if "structuredIds" in meta:
+            if meta["structuredIds"]:
+                raise RuntimeError(f"{road}: zero count with listing rows")
+        elif parse_item_list(soup):
+            raise RuntimeError(f"{road}: zero count with listing rows")
+        return {"road": road, "sourceTotal": 0, "pageCount": page_count,
+                "pageSize": page_size, "pages": [], "listings": []}
 
     pages = []
     rows = []
@@ -417,27 +496,31 @@ def fetch_road(road):
 
     for page in range(1, page_count + 1):
         if page == 1:
-            page_soup = soup
-            page_url = r.url
+            page_soup, page_meta, page_url = soup, meta, r.url
         else:
             page_url = search_url(road, page)
             rr = session.get(page_url, headers=HEADERS, timeout=30)
             rr.raise_for_status()
             page_soup = BeautifulSoup(rr.text, "html.parser")
             page_meta = parse_sell_search(page_soup)
-            p = page_meta.get("pagination") or {}
-            if int(p.get("currentPage") or 0) != page:
-                raise RuntimeError(f"{road}: requested page {page}, got pagination {p}")
-            if int(p.get("total") or -1) != total:
-                raise RuntimeError(f"{road}: total changed during crawl {total} -> {p.get('total')}")
-
+        page_total, page_pages, page_per = validate_page_metadata(page_meta, road, page)
+        if (page_total, page_pages, page_per) != (total, page_count, page_size):
+            raise RuntimeError(f"{road}: pagination changed during crawl")
         entries = parse_item_list(page_soup)
+        expected = min(page_size, total - (page - 1) * page_size)
+        if len(entries) != expected:
+            raise RuntimeError(f"{road}: page {page} expected {expected} items, got {len(entries)}")
+        if "structuredIds" in page_meta:
+            ld_ids = [listing_id(clean_url((entry.get("item") or {}).get("url"))) for entry in entries]
+            if len(ld_ids) != len(set(ld_ids)) or set(ld_ids) != set(page_meta["structuredIds"]):
+                raise RuntimeError(f"{road}: page {page} SSR and JSON-LD listing IDs disagree")
         parsed = 0
         for entry in entries:
             row = parse_product(entry, page_soup, road)
             if not row:
                 continue
             hid = row["listingId"]
+            apply_structured_fields(row, (page_meta.get("structuredRows") or {}).get(hid))
             if hid in seen:
                 continue
             seen.add(hid)
@@ -512,6 +595,9 @@ def main():
                 current_by_id[hid]["roads"] = [road]
             elif road not in current_by_id[hid]["roads"]:
                 current_by_id[hid]["roads"].append(road)
+
+    if prev_rows and not current_by_id:
+        raise RuntimeError("Rakuya all monitored roads empty; preserve previous verified snapshot")
 
     source_publish_summary = enrich_source_publish_dates(current_by_id, prev_rows, checked_at)
 

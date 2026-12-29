@@ -17,6 +17,11 @@ WEB_ENTRY = "https://sale.591.com.tw/?regionid=3&section=26&firstRow=0&shType=li
 PAGE_SIZE = 30
 MAX_PAGES = 400
 MAX_SOURCE_ROWS = PAGE_SIZE * MAX_PAGES
+MAX_DRIFT_RESTARTS = 1
+
+
+class SourceTotalChanged(RuntimeError):
+    pass
 
 
 def normalize_web_sale_item(item):
@@ -90,6 +95,104 @@ def filter_monitored_roads(items):
     return core.dedupe_by_id(rows)
 
 
+async def scan_web_sale_pages(context, logs):
+    total = None
+    raw_count = 0
+    collected = []
+    seen_ids = set()
+    for page_no in range(MAX_PAGES):
+        # Match the real HTTP 200 request captured in a desktop
+        # Chrome session. The API uses "section", not "sectionid".
+        params = {
+            "timestamp": str(int(time.time() * 1000)),
+            "type": "2",
+            "category": "1",
+            "regionid": "3",
+            "section": "26",
+            "firstRow": str(page_no * PAGE_SIZE),
+            "shType": "list",
+        }
+        url = WEB_API + "?" + urlencode(params)
+        response = await context.request.get(
+            url,
+            headers={
+                "Accept": "application/json, text/plain, */*",
+                "Referer": "https://sale.591.com.tw/",
+                "Origin": "https://sale.591.com.tw",
+            },
+            timeout=18000,
+        )
+        if response.status != 200:
+            raise RuntimeError(
+                f"591 desktop API page {page_no + 1} HTTP {response.status}"
+            )
+        try:
+            payload = await response.json()
+        except Exception:
+            raise RuntimeError(
+                f"591 desktop API page {page_no + 1} is not JSON"
+            )
+        items, page_total = parse_web_page(payload)
+        if total is None:
+            total = page_total
+            logs.append(f"591 桌面 API 回報售屋總數 {total}")
+        elif page_total != total:
+            raise SourceTotalChanged(
+                f"591 桌面 API 總數變動 {total} -> {page_total}，不發布不完整資料"
+            )
+        if not items:
+            raise RuntimeError(
+                f"591 desktop API page {page_no + 1} empty before completion"
+            )
+        if len(items) > PAGE_SIZE + 3:
+            raise RuntimeError(
+                f"591 desktop API page {page_no + 1} returned unexpected {len(items)} items"
+            )
+
+        expected_minimum = min(PAGE_SIZE, total - page_no * PAGE_SIZE)
+        if len(items) < expected_minimum:
+            raise RuntimeError("591 desktop API premature short page; no snapshot published")
+
+        raw_count += len(items)
+        for row in filter_monitored_roads(items):
+            if row["id"] not in seen_ids:
+                seen_ids.add(row["id"])
+                collected.append(row)
+        scanned = min((page_no + 1) * PAGE_SIZE, total)
+        if page_no == 0 or (page_no + 1) % 10 == 0 or scanned >= total:
+            logs.append(
+                f"591 桌面 API 第 {page_no + 1} 頁："
+                f"{scanned}/{total} 已掃描（API 回傳 {raw_count}），七路段 {len(collected)} 筆"
+            )
+        if scanned >= total:
+            break
+        if page_no % 8 == 7:
+            await asyncio.sleep(1)
+    if scanned < total:
+        raise RuntimeError(
+            f"591 desktop API incomplete: {scanned}/{total}"
+        )
+    if not collected:
+        raise RuntimeError(
+            "591 desktop API complete but no monitored-road results"
+        )
+    return collected, True, (
+        f"591 桌面售屋 API 備援完成：{scanned}/{total}，"
+        f"七路段 {len(collected)} 筆。"
+    ), logs
+
+
+async def fetch_consistent_web_sale(context, logs, *, max_restarts=MAX_DRIFT_RESTARTS):
+    for attempt in range(max_restarts + 1):
+        try:
+            return await scan_web_sale_pages(context, logs)
+        except SourceTotalChanged as exc:
+            if attempt == max_restarts:
+                raise
+            logs.append(f"{exc}；丟棄本輪部分資料，從第一頁重試一次")
+            await asyncio.sleep(2)
+
+
 async def fetch_web_sale_fallback():
     logs = []
     try:
@@ -122,88 +225,7 @@ async def fetch_web_sale_fallback():
                     else "591 桌面入口未取得 T591_TOKEN cookie，仍嘗試正式 API"
                 )
 
-                total = None
-                raw_count = 0
-                collected = []
-                seen_ids = set()
-                for page_no in range(MAX_PAGES):
-                    # Match the real HTTP 200 request captured in a desktop
-                    # Chrome session. The API uses "section", not "sectionid".
-                    params = {
-                        "timestamp": str(int(time.time() * 1000)),
-                        "type": "2",
-                        "category": "1",
-                        "regionid": "3",
-                        "section": "26",
-                        "firstRow": str(page_no * PAGE_SIZE),
-                        "shType": "list",
-                    }
-                    url = WEB_API + "?" + urlencode(params)
-                    response = await context.request.get(
-                        url,
-                        headers={
-                            "Accept": "application/json, text/plain, */*",
-                            "Referer": "https://sale.591.com.tw/",
-                            "Origin": "https://sale.591.com.tw",
-                        },
-                        timeout=18000,
-                    )
-                    if response.status != 200:
-                        raise RuntimeError(
-                            f"591 desktop API page {page_no + 1} HTTP {response.status}"
-                        )
-                    try:
-                        payload = await response.json()
-                    except Exception:
-                        raise RuntimeError(
-                            f"591 desktop API page {page_no + 1} is not JSON"
-                        )
-                    items, page_total = parse_web_page(payload)
-                    if total is None:
-                        total = page_total
-                        logs.append(f"591 桌面 API 回報售屋總數 {total}")
-                    elif page_total != total:
-                        raise RuntimeError(
-                            f"591 桌面 API 總數變動 {total} -> {page_total}，不發布不完整資料"
-                        )
-                    if not items:
-                        raise RuntimeError(
-                            f"591 desktop API page {page_no + 1} empty before completion"
-                        )
-                    if len(items) > PAGE_SIZE + 3:
-                        raise RuntimeError(
-                            f"591 desktop API page {page_no + 1} returned unexpected {len(items)} items"
-                        )
-
-                    raw_count += len(items)
-                    for row in filter_monitored_roads(items):
-                        if row["id"] not in seen_ids:
-                            seen_ids.add(row["id"])
-                            collected.append(row)
-                    scanned = min((page_no + 1) * PAGE_SIZE, total)
-                    if page_no == 0 or (page_no + 1) % 10 == 0 or scanned >= total:
-                        logs.append(
-                            f"591 桌面 API 第 {page_no + 1} 頁："
-                            f"{scanned}/{total} 已掃描（API 回傳 {raw_count}），七路段 {len(collected)} 筆"
-                        )
-                    if scanned >= total:
-                        break
-                    if len(items) < PAGE_SIZE:
-                        raise RuntimeError("591 desktop API premature short page; no snapshot published")
-                    if page_no % 8 == 7:
-                        await asyncio.sleep(1)
-                if scanned < total:
-                    raise RuntimeError(
-                        f"591 desktop API incomplete: {scanned}/{total}"
-                    )
-                if not collected:
-                    raise RuntimeError(
-                        "591 desktop API complete but no monitored-road results"
-                    )
-                return collected, True, (
-                    f"591 桌面售屋 API 備援完成：{scanned}/{total}，"
-                    f"七路段 {len(collected)} 筆。"
-                ), logs
+                return await fetch_consistent_web_sale(context, logs)
             finally:
                 await browser.close()
     except Exception as exc:
