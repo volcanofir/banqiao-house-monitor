@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-27T15:12:47+00:00",
+  "verifiedAt": "2026-12-29T09:24:16+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,16 +8,16 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-27T15:12:36+00:00",
+    "generatedAt": "2026-12-29T09:24:07+00:00",
     "previewOnly": true,
     "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
     "sourceRunMode": "official_filterObject_api_browser_auth",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-27T15:00:25+00:00",
-    "activeSinyiCount": 70,
-    "matchedOfficialCount": 70,
-    "appliedCount": 70,
-    "withStructuredFloorValueCount": 68,
+    "sourceRunCheckedAt": "2026-12-29T07:01:13+00:00",
+    "activeSinyiCount": 71,
+    "matchedOfficialCount": 71,
+    "appliedCount": 71,
+    "withStructuredFloorValueCount": 69,
     "withoutStructuredFloorValueCount": 2,
     "withoutStructuredFloorValueIds": [
       "18830N",
@@ -30,14 +30,14 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-27T14:49:15+00:00",
+    "updatedAt": "2026-12-29T09:23:39+00:00",
     "status": "ok",
     "totalCount": 229,
     "uniqueListingCount": 229,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 121,
+        "count": 118,
         "pages": 7
       },
       {
@@ -47,12 +47,12 @@
       },
       {
         "road": "三民路二段",
-        "count": 61,
+        "count": 62,
         "pages": 4
       },
       {
         "road": "翠華街",
-        "count": 2,
+        "count": 3,
         "pages": 1
       },
       {
@@ -62,48 +62,93 @@
       },
       {
         "road": "萬安街",
-        "count": 6,
+        "count": 8,
         "pages": 1
       },
       {
         "road": "光復街",
-        "count": 12,
+        "count": 11,
         "pages": 1
       }
     ],
     "changes": {
-      "newCount": 0,
-      "newIds": [],
-      "priceChangeCount": 0,
-      "priceChanges": [],
-      "removedCount": 0,
-      "removedIds": [],
-      "currentChangeCount": 0
+      "newCount": 17,
+      "newIds": [
+        "0046e1367804918",
+        "03207817819084f",
+        "033e6c367873644",
+        "04922d36777394a",
+        "0547e636777586a",
+        "05f1e236776785e",
+        "066b9a36781000e",
+        "06938e36785315a",
+        "078e5f36783063a",
+        "081e2e367747206",
+        "09acea367773331",
+        "09b6cd336753201",
+        "0a1aff367780662",
+        "0a2421367775948",
+        "0b26e436777610b",
+        "0be89336775783c",
+        "0f81bc367803170"
+      ],
+      "priceChangeCount": 1,
+      "priceChanges": [
+        {
+          "listingId": "0fc448336819545",
+          "from": 2080,
+          "to": 1880,
+          "at": "2026-12-29T09:23:39+00:00"
+        }
+      ],
+      "removedCount": 19,
+      "removedIds": [
+        "026c8e365243570",
+        "02a2c9367521091",
+        "02a8ff360279761",
+        "0328ef36012630d",
+        "03dce8367571821",
+        "05b0d3367013791",
+        "05da29364689040",
+        "05e432367534173",
+        "0629a0367594989",
+        "093778358443681",
+        "0ab93b350771785",
+        "0abc76367637525",
+        "0abf25314143297",
+        "0b7ee136589021d",
+        "0c197c367530638",
+        "0f14fc367532028",
+        "0f7efb367595059",
+        "0f9b39367013632",
+        "0fcbf9367013551"
+      ],
+      "currentChangeCount": 37
     },
     "complete": true
   },
   "rakuyaGrouping": {
     "inputCount": 229,
-    "regroupedCount": 129,
-    "mergedClusterCount": 46,
-    "absorbedCount": 100,
+    "regroupedCount": 132,
+    "mergedClusterCount": 48,
+    "absorbedCount": 97,
     "attachedToExistingGroupCount": 104,
-    "standaloneGroupCount": 25,
+    "standaloneGroupCount": 28,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
   },
   "housepriceIntegrated": true,
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-27T14:31:06+00:00",
+    "updatedAt": "2026-12-29T09:23:50+00:00",
     "status": "ok",
-    "totalCount": 53,
-    "uniqueListingCount": 53,
+    "totalCount": 51,
+    "uniqueListingCount": 51,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 21,
-        "pages": 3
+        "count": 18,
+        "pages": 2
       },
       {
         "road": "三民路一段",
@@ -112,7 +157,7 @@
       },
       {
         "road": "三民路二段",
-        "count": 17,
+        "count": 18,
         "pages": 2
       },
       {
@@ -137,8 +182,10 @@
       }
     ],
     "changes": {
-      "newIds": [],
-      "newCount": 0,
+      "newIds": [
+        "40266372"
+      ],
+      "newCount": 1,
       "removedIds": [],
       "removedCount": 0,
       "priceChanges": [],
@@ -146,8 +193,8 @@
     },
     "complete": true,
     "detailSummary": {
-      "requestedCount": 53,
-      "completeCount": 53,
+      "requestedCount": 51,
+      "completeCount": 51,
       "failedCount": 0,
       "allComplete": true
     },
@@ -161,15 +208,15 @@
     }
   },
   "housepriceGrouping": {
-    "inputCount": 53,
-    "regroupedCount": 42,
-    "mergedClusterCount": 8,
-    "absorbedCount": 11,
-    "attachedToExistingGroupCount": 37,
-    "standaloneGroupCount": 5,
+    "inputCount": 51,
+    "regroupedCount": 41,
+    "mergedClusterCount": 9,
+    "absorbedCount": 10,
+    "attachedToExistingGroupCount": 35,
+    "standaloneGroupCount": 6,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
-    "directGroupIdMergeCount": 11
+    "directGroupIdMergeCount": 10
   },
   "companyNearTieGuard": {
     "enabled": true,
@@ -179,23 +226,30 @@
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
+  "companyRecomputeGuard": {
+    "enabled": true,
+    "examinedCompanyMatchCount": 40,
+    "downgradedCount": 0,
+    "groups": [],
+    "rule": "independent scoring must confirm the same strong top candidate without a strong near-tie; otherwise review, never choose an alternative"
+  },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-27T15:12:47+00:00",
-    "propertyGroupCount": 167,
+    "auditedAt": "2026-12-29T09:24:16+00:00",
+    "propertyGroupCount": 171,
     "companyListingCount": 72,
     "companyMatchCount": 40,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1834
+    "weakIdentityAlreadyMergedPairCount": 1747
   },
-  "snapshotCapturedAt": "2026-12-27T15:12:24+00:00",
-  "companySnapshotCapturedAt": "2026-12-27T15:12:24+00:00",
-  "companyGapGeneratedAt": "2026-12-27T15:12:43+00:00",
+  "snapshotCapturedAt": "2026-12-29T09:20:01+00:00",
+  "companySnapshotCapturedAt": "2026-12-29T09:20:01+00:00",
+  "companyGapGeneratedAt": "2026-12-29T09:24:13+00:00",
   "browserListingCount": 72,
   "companyListingCount": 72,
-  "propertyGroupCount": 167,
-  "rawListingCount": 937,
-  "comparisonCount": 167,
+  "propertyGroupCount": 171,
+  "rawListingCount": 931,
+  "comparisonCount": 171,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -261,34 +315,34 @@
   "counts": {
     "company_match": 40,
     "review": 2,
-    "missing": 125,
+    "missing": 129,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 106,
-  "crossSourceReviewCount": 13,
+  "crossPlatformMergedGroupCount": 107,
+  "crossSourceReviewCount": 6,
   "preview591Regroup": {
-    "original591TopLevel": 102,
-    "regrouped591TopLevel": 88,
-    "regrouped591ClusterCount": 11,
-    "regrouped591AbsorbedCount": 14,
+    "original591TopLevel": 100,
+    "regrouped591TopLevel": 90,
+    "regrouped591ClusterCount": 9,
+    "regrouped591AbsorbedCount": 10,
     "clusterFloorConflictBlocked": 0
   },
   "preview591Warelist": {
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-27T13:41:12+00:00",
-    "totalCount": 190,
-    "uniqueListingCount": 190,
-    "groupCount": 102,
+    "updatedAt": "2026-12-29T07:27:23+00:00",
+    "totalCount": 199,
+    "uniqueListingCount": 199,
+    "groupCount": 100,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 94
+        "count": 102
       },
       {
         "road": "三民路二段",
-        "count": 62
+        "count": 63
       },
       {
         "road": "光復街",
@@ -296,7 +350,7 @@
       },
       {
         "road": "萬安街",
-        "count": 9
+        "count": 10
       },
       {
         "road": "林森街",
@@ -308,21 +362,21 @@
       },
       {
         "road": "翠華街",
-        "count": 5
+        "count": 4
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 181,
-      "layout": 190,
-      "community": 112,
-      "houseAge": 190,
-      "parkingFlag": 190,
-      "unverifiedFloor": 9,
-      "total": 190
+      "floor": 189,
+      "layout": 199,
+      "community": 119,
+      "houseAge": 199,
+      "parkingFlag": 199,
+      "unverifiedFloor": 10,
+      "total": 199
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 178,
-    "historyNotPresentUnconfirmed": 648,
+    "historyMatchedIdCount": 183,
+    "historyNotPresentUnconfirmed": 643,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -332,31 +386,106 @@
   },
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 72,
+    "beforeCount": 78,
     "afterCount": 72,
-    "removedCount": 0,
-    "collisionIds": [],
+    "removedCount": 6,
+    "collisionIds": [
+      "4308114"
+    ],
     "remainingCollisionIds": [],
-    "removed": [],
-    "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
+    "removed": [
+      {
+        "id": "4308114",
+        "road": "板橋區中山路二段",
+        "title": "中山路大坪數店辦",
+        "area": 136.79,
+        "price": 7600.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "6521665"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區三民路一段",
+        "title": "板橋大華商業大樓",
+        "area": 106.74,
+        "price": 4780.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7653613"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區三民路二段",
+        "title": "國泰建設低樓美寓｜開車至北市約五分｜近運動中心",
+        "area": 27.63,
+        "price": 1280.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7653748"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區林森街",
+        "title": "林森街靜巷｜四樓頂加｜前後陽台｜低總價",
+        "area": 20.04,
+        "price": 888.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7623115"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區萬安街",
+        "title": "萬安幸福透天",
+        "area": 33.75,
+        "price": 1888.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7619044"
+        ],
+        "replacementFound": true
+      },
+      {
+        "id": "4308114",
+        "road": "板橋區光復街",
+        "title": "法國賞面河景4房",
+        "area": 80.27,
+        "price": 3718.0,
+        "reason": "同一永慶 house ID 同時出現在不同道路；視為第一卡 stale href 汙染",
+        "replacementIds": [
+          "7589182"
+        ],
+        "replacementFound": true
+      }
+    ],
+    "rule": "同一永慶 house ID 不得跨不同精確道路；跨路碰撞視為 stale href 並從 Preview 公司資料排除"
   },
-  "candidateCount": 164,
-  "candidatesWithFloor": 164,
-  "candidatesWithYcCaseId": 12,
+  "candidateCount": 168,
+  "candidatesWithFloor": 151,
+  "candidatesWithYcCaseId": 151,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-27T15:12:36+00:00",
+    "generatedAt": "2026-12-29T09:23:29+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
-    "eligibleBeforeCache": 3,
-    "cacheHitCount": 3,
+    "eligibleBeforeCache": 64,
+    "cacheHitCount": 61,
     "seededFromPreviousDiagnosticCount": 0,
-    "liveAttempted": 0,
-    "responseFastHitCount": 0,
+    "liveAttempted": 3,
+    "responseFastHitCount": 3,
     "domFallbackCount": 0,
-    "enriched": 3,
-    "liveEnriched": 0,
-    "officialCaseIdEnriched": 3,
-    "cacheWriteCount": 0,
-    "cacheEntryCount": 119,
+    "enriched": 64,
+    "liveEnriched": 3,
+    "officialCaseIdEnriched": 64,
+    "cacheWriteCount": 3,
+    "cacheEntryCount": 122,
     "rejectedTitleFloorConflicts": 0,
     "remainingMissing": 0,
     "skippedTypes": [
