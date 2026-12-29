@@ -8,6 +8,7 @@ on:
       - ".github/workflows/rebuild-original-preview-from-verified-snapshot.yml"
       - "scripts/add_recent_offmarket.py"
       - "scripts/sinyi_preview_floor_enrich.py"
+      - "scripts/preview_property_identity_guard.py"
 
 permissions:
   contents: write
@@ -53,6 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest discover -s tests -p test_sinyi_preview_overlay.py -v
+          python -m unittest discover -s tests -p test_preview_property_identity_guard.py -v
           python scripts/sinyi_preview_floor_enrich.py
           python scripts/apply_591_warelist_to_original_preview.py
           python scripts/append_rakuya_to_scheme_a.py
@@ -79,7 +81,7 @@ jobs:
             cp "docs/preview/$f" "/tmp/original-preview-rebuild/$f"
           done
           git fetch origin main
-          for p in docs/data/listings.json docs/591-preview/snapshot.json docs/preview/sinyi-source.json docs/preview/rakuya-seven-roads.json docs/preview/houseprice-seven-roads.json docs/preview/yungching-browser-snapshot.json scripts/patch_preview_ui.py scripts/apply_591_warelist_to_original_preview.py scripts/sinyi_preview_floor_enrich.py scripts/validate_scheme_a_preview_v3.py; do
+          for p in docs/data/listings.json docs/591-preview/snapshot.json docs/preview/sinyi-source.json docs/preview/rakuya-seven-roads.json docs/preview/houseprice-seven-roads.json docs/preview/yungching-browser-snapshot.json scripts/patch_preview_ui.py scripts/apply_591_warelist_to_original_preview.py scripts/sinyi_preview_floor_enrich.py scripts/validate_scheme_a_preview_v3.py scripts/preview_property_identity_guard.py scripts/compare_yungching_preview_v11.py; do
             if [[ "$(git rev-parse "HEAD:$p")" != "$(git rev-parse "origin/main:$p")" ]]; then
               echo "::warning::Source changed while rebuilding; skip stale output publish"
               exit 0

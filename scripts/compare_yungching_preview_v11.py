@@ -14,6 +14,7 @@ from pathlib import Path
 import compare_yungching_preview_v4 as v4
 import compare_yungching_preview_v8 as v8
 from audit_scheme_a_ambiguity_v2 import apply_company_recompute_guard
+from preview_property_identity_guard import apply_identity_guard
 
 ORIGINAL_BUILD_GROUPS = v4.build_groups
 ENRICHED = Path("docs/preview/scheme-a-external-enriched.json")
@@ -367,6 +368,7 @@ def main():
     # Preview-only: retain uncertain candidates for review; the independent
     # saved-output audit runs afterwards without relaxing its assertions.
     apply_company_recompute_guard(payload)
+    apply_identity_guard(payload,rakuya,houseprice)
 
     # "New property" is property-level, not platform-level. A later repost on
     # 591/Sinyi/Rakuya/5168 must not reset the earlier known source date.

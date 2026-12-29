@@ -440,6 +440,23 @@ if "scheme-a-canonical-v4-sinyi-rakuya-floor-neartie" in final_text:
 if final_text.count("function verificationMatches(") != 1:
     raise RuntimeError("Canonical Preview UI composition failed; duplicate verificationMatches runtime")
 
+# Existing door keys and source detail remain intact. A provisional group must
+# not visually claim a confirmed cross-platform identity.
+final_text = final_text.replace(
+    "${g.crossPlatformMerged?'<span class=\"pill merged\">跨平台整併</span>':''}",
+    "${g.identityReviewRequired?'<span class=\"pill merged\">同戶待確認</span>':g.crossPlatformMerged?'<span class=\"pill merged\">跨平台整併</span>':''}")
+# Explain why a group is provisional even if it has no company candidate.
+identity_line = """<div class="row candidate">同戶待確認：樓層、主附坪數、社區或案名證據不一致／不足；原始刊登仍保留，請勿視為已確認同戶。</div>"""
+identity_anchor = "  const c=cmp(g);\n  if(!c||!c.companyCandidate"
+if "同戶待確認：樓層" not in final_text:
+    if identity_anchor not in final_text:
+        raise RuntimeError("Preview identity review explanation anchor missing")
+    final_text = final_text.replace(identity_anchor,
+        "  const c=cmp(g);\n  if(g.identityReviewRequired)return " + repr(identity_line) + ";\n  if(!c||!c.companyCandidate", 1)
+if "同戶待確認" not in final_text:
+    raise RuntimeError("Preview identity review badge patch missing")
+PATH.write_text(final_text, encoding="utf-8")
+
 # Keep the preview navigation separate from the production homepage.
 if 'src="monitor-ui.js?' not in final_text:
     final_text = final_text.replace('</head>', '<link rel="stylesheet" href="monitor-ui.css?v=1" />\n<script src="monitor-ui.js?v=3" defer></script>\n</head>', 1)

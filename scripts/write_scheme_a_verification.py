@@ -31,6 +31,7 @@ def main():
         'housepriceGrouping': p.get('housepriceGrouping'),
         'companyNearTieGuard': near,
         'companyRecomputeGuard': p.get('companyRecomputeGuard'),
+        'propertyIdentityGuard': p.get('propertyIdentityGuard'),
         'ambiguityAudit': {
             'auditedAt': aa.get('auditedAt'),
             'propertyGroupCount': aa.get('propertyGroupCount'),
@@ -58,6 +59,7 @@ def main():
         } for r, st in (s.get('roadStatus') or {}).items()},
         'counts': p.get('counts'),
         'crossPlatformMergedGroupCount': p.get('crossPlatformMergedGroupCount'),
+        'confirmedCrossPlatformMergedGroupCount': p.get('confirmedCrossPlatformMergedGroupCount'),
         'crossSourceReviewCount': p.get('crossSourceReviewCount'),
         'preview591Regroup': p.get('preview591Regroup'),
         'preview591Warelist': p.get('preview591Warelist'),
@@ -89,6 +91,11 @@ def main():
     assert len(flagged) == recompute.get('downgradedCount'), recompute
     assert int(aa.get('companyNearTieStrongCount') or 0) == 0, aa
     assert int(aa.get('chosenCandidateRecomputeMismatchCount') or 0) == 0, aa
+    identity = manifest.get('propertyIdentityGuard') or {}
+    assert identity.get('enabled') is True, identity
+    reviewed = [r for r in comparisons if r.get('propertyIdentityGuardReview') is True]
+    assert len(reviewed) == identity.get('reviewGroupCount'), identity
+    assert all(r.get('status') == 'review' for r in reviewed), reviewed
     assert manifest['snapshotCapturedAt'] == manifest['companySnapshotCapturedAt'], manifest
     assert manifest['browserListingCount'] == manifest['companyListingCount'], manifest
     assert manifest['propertyGroupCount'] == manifest['comparisonCount'], manifest

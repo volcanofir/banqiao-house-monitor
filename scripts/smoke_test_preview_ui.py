@@ -255,6 +255,19 @@ def main():
             assert page.locator(".market-btn").count() == 2
             assert page.evaluate("VERIFY && VERIFY.valid === true") is True
             assert page.evaluate("verificationMatches(DATA, GAP, VERIFY)") is True
+            identity = page.evaluate("""() => {
+                const flagged=(GAP.propertyGroups||[]).filter(g=>g.identityReviewRequired);
+                return {count:flagged.length,
+                    expected:GAP.propertyIdentityGuard?.reviewGroupCount,
+                    allReview:flagged.every(g=>cmp(g)?.status==='review'),
+                    allExplain:flagged.every(g=>candidateLine(g).includes('同戶待確認：樓層')),
+                    badgeCount:[...document.querySelectorAll('#groups .item .pill')].filter(e=>e.textContent==='同戶待確認').length,
+                    manifest:VERIFY.propertyIdentityGuard?.reviewGroupCount};
+            }""")
+            assert identity["count"] == identity["expected"] == identity["manifest"], identity
+            assert identity["allReview"] and identity["allExplain"], identity
+            assert identity["badgeCount"] == identity["count"], identity
+
             assert page.evaluate("typeof groupChangeInfo === 'function'") is True
             assert page.evaluate("typeof currentChangedGroups === 'function'") is True
             assert page.locator('#state option[value="changed"]').count() == 1

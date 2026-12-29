@@ -72,6 +72,14 @@ def main():
     assert not (stats.get("missingActiveIds") or []), stats.get("missingActiveIds")
     assert all((x or {}).get("allHttp200") is True for x in (stats.get("roadStatus") or {}).values()), stats.get("roadStatus")
 
+    identity = p.get("propertyIdentityGuard") or {}
+    assert identity.get("enabled") is True, identity
+    flagged = {g["groupId"] for g in p["propertyGroups"] if g.get("identityReviewRequired")}
+    reviewed = {r["groupId"] for r in p["comparisons"] if r.get("propertyIdentityGuardReview") and r.get("status")=="review"}
+    assert flagged == reviewed == {g["groupId"] for g in identity["groups"]}
+    assert len(flagged) == identity["reviewGroupCount"]
+    assert all(g.get("provisionalCrossPlatformGroup") is True for g in p["propertyGroups"] if g["groupId"] in flagged and g.get("crossPlatformMerged"))
+    assert p["confirmedCrossPlatformMergedGroupCount"] == sum(bool(g.get("crossPlatformMerged")) and g["groupId"] not in flagged for g in p["propertyGroups"])
     guard = p.get("companyNearTieGuard") or {}
     assert guard.get("enabled") is True, guard
     assert int(guard.get("remainingAutoNearTieCount") or 0) == 0, guard
