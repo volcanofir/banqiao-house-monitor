@@ -700,7 +700,7 @@ async function refreshLiveSourceReports(){
           data.uniqueListingCount===count&&src.totalCount===count&&
           roads.length===7&&roads.every(x=>Number.isInteger(x?.count)&&x.count>=0)&&
           roads.reduce((n,x)=>n+x.count,0)===count&&ids.size===count&&
-          rows.every(x=>x?.source==='信義房屋'&&x?.sinyiApiVerifiedAt);
+          rows.every(x=>x?.source==='信義房屋'&&(data.captureMode==='official_public_next_data' ? x?.sinyiSourceMode==='official_public_next_data'&&x?.sinyiSourceVerifiedAt===data.updatedAt : x?.sinyiApiVerifiedAt));
         report={ok:verified,at:data.updatedAt,count:data.uniqueListingCount};
       }else{
         report={ok:data.complete===true,at:data.updatedAt,count:data.uniqueListingCount??data.totalCount};
