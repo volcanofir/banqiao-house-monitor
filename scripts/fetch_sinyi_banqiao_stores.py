@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 import requests
+from sinyi_transport import request_page, publish_verified
 from bs4 import BeautifulSoup
 
 OUT = Path("docs/company/sinyi-banqiao-stores.json")
@@ -31,25 +32,12 @@ def number(value):
     except Exception:
         return None
 
-def get_page(session,url):
-    for i,limit in enumerate((8,12,15)):
-        try:
-            with session.get(url,headers=HEADERS,timeout=(limit,25),allow_redirects=False) as r:
-                r.raise_for_status()
-                if r.status_code!=200:
-                    raise RuntimeError(f"unexpected HTTP {r.status_code}")
-                return r.text,i+1
-        except requests.exceptions.Timeout as exc:
-            print(f"Sinyi {type(exc).__name__}, attempt {i+1}/3",flush=True)
-            if i==2:
-                raise
-            time.sleep((5,10)[i])
-
 def fetch_store(code,name,session):
     seen=set(); rows_all=[]; pages=[]; total=None; attempt=1
     for page in range(1,MAX_PAGES+1):
         url=f"{store_url(code,name)}/publish-desc/{page}"
-        html,tries=get_page(session,url)
+        html,tries=request_page(session, url, headers=HEADERS, pause=time.sleep,
+                                    initial=(code == STORES[0][0] and page == 1))
         attempt=max(attempt,tries)
         tag=BeautifulSoup(html,"html.parser").find("script",id="__NEXT_DATA__")
         if not tag or not tag.string:
@@ -234,10 +222,8 @@ def collect(session):
         "recentNew":recent_new,
         "recentRemoved":recent_removed,
     }
-    OUT.parent.mkdir(parents=True,exist_ok=True)
-    tmp=OUT.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
-    tmp.replace(OUT)
+    publish_verified(OUT, payload)
 
 if __name__=="__main__":
     main()
+

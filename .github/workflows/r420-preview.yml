@@ -9,6 +9,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/sinyi_transport.py"
       - ".github/workflows/r420-preview.yml"
       - "scripts/fetch_sinyi_banqiao_stores.py"
       - "scripts/enrich_sinyi_company_first_display.py"

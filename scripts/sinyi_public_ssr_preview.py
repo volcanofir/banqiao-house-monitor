@@ -1,6 +1,7 @@
 """Preview-only, complete public Sinyi road search; never bypass access failures."""
 import json
 import requests
+from sinyi_transport import request_page, BACKOFFS as PAGE_BACKOFFS
 import re
 import time
 from urllib.error import HTTPError, URLError
@@ -18,7 +19,6 @@ MAX_PAGES = 12
 # Retrying the identical public request is safe for a transient network timeout.
 # Do not retry an HTTP denial, challenge, redirect mismatch, or invalid payload.
 PAGE_TIMEOUTS = (25, 35, 45)
-PAGE_BACKOFFS = (5, 10)
 
 
 class RenderRequired(RuntimeError):
@@ -72,35 +72,12 @@ def control_check():
         return type(getattr(exc, "reason", exc)).__name__
 
 
-def pooled_page(session, path, *, pause=time.sleep, limits=(8, 12, 15)):
-    """Reuse verified HTTPS connections across pages. No redirects or auth replay."""
-    url = BASE + path
-    label = unquote(path).split("/220-zip/", 1)[-1]
-    for attempt, connect_timeout in enumerate(limits, 1):
-        started = time.monotonic()
-        try:
-            with session.get(url, timeout=(connect_timeout, 25), allow_redirects=False,
-                             headers={"User-Agent": "Mozilla/5.0 BanqiaoHouseMonitor/1.0",
-                                      "Accept": "text/html", "Cache-Control": "no-cache"}) as response:
-                print(f"Sinyi {label}: HTTP {response.status_code} "
-                      f"elapsed={time.monotonic()-started:.2f}s", flush=True)
-                response.raise_for_status()
-                if response.status_code != 200 or unquote(response.url) != unquote(url):
-                    raise RuntimeError("Sinyi public search returned unexpected status or URL")
-                return response.content.decode("utf-8")
-        except requests.exceptions.Timeout as exc:
-            phase = "connect" if isinstance(exc, requests.exceptions.ConnectTimeout) else "read"
-            print(f"Sinyi {label}: {phase} timeout attempt={attempt} "
-                  f"elapsed={time.monotonic()-started:.2f}s", flush=True)
-            if attempt == len(limits):
-                print(f"Sinyi {phase} timeout; Pages control={control_check()}; "
-                      "preserve previous verified snapshot", flush=True)
-                raise
-            pause(PAGE_BACKOFFS[attempt-1])
-        except requests.exceptions.ConnectionError as exc:
-            print(f"Sinyi {label} {type(exc).__name__}; "
-                  "preserve previous verified snapshot", flush=True)
-            raise
+def pooled_page(session, path, *, pause=time.sleep, initial=False):
+    html, _ = request_page(
+        session, BASE + path, initial=initial, pause=pause, control=control_check,
+        headers={"User-Agent": "Mozilla/5.0 BanqiaoHouseMonitor/1.0",
+                 "Accept": "text/html", "Cache-Control": "no-cache"})
+    return html
 
 
 def parse_page(html, path, page):
@@ -129,16 +106,7 @@ def fetch_public_ssr(checked_at, get=None, pause=time.sleep):
             first_page = True
             def read(path):
                 nonlocal first_page
-                try:
-                    html = pooled_page(session, path, pause=pause)
-                except requests.exceptions.ConnectTimeout:
-                    if not first_page:
-                        raise
-                    # Only the initial connection failed. Allow one longer cooling
-                    # period, then a single request to the same public page.
-                    print("Initial connection unavailable; one final check in 60s", flush=True)
-                    pause(60)
-                    html = pooled_page(session, path, pause=pause, limits=(20,))
+                html = pooled_page(session, path, pause=pause, initial=first_page)
                 first_page = False
                 return html
             return fetch_public_ssr(checked_at, get=read, pause=pause)
@@ -181,3 +149,4 @@ def fetch_public_ssr(checked_at, get=None, pause=time.sleep):
     if not results:
         raise ValueError("Sinyi all seven roads empty; preserve previous feed")
     return results, receipts
+

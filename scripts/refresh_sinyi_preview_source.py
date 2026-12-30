@@ -5,7 +5,7 @@ Only a complete seven-road official source read is published. Failed reads leave
 successful source JSON untouched.
 """
 import json
-import os
+from sinyi_transport import publish_verified
 from pathlib import Path
 
 import monitor_pages as core
@@ -64,12 +64,10 @@ def main():
         if not ok:
             raise RuntimeError(message)
         payload = build(checked_at, rows)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    tmp = OUT.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.replace(tmp, OUT)
+    publish_verified(OUT, payload)
     print(f"Independent Sinyi Preview source verified: {len(rows)} IDs; no delisting changes")
 
 
 if __name__ == "__main__":
     main()
+
