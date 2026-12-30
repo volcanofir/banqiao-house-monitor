@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:16:45+00:00",
+  "generatedAt": "2026-12-30T21:02:01+00:00",
   "sourceDataUpdatedAt": "2026-12-30T20:07:29+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
@@ -11606,6 +11606,10 @@
           "housepricePublishDaysTag": "昨日新上架",
           "housepriceGroupNewKeyInDate": "2024-06-17T00:00:00Z",
           "housepriceGroupPriceHistory": [
+            {
+              "priceChgDate": "2026/12",
+              "priceChg": 2285.0
+            },
             {
               "priceChgDate": "2026/12",
               "priceChg": 1500.0
@@ -31099,7 +31103,7 @@
           "sourcePublishedAt": 1795276800,
           "postTime": null,
           "sourcePublishedAtType": "housepriceGroupNewKeyInDate",
-          "newAt": "2026-12-30T17:50:42+00:00",
+          "newAt": null,
           "active": true,
           "mergedListingCount": 1,
           "mergedActiveListingCount": 1,
@@ -45036,7 +45040,7 @@
   "officialBrowserCompany": {
     "enabled": true,
     "capturedAt": "2026-12-30T20:07:45+00:00",
-    "snapshotAgeMinutes": 9.0,
+    "snapshotAgeMinutes": 54.2,
     "acceptedRoadCount": 7,
     "unavailableRoadCount": 0,
     "roads": {
@@ -45130,7 +45134,7 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-30T20:16:38+00:00",
+    "generatedAt": "2026-12-30T21:01:54+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -45160,7 +45164,7 @@
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2026-12-30T20:16:45+00:00",
+  "recentOffMarketGeneratedAt": "2026-12-30T21:02:02+00:00",
   "recentOffMarketCount": 3,
   "recentOffMarketGroups": [
     {
@@ -46318,7 +46322,7 @@
     "complete": true
   },
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-30T17:50:42+00:00",
+    "updatedAt": "2026-12-30T21:01:14+00:00",
     "status": "ok",
     "totalCount": 46,
     "uniqueListingCount": 46,
@@ -46360,16 +46364,10 @@
       }
     ],
     "changes": {
-      "newIds": [
-        "39613764"
-      ],
-      "newCount": 1,
-      "removedIds": [
-        "38498100",
-        "26234090",
-        "34007405"
-      ],
-      "removedCount": 3,
+      "newIds": [],
+      "newCount": 0,
+      "removedIds": [],
+      "removedCount": 0,
       "priceChanges": [],
       "priceChangeCount": 0
     },
