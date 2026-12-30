@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-30T06:53:24+00:00",
+  "verifiedAt": "2026-12-30T07:08:44+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-30T06:52:34+00:00",
+  "sourceDataUpdatedAt": "2026-12-30T07:08:01+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-30T06:53:06+00:00",
+    "generatedAt": "2026-12-30T07:08:30+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -116,14 +116,14 @@
   },
   "housepriceIntegrated": true,
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-30T04:20:46+00:00",
+    "updatedAt": "2026-12-30T07:05:44+00:00",
     "status": "ok",
-    "totalCount": 49,
-    "uniqueListingCount": 49,
+    "totalCount": 48,
+    "uniqueListingCount": 48,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 17,
+        "count": 16,
         "pages": 2
       },
       {
@@ -160,15 +160,17 @@
     "changes": {
       "newIds": [],
       "newCount": 0,
-      "removedIds": [],
-      "removedCount": 0,
+      "removedIds": [
+        "37928641"
+      ],
+      "removedCount": 1,
       "priceChanges": [],
       "priceChangeCount": 0
     },
     "complete": true,
     "detailSummary": {
-      "requestedCount": 49,
-      "completeCount": 49,
+      "requestedCount": 48,
+      "completeCount": 48,
       "failedCount": 0,
       "allComplete": true
     },
@@ -182,15 +184,15 @@
     }
   },
   "housepriceGrouping": {
-    "inputCount": 49,
+    "inputCount": 48,
     "regroupedCount": 40,
-    "mergedClusterCount": 8,
-    "absorbedCount": 9,
+    "mergedClusterCount": 7,
+    "absorbedCount": 8,
     "attachedToExistingGroupCount": 34,
     "standaloneGroupCount": 6,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
-    "directGroupIdMergeCount": 9
+    "directGroupIdMergeCount": 8
   },
   "companyNearTieGuard": {
     "enabled": true,
@@ -846,21 +848,21 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-30T06:53:24+00:00",
+    "auditedAt": "2026-12-30T07:08:44+00:00",
     "propertyGroupCount": 175,
     "companyListingCount": 72,
     "companyMatchCount": 31,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 1963
+    "weakIdentityAlreadyMergedPairCount": 1962
   },
-  "snapshotCapturedAt": "2026-12-30T06:52:52+00:00",
-  "companySnapshotCapturedAt": "2026-12-30T06:52:52+00:00",
-  "companyGapGeneratedAt": "2026-12-30T06:53:17+00:00",
+  "snapshotCapturedAt": "2026-12-30T07:08:17+00:00",
+  "companySnapshotCapturedAt": "2026-12-30T07:08:17+00:00",
+  "companyGapGeneratedAt": "2026-12-30T07:08:38+00:00",
   "browserListingCount": 72,
   "companyListingCount": 72,
   "propertyGroupCount": 175,
-  "rawListingCount": 983,
+  "rawListingCount": 982,
   "comparisonCount": 175,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -1011,7 +1013,7 @@
   "candidatesWithFloor": 172,
   "candidatesWithYcCaseId": 7,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-30T06:53:05+00:00",
+    "generatedAt": "2026-12-30T07:08:30+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
