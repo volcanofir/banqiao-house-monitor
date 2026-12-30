@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
       - name: Checkout repository
@@ -46,7 +46,18 @@ jobs:
         run: pip install requests beautifulsoup4 playwright
 
       - name: Fetch all 16 Sinyi stores
-        run: python scripts/fetch_sinyi_banqiao_stores.py
+        shell: bash
+        run: |
+          set -eo pipefail
+          python -u scripts/fetch_sinyi_banqiao_stores.py 2>&1 | tee "$RUNNER_TEMP/store-fetch.log" || {
+            if grep -q 'requests.exceptions.ConnectTimeout:' "$RUNNER_TEMP/store-fetch.log"; then
+              echo '::error::Sinyi HTTPS connection timed out. No inventory was published.'
+              echo '信義官網連線逾時，未更新 16 店資料，保留上次清單。' >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo '16 店抓取未完成，保留上次清單。請查看抓取紀錄。' >> "$GITHUB_STEP_SUMMARY"
+            fi
+            exit 1
+          }
 
       - name: Enrich original Sinyi publish times
         run: python scripts/enrich_sinyi_company_first_display.py
