@@ -28,6 +28,9 @@ concurrency:
 
 jobs:
   refresh:
+    concurrency:
+      group: sinyi-wireguard-refresh
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -46,6 +49,28 @@ jobs:
       - name: Install packages
         run: pip install requests beautifulsoup4 playwright
 
+      - name: Connect Surfshark for Sinyi
+        id: sinyi_vpn
+        timeout-minutes: 3
+        env:
+          SURFSHARK_WG_CONFIG: ${{ secrets.SURFSHARK_WG_CONFIG }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2; do
+            if timeout 75 bash scripts/connect_surfshark_wireguard.sh >/dev/null 2>&1; then
+              echo 'Surfshark connected'
+              exit 0
+            fi
+            sudo wg-quick down surfshark >/dev/null 2>&1 || true
+            sleep 5
+          done
+          echo "::error::Surfshark unavailable. Retaining previous Sinyi snapshot."
+          exit 1
+
+      - name: Verify Sinyi VPN route
+        run: |
+          test "$VPN_CONNECTED" = true && test -n "$VPN_EXIT_IP" && test -n "$VPN_BEFORE_IP" && test "$VPN_BEFORE_IP" != "$VPN_EXIT_IP" || exit 1
+
       - name: Fetch all 16 Sinyi stores
         shell: bash
         run: |
@@ -62,6 +87,14 @@ jobs:
 
       - name: Enrich original Sinyi publish times
         run: python scripts/enrich_sinyi_company_first_display.py
+
+      - name: Disconnect Surfshark before publishing
+        if: always() && steps.sinyi_vpn.outcome != 'skipped'
+        run: |
+          trap 'sudo rm -f /etc/wireguard/surfshark.conf' EXIT
+          if sudo wg show surfshark >/dev/null 2>&1; then
+            sudo wg-quick down surfshark >/dev/null 2>&1
+          fi
 
       - name: Validate complete snapshot
         run: |

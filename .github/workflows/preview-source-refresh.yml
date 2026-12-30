@@ -35,6 +35,9 @@ concurrency:
 
 jobs:
   refresh-one-source:
+    concurrency:
+      group: ${{ (inputs.source || 'sinyi') == 'sinyi' && 'sinyi-wireguard-refresh' || format('independent-{0}', inputs.source) }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:
@@ -82,6 +85,30 @@ jobs:
           print(f"Independent Sinyi backup due={due}")
           PY
 
+      - name: Connect Surfshark for Sinyi
+        id: sinyi_vpn
+        if: (inputs.source || 'sinyi') == 'sinyi' && (github.event_name != 'schedule' || steps.backup_gate.outputs.due == 'true')
+        timeout-minutes: 3
+        env:
+          SURFSHARK_WG_CONFIG: ${{ secrets.SURFSHARK_WG_CONFIG }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2; do
+            if timeout 75 bash scripts/connect_surfshark_wireguard.sh >/dev/null 2>&1; then
+              echo 'Surfshark connected'
+              exit 0
+            fi
+            sudo wg-quick down surfshark >/dev/null 2>&1 || true
+            sleep 5
+          done
+          echo "::error::Surfshark unavailable. Retaining previous Sinyi snapshot."
+          exit 1
+
+      - name: Verify Sinyi VPN route
+        if: (inputs.source || 'sinyi') == 'sinyi' && (github.event_name != 'schedule' || steps.backup_gate.outputs.due == 'true')
+        run: |
+          test "$VPN_CONNECTED" = true && test -n "$VPN_EXIT_IP" && test -n "$VPN_BEFORE_IP" && test "$VPN_BEFORE_IP" != "$VPN_EXIT_IP" || exit 1
+
       - name: Refresh only selected source
         if: github.event_name != 'schedule' || steps.backup_gate.outputs.due == 'true'
         shell: bash
@@ -114,6 +141,14 @@ jobs:
           fi
           cp "$file" /tmp/preview-independent-source.json
           echo "file=$file" >> "$GITHUB_ENV"
+
+      - name: Disconnect Surfshark before publishing
+        if: always() && steps.sinyi_vpn.outcome != 'skipped'
+        run: |
+          trap 'sudo rm -f /etc/wireguard/surfshark.conf' EXIT
+          if sudo wg show surfshark >/dev/null 2>&1; then
+            sudo wg-quick down surfshark >/dev/null 2>&1
+          fi
 
       - name: Publish only complete verified source snapshot
         if: github.event_name != 'schedule' || steps.backup_gate.outputs.due == 'true'
