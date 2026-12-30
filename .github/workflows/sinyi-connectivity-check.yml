@@ -1,0 +1,57 @@
+name: Sinyi connectivity comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/sinyi-connectivity-check.yml"]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Direct baseline
+        run: |
+          cat > "$RUNNER_TEMP/check.py" <<'PY'
+          import sys, time, json, re
+          from urllib.parse import quote
+          from urllib.request import build_opener, HTTPRedirectHandler, Request
+          from urllib.error import HTTPError
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self,*args): return None
+          opener=build_opener(NoRedirect)
+          for label,route in [('roads','NewTaipei-city/220-zip/'+quote('中山路二段')+'-keyword'), ('store','R420-'+quote('板橋中山店')+'-store')]:
+              url='https://www.sinyi.com.tw/buy/list/'+route+'/publish-desc/1'
+              start=time.monotonic()
+              try:
+                  with opener.open(Request(url,headers={'User-Agent':'Mozilla/5.0 BanqiaoHouseMonitor/1.0','Accept':'text/html'}),timeout=12) as r:
+                      html=r.read(5000000).decode('utf-8')
+                      m=re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>',html,re.S)
+                      if not m: sys.exit('STOP unexpected page')
+                      state=json.loads(m[1])['props']['initialReduxState']['buyReducer']
+                      result=f"HTTP {r.status} total={state['totalCnt']} rows={len(state['list'])} loading={state.get('houseLoading')}"
+              except HTTPError as e:
+                  sys.exit(f'STOP HTTP {e.code}')
+              except OSError as e:
+                  result=type(getattr(e,'reason',e)).__name__
+              print('RESULT',sys.argv[1],label,result,round(time.monotonic()-start,2),flush=True)
+              time.sleep(1)
+          PY
+          python "$RUNNER_TEMP/check.py" direct
+      - name: Connect existing Surfshark profile
+        env:
+          SURFSHARK_WG_CONFIG: ${{ secrets.SURFSHARK_WG_CONFIG }}
+        run: bash scripts/connect_surfshark_wireguard.sh >/dev/null 2>&1
+      - name: Compare same pages
+        run: |
+          test -n "$VPN_BEFORE_IP" && test -n "$VPN_EXIT_IP" && test "$VPN_BEFORE_IP" != "$VPN_EXIT_IP" || exit 1
+          python "$RUNNER_TEMP/check.py" vpn
+      - name: Disconnect
+        if: always()
+        run: |
+          sudo wg-quick down surfshark >/dev/null 2>&1 || true
+          sudo rm -f /etc/wireguard/surfshark.conf
