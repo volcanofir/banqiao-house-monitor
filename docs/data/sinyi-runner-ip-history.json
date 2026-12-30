@@ -1,29 +1,8 @@
 {
   "description": "GitHub Actions runner public egress IP samples and approximate GeoIP locations for Sinyi Banqiao 16-store workflow.",
   "locationAccuracy": "Approximate IP geolocation; not a precise host/runner location.",
-  "updatedAtUtc": "2026-12-30T00:13:15+00:00",
+  "updatedAtUtc": "2026-12-30T01:26:33+00:00",
   "entries": [
-    {
-      "sampledAtUtc": "2026-10-24T11:17:31+00:00",
-      "runId": "40089302757",
-      "runAttempt": "1",
-      "workflow": "信義板橋 16 店相對店資料",
-      "runnerOs": "Linux",
-      "ip": "20.169.66.90",
-      "ipVersion": 4,
-      "status": "ok",
-      "locationNote": "Approximate GeoIP database location, not a physical runner or GPS location.",
-      "geoProvider": "ipwho.is",
-      "country": "United States",
-      "countryCode": "US",
-      "region": "Arizona",
-      "city": "Phoenix",
-      "latitude": 33.4483757,
-      "longitude": -112.0740433,
-      "isp": "Microsoft Corporation",
-      "org": "Microsoft Corporation",
-      "asn": 8075
-    },
     {
       "sampledAtUtc": "2026-10-24T16:05:07+00:00",
       "runId": "40109905323",
@@ -10502,6 +10481,27 @@
       "isp": "Microsoft Corporation",
       "org": "Microsoft Corporation",
       "asn": 8075
+    },
+    {
+      "sampledAtUtc": "2026-12-30T01:00:47+00:00",
+      "runId": "52650724384",
+      "runAttempt": "1",
+      "workflow": "信義板橋 16 店相對店資料",
+      "runnerOs": "Linux",
+      "ip": "3.42.157.142",
+      "ipVersion": 4,
+      "status": "ok",
+      "locationNote": "Approximate GeoIP database location, not a physical runner or GPS location.",
+      "geoProvider": "ipwho.is",
+      "country": "United States",
+      "countryCode": "US",
+      "region": "Oregon",
+      "city": "Boardman",
+      "latitude": 45.8398578,
+      "longitude": -119.7005791,
+      "isp": "Amazon.com Inc",
+      "org": "Amazon Data Services Ireland Limited",
+      "asn": 16509
     }
   ]
 }
