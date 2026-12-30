@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     timeout-minutes: 50
     steps:
       - name: Checkout repository
@@ -57,7 +57,9 @@ jobs:
           import json
           from pathlib import Path
           d=json.loads(Path('docs/company/sinyi-banqiao-stores.json').read_text(encoding='utf-8'))
-          assert d['storeCount'] == 16
+          assert d['storeCount'] == len(d['stores']) == len({s['storeCode'] for s in d['stores']}) == 16
+          assert all(int(s['totalCount']) > 0 for s in d['stores'])
+          assert sum(int(s['totalCount']) for s in d['stores']) == len(d['listings']) == d['totalStoreListings']
           assert d['healthyStoreCount'] == 16, d.get('failures')
           assert not d.get('failures'), d.get('failures')
           assert all(x.get('status') == 'ok' for x in d['stores'])
