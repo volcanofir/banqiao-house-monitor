@@ -31,40 +31,50 @@ def number(value):
     except Exception:
         return None
 
-def fetch_store(code,name):
-    last=None
-    for attempt in range(1,4):
+def get_page(session,url):
+    for i,limit in enumerate((8,12,15)):
         try:
-            seen=set(); rows_all=[]; pages=[]; total=None
-            for page in range(1,MAX_PAGES+1):
-                url=f"{store_url(code,name)}/publish-desc/{page}"
-                r=requests.get(url,headers=HEADERS,timeout=30)
+            with session.get(url,headers=HEADERS,timeout=(limit,25),allow_redirects=False) as r:
                 r.raise_for_status()
-                tag=BeautifulSoup(r.text,"html.parser").find("script",id="__NEXT_DATA__")
-                if not tag or not tag.string:
-                    raise RuntimeError("__NEXT_DATA__ missing")
-                payload=json.loads(tag.string)
-                reducer=(((payload.get("props") or {}).get("initialReduxState") or {}).get("buyReducer") or {})
-                page_rows=reducer.get("list") or []
-                if total is None:
-                    total=int(reducer.get("totalCnt") or 0)
-                added=0
-                for item in page_rows:
-                    hid=str(item.get("houseNo") or "").strip()
-                    if not hid or hid in seen:
-                        continue
-                    seen.add(hid); rows_all.append(item); added+=1
-                pages.append({"page":page,"parsed":len(page_rows),"added":added,"uniqueTotal":len(seen)})
-                if len(seen)>=total or not page_rows:
-                    break
-            if total is None or len(seen)!=total:
-                raise RuntimeError(f"incomplete {len(seen)}/{total}")
-            return rows_all,total,pages,attempt
-        except Exception as exc:
-            last=exc
-            if attempt<3:
-                time.sleep(attempt*2)
-    raise RuntimeError(str(last))
+                if r.status_code!=200:
+                    raise RuntimeError(f"unexpected HTTP {r.status_code}")
+                return r.text,i+1
+        except requests.exceptions.Timeout as exc:
+            print(f"Sinyi {type(exc).__name__}, attempt {i+1}/3",flush=True)
+            if i==2:
+                raise
+            time.sleep((5,10)[i])
+
+def fetch_store(code,name,session):
+    seen=set(); rows_all=[]; pages=[]; total=None; attempt=1
+    for page in range(1,MAX_PAGES+1):
+        url=f"{store_url(code,name)}/publish-desc/{page}"
+        html,tries=get_page(session,url)
+        attempt=max(attempt,tries)
+        tag=BeautifulSoup(html,"html.parser").find("script",id="__NEXT_DATA__")
+        if not tag or not tag.string:
+            raise RuntimeError("__NEXT_DATA__ missing")
+        reducer=json.loads(tag.string)["props"]["initialReduxState"]["buyReducer"]
+        page_rows=reducer["list"]
+        count=int(reducer["totalCnt"])
+        if reducer.get("houseLoading") or not isinstance(page_rows,list) or count<=0:
+            raise RuntimeError("empty or unfinished store, retain previous data")
+        if total is None:
+            total=count
+        if count!=total or not page_rows:
+            raise RuntimeError("store changed or incomplete during pagination")
+        for item in page_rows:
+            hid=str(item.get("houseNo") or "").strip()
+            if not hid or hid in seen or item.get("isOff") is True:
+                raise RuntimeError("invalid, duplicate or inactive listing")
+            seen.add(hid)
+            rows_all.append(item)
+        pages.append({"page":page,"parsed":len(page_rows),"added":len(page_rows),"uniqueTotal":len(seen)})
+        if len(seen)>=total:
+            break
+    if len(seen)!=total:
+        raise RuntimeError(f"incomplete {len(seen)}/{total}")
+    return rows_all,total,pages,attempt
 
 def parse_dt(value):
     try:
@@ -73,6 +83,10 @@ def parse_dt(value):
         return None
 
 def main():
+    with requests.Session() as session:
+        collect(session)
+
+def collect(session):
     updated=datetime.now(timezone.utc).isoformat(timespec="seconds")
     previous={}
     if OUT.exists():
@@ -86,7 +100,7 @@ def main():
     stores=[]; listings=[]; failures=[]
     for code,name in STORES:
         try:
-            raw,total,pages,attempt=fetch_store(code,name)
+            raw,total,pages,attempt=fetch_store(code,name,session)
             for item in raw:
                 hid=str(item.get("houseNo") or "").strip()
                 ident=f"{code}:{hid}"
@@ -119,16 +133,10 @@ def main():
             })
             print(code,name,total)
         except Exception as exc:
-            failures.append({"storeCode":code,"storeName":name,"error":str(exc)})
-            stores.append({
-                "storeCode":code,"storeName":name,"status":"error",
-                "totalCount":0,"sourceTotalCount":None,
-                "sourceUrl":store_url(code,name),
-                "branchUrl":f"https://www.sinyi.com.tw/branch/{code}-store",
-                "error":str(exc),
-            })
-            print(code,name,"ERROR",exc)
+            raise RuntimeError(f"{code} {name}: {exc}; previous snapshot retained") from exc
 
+    if len(stores)!=16 or not listings:
+        raise RuntimeError("Incomplete store coverage")
     # Only a complete successful 16-store crawl is allowed to create
     # new/removal events. This prevents transient crawl failures from becoming
     # false market changes.
@@ -227,9 +235,9 @@ def main():
         "recentRemoved":recent_removed,
     }
     OUT.parent.mkdir(parents=True,exist_ok=True)
-    OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
-    if failures:
-        raise RuntimeError(json.dumps(failures,ensure_ascii=False))
+    tmp=OUT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
+    tmp.replace(OUT)
 
 if __name__=="__main__":
     main()
