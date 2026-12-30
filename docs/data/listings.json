@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T20:07:29+00:00",
+  "updatedAt": "2026-12-30T21:59:42+00:00",
   "watchRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -11,47 +11,48 @@
   ],
   "runs": {
     "591": {
-      "checkedAt": "2026-12-30T01:11:07+00:00",
+      "checkedAt": "2026-12-30T21:59:42+00:00",
       "status": "ok",
-      "totalCount": 185,
+      "totalCount": 184,
       "newCount": 0,
       "removedCount": 0,
-      "message": "591 GitHub 原始網路出口桌面 API 完整成功 7/7 路段，共 178 筆。；原始唯一刊登 865 筆，顯示去重後 185 筆（104 組案件，共合併 651 筆重複刊登）。",
+      "message": "591 GitHub 原始網路出口桌面 API 完整成功 7/7 路段，共 185 筆。；原始唯一刊登 878 筆，顯示去重後 184 筆（105 組案件，共合併 665 筆重複刊登）。",
       "logs": [
         "591 桌面入口 HTTP 200；頁面站台 sale.591.com.tw",
         "591 桌面入口已取得 T591_TOKEN cookie",
-        "591 桌面 API 回報售屋總數 5950",
-        "591 桌面 API 第 1 頁：30/5950 已掃描（API 回傳 33），七路段 2 筆",
-        "591 桌面 API 第 10 頁：300/5950 已掃描（API 回傳 312），七路段 15 筆",
-        "591 桌面 API 第 20 頁：600/5950 已掃描（API 回傳 622），七路段 27 筆",
-        "591 桌面 API 第 30 頁：900/5950 已掃描（API 回傳 932），七路段 32 筆",
-        "591 桌面 API 第 40 頁：1200/5950 已掃描（API 回傳 1242），七路段 39 筆",
-        "591 桌面 API 第 50 頁：1500/5950 已掃描（API 回傳 1552），七路段 50 筆",
-        "591 桌面 API 第 60 頁：1800/5950 已掃描（API 回傳 1862），七路段 62 筆",
-        "591 桌面 API 第 70 頁：2100/5950 已掃描（API 回傳 2172），七路段 71 筆",
-        "591 桌面 API 第 80 頁：2400/5950 已掃描（API 回傳 2482），七路段 74 筆",
-        "591 桌面 API 第 90 頁：2700/5950 已掃描（API 回傳 2792），七路段 78 筆",
-        "591 桌面 API 第 100 頁：3000/5950 已掃描（API 回傳 3102），七路段 90 筆",
-        "591 桌面 API 第 110 頁：3300/5950 已掃描（API 回傳 3412），七路段 97 筆",
-        "591 桌面 API 第 120 頁：3600/5950 已掃描（API 回傳 3722），七路段 111 筆",
-        "591 桌面 API 第 130 頁：3900/5950 已掃描（API 回傳 4032），七路段 122 筆",
-        "591 桌面 API 第 140 頁：4200/5950 已掃描（API 回傳 4342），七路段 129 筆",
-        "591 桌面 API 第 150 頁：4500/5950 已掃描（API 回傳 4652），七路段 135 筆",
-        "591 桌面 API 第 160 頁：4800/5950 已掃描（API 回傳 4962），七路段 146 筆",
-        "591 桌面 API 第 170 頁：5100/5950 已掃描（API 回傳 5272），七路段 154 筆",
-        "591 桌面 API 第 180 頁：5400/5950 已掃描（API 回傳 5582），七路段 163 筆",
-        "591 桌面 API 第 190 頁：5700/5950 已掃描（API 回傳 5892），七路段 170 筆",
-        "591 桌面 API 第 199 頁：5950/5950 已掃描（API 回傳 6151），七路段 178 筆",
-        "591 direct egress verification: {'板橋區三民路二段': 56, '板橋區中山路二段': 91, '板橋區三民路一段': 18, '板橋區萬安街': 7, '板橋區光復街': 2, '板橋區翠華街': 3, '板橋區林森街': 1}",
-        "591 重建式去重：原始唯一刊登 865 筆，104 組案件，共合併 651 筆重複刊登，顯示 185 筆；本輪實際新案件 0 筆。"
+        "591 桌面 API 回報售屋總數 6010",
+        "591 桌面 API 第 1 頁：30/6010 已掃描（API 回傳 33），七路段 1 筆",
+        "591 桌面 API 第 10 頁：300/6010 已掃描（API 回傳 312），七路段 8 筆",
+        "591 桌面 API 第 20 頁：600/6010 已掃描（API 回傳 622），七路段 15 筆",
+        "591 桌面 API 第 30 頁：900/6010 已掃描（API 回傳 932），七路段 24 筆",
+        "591 桌面 API 第 40 頁：1200/6010 已掃描（API 回傳 1242），七路段 38 筆",
+        "591 桌面 API 第 50 頁：1500/6010 已掃描（API 回傳 1552），七路段 51 筆",
+        "591 桌面 API 第 60 頁：1800/6010 已掃描（API 回傳 1862），七路段 63 筆",
+        "591 桌面 API 第 70 頁：2100/6010 已掃描（API 回傳 2172），七路段 65 筆",
+        "591 桌面 API 第 80 頁：2400/6010 已掃描（API 回傳 2482），七路段 67 筆",
+        "591 桌面 API 第 90 頁：2700/6010 已掃描（API 回傳 2792），七路段 79 筆",
+        "591 桌面 API 第 100 頁：3000/6010 已掃描（API 回傳 3102），七路段 89 筆",
+        "591 桌面 API 第 110 頁：3300/6010 已掃描（API 回傳 3412），七路段 97 筆",
+        "591 桌面 API 第 120 頁：3600/6010 已掃描（API 回傳 3722），七路段 106 筆",
+        "591 桌面 API 第 130 頁：3900/6010 已掃描（API 回傳 4032），七路段 112 筆",
+        "591 桌面 API 第 140 頁：4200/6010 已掃描（API 回傳 4342），七路段 123 筆",
+        "591 桌面 API 第 150 頁：4500/6010 已掃描（API 回傳 4652），七路段 135 筆",
+        "591 桌面 API 第 160 頁：4800/6010 已掃描（API 回傳 4962），七路段 141 筆",
+        "591 桌面 API 第 170 頁：5100/6010 已掃描（API 回傳 5272），七路段 155 筆",
+        "591 桌面 API 第 180 頁：5400/6010 已掃描（API 回傳 5582），七路段 167 筆",
+        "591 桌面 API 第 190 頁：5700/6010 已掃描（API 回傳 5892），七路段 177 筆",
+        "591 桌面 API 第 200 頁：6000/6010 已掃描（API 回傳 6202），七路段 184 筆",
+        "591 桌面 API 第 201 頁：6010/6010 已掃描（API 回傳 6213），七路段 185 筆",
+        "591 direct egress verification: {'板橋區三民路二段': 59, '板橋區中山路二段': 95, '板橋區三民路一段': 15, '板橋區萬安街': 9, '板橋區光復街': 2, '板橋區翠華街': 4, '板橋區林森街': 1}",
+        "591 重建式去重：原始唯一刊登 878 筆，105 組案件，共合併 665 筆重複刊登，顯示 184 筆；本輪實際新案件 0 筆。"
       ],
       "mode": "playwright_api",
-      "dedupeRemoved": 651,
-      "dedupeGroups": 104,
-      "dedupeRawUniqueCount": 865
+      "dedupeRemoved": 665,
+      "dedupeGroups": 105,
+      "dedupeRawUniqueCount": 878
     },
     "信義房屋": {
-      "checkedAt": "2026-12-30T20:00:29+00:00",
+      "checkedAt": "2026-12-30T21:45:28+00:00",
       "status": "error",
       "totalCount": 69,
       "newCount": 0,
@@ -70,7 +71,7 @@
       "authMode": "runtime_browser_issued_not_persisted"
     },
     "priceTracking": {
-      "checkedAt": "2026-12-30T20:07:29+00:00",
+      "checkedAt": "2026-12-30T21:59:42+00:00",
       "changedCount": 14,
       "message": "本輪偵測到 14 筆案件價格異動。",
       "version": 3,
@@ -172,7 +173,7 @@
       "sourcePublishedAt": 1798445809,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-29T21:16:05+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-29T21:16:05+00:00",
       "active": true,
       "removedAt": null,
@@ -238,7 +239,7 @@
       "sourcePublishedAt": 1798394173,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-29T21:16:05+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-29T21:16:05+00:00",
       "active": true,
       "removedAt": null,
@@ -264,7 +265,7 @@
       "sourcePublishedAt": 1798281340,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-27T15:11:44+00:00",
-      "lastSeenAt": "2026-12-29T23:45:13+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-27T15:11:44+00:00",
       "active": true,
       "removedAt": null,
@@ -330,7 +331,7 @@
       "sourcePublishedAt": 1798222103,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-25T19:11:08+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-25T19:11:08+00:00",
       "active": true,
       "removedAt": null,
@@ -396,7 +397,7 @@
       "sourcePublishedAt": 1798194393,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-25T23:10:21+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-25T23:10:21+00:00",
       "active": true,
       "removedAt": null,
@@ -405,79 +406,6 @@
         {
           "price": 1600,
           "at": "2026-12-25T23:10:21+00:00"
-        }
-      ]
-    },
-    {
-      "id": "591:21484507",
-      "source": "591",
-      "houseId": "21484507",
-      "road": "板橋區三民路二段",
-      "title": "🏡國泰三民家園",
-      "address": "三民路二段居仁巷",
-      "price": "2888萬",
-      "size": "31.94坪",
-      "url": "https://m.591.com.tw/v2/sale/21484507",
-      "postTime": 1798190807,
-      "sourcePublishedAt": 1798190807,
-      "sourcePublishedAtType": "posttime",
-      "firstSeenAt": "2026-12-25T15:11:09+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
-      "newAt": null,
-      "active": true,
-      "removedAt": null,
-      "mergedListingCount": 2,
-      "mergedDuplicateCount": 1,
-      "mergedActiveListingCount": 2,
-      "mergedListingIds": [
-        "591:21484507",
-        "591:21503959"
-      ],
-      "mergedListings": [
-        {
-          "id": "591:21484507",
-          "source": "591",
-          "houseId": "21484507",
-          "road": "板橋區三民路二段",
-          "title": "🏡國泰三民家園",
-          "address": "三民路二段居仁巷",
-          "price": "2888萬",
-          "size": "31.94坪",
-          "url": "https://m.591.com.tw/v2/sale/21484507",
-          "postTime": 1798190807,
-          "sourcePublishedAt": null,
-          "sourcePublishedAtType": null,
-          "firstSeenAt": "2026-12-25T15:11:09+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
-          "newAt": "2026-12-25T15:11:09+00:00",
-          "active": true,
-          "removedAt": null
-        },
-        {
-          "id": "591:21503959",
-          "source": "591",
-          "houseId": "21503959",
-          "road": "板橋區三民路二段",
-          "title": "允碩嚴選板橋國泰三民家園1樓三房兩衛免爬樓梯",
-          "address": "三民路二段居仁巷",
-          "price": "2888萬",
-          "size": "31.94坪",
-          "url": "https://m.591.com.tw/v2/sale/21503959",
-          "postTime": 1798542534,
-          "sourcePublishedAt": null,
-          "sourcePublishedAtType": null,
-          "firstSeenAt": "2026-12-29T22:45:33+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
-          "newAt": "2026-12-29T22:45:33+00:00",
-          "active": true,
-          "removedAt": null
-        }
-      ],
-      "effectivePrice": 2888,
-      "priceHistory": [
-        {
-          "price": 2888,
-          "at": "2026-12-25T15:11:09+00:00"
         }
       ]
     },
@@ -495,7 +423,7 @@
       "sourcePublishedAt": 1798181424,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-25T15:11:09+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -521,7 +449,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-25T15:11:09+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-25T15:11:09+00:00",
           "active": true,
           "removedAt": null
@@ -531,7 +459,7 @@
           "source": "591",
           "houseId": "21487359",
           "road": "板橋區三民路二段",
-          "title": "#專任🔴埔墘漂亮頂加#三民路🔴",
+          "title": "#專任🔴埔墘三民路漂亮頂加🔴前後陽台天然瓦斯#",
           "address": "三民路二段153巷",
           "price": "1480萬",
           "size": "24.47坪",
@@ -540,7 +468,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-26T23:21:12+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-26T23:21:12+00:00",
           "active": true,
           "removedAt": null
@@ -634,7 +562,7 @@
       "sourcePublishedAt": 1798010168,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-23T15:11:23+00:00",
-      "lastSeenAt": "2026-12-29T23:45:13+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-23T15:11:23+00:00",
       "active": true,
       "removedAt": null,
@@ -660,7 +588,7 @@
       "sourcePublishedAt": 1797641018,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-19T18:11:10+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-19T18:11:10+00:00",
       "active": true,
       "removedAt": null,
@@ -686,7 +614,7 @@
       "sourcePublishedAt": 1797587096,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-18T22:31:37+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-18T22:31:37+00:00",
       "active": true,
       "removedAt": null,
@@ -738,7 +666,7 @@
       "sourcePublishedAt": 1797044302,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -804,7 +732,7 @@
       "sourcePublishedAt": 1796955807,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -856,7 +784,7 @@
       "sourcePublishedAt": 1796803310,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -1021,7 +949,7 @@
       "sourcePublishedAt": 1796698536,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-17T18:11:48+00:00",
-      "lastSeenAt": "2026-12-29T23:45:13+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-17T18:11:48+00:00",
       "active": true,
       "removedAt": null,
@@ -1057,7 +985,7 @@
       "sourcePublishedAt": 1796465350,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -1105,7 +1033,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-19T18:11:10+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-19T18:11:10+00:00",
           "active": true,
           "removedAt": null
@@ -1143,7 +1071,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-19T22:40:09+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-19T22:40:09+00:00",
           "active": true,
           "removedAt": null
@@ -1162,7 +1090,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-18T19:06:57+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-18T19:06:57+00:00",
           "active": true,
           "removedAt": null
@@ -1230,7 +1158,7 @@
       "sourcePublishedAt": 1796133098,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -1427,7 +1355,7 @@
       "sourcePublishedAt": 1795676848,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -1453,7 +1381,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -1472,7 +1400,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-26T23:21:12+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-26T23:21:12+00:00",
           "active": true,
           "removedAt": null
@@ -1503,32 +1431,6 @@
       ]
     },
     {
-      "id": "591:21320044",
-      "source": "591",
-      "houseId": "21320044",
-      "road": "板橋區三民路二段",
-      "title": "獨家❤️三民二樓美寓💎黃金2樓",
-      "address": "三民路二段正隆巷巷",
-      "price": "1288萬",
-      "size": "25.41坪",
-      "url": "https://m.591.com.tw/v2/sale/21320044",
-      "postTime": 1795591894,
-      "sourcePublishedAt": 1795591894,
-      "sourcePublishedAtType": "posttime",
-      "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
-      "newAt": "2026-12-16T22:25:11+00:00",
-      "active": true,
-      "removedAt": null,
-      "effectivePrice": 1288,
-      "priceHistory": [
-        {
-          "price": 1288,
-          "at": "2026-12-16T22:25:11+00:00"
-        }
-      ]
-    },
-    {
       "id": "591:21319538",
       "source": "591",
       "houseId": "21319538",
@@ -1542,7 +1444,7 @@
       "sourcePublishedAt": 1795588597,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -1568,7 +1470,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -1587,7 +1489,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-24T21:25:38+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-24T21:25:38+00:00",
           "active": true,
           "removedAt": null
@@ -1615,7 +1517,7 @@
       "sourcePublishedAt": 1795527001,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -1667,7 +1569,7 @@
       "sourcePublishedAt": 1795327738,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -1693,7 +1595,7 @@
       "sourcePublishedAt": 1795317173,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -1720,7 +1622,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -1739,7 +1641,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -1758,7 +1660,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-26T23:21:12+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-26T23:21:12+00:00",
           "active": true,
           "removedAt": null
@@ -1786,7 +1688,7 @@
       "sourcePublishedAt": 1795314324,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -1812,7 +1714,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -1831,7 +1733,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T22:45:33+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T22:45:33+00:00",
           "active": true,
           "removedAt": null
@@ -1859,7 +1761,7 @@
       "sourcePublishedAt": 1795244079,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -1885,7 +1787,7 @@
       "sourcePublishedAt": 1795240696,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -1911,7 +1813,7 @@
       "sourcePublishedAt": 1795174053,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -1937,7 +1839,7 @@
       "sourcePublishedAt": 1795164559,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -1963,16 +1865,17 @@
       "sourcePublishedAt": 1794991073,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 2,
-      "mergedDuplicateCount": 1,
-      "mergedActiveListingCount": 2,
+      "mergedListingCount": 3,
+      "mergedDuplicateCount": 2,
+      "mergedActiveListingCount": 3,
       "mergedListingIds": [
         "591:21281549",
-        "591:21350020"
+        "591:21287767",
+        "591:21320044"
       ],
       "mergedListings": [
         {
@@ -1989,27 +1892,46 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
         },
         {
-          "id": "591:21350020",
+          "id": "591:21287767",
           "source": "591",
-          "houseId": "21350020",
+          "houseId": "21287767",
           "road": "板橋區三民路二段",
-          "title": "板橋三民二樓美寓格局方正輕鬆成家",
-          "address": "三民路二段正隆巷",
+          "title": "⭐️婕宜⭐板橋三民二樓黃金優質美寓",
+          "address": "三民路二段",
           "price": "1288萬",
           "size": "25.41坪",
-          "url": "https://m.591.com.tw/v2/sale/21350020",
-          "postTime": 1796104753,
+          "url": "https://m.591.com.tw/v2/sale/21287767",
+          "postTime": 1795080205,
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
-          "firstSeenAt": "2026-12-29T21:16:05+00:00",
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:21320044",
+          "source": "591",
+          "houseId": "21320044",
+          "road": "板橋區三民路二段",
+          "title": "獨家❤️三民二樓美寓💎黃金2樓",
+          "address": "三民路二段正隆巷巷",
+          "price": "1288萬",
+          "size": "25.41坪",
+          "url": "https://m.591.com.tw/v2/sale/21320044",
+          "postTime": 1795591894,
+          "sourcePublishedAt": 1795591894,
+          "sourcePublishedAtType": "posttime",
+          "firstSeenAt": "2026-12-16T22:25:11+00:00",
           "lastSeenAt": "2026-12-30T01:11:07+00:00",
-          "newAt": "2026-12-29T21:16:05+00:00",
+          "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
         }
@@ -2036,7 +1958,7 @@
       "sourcePublishedAt": 1794893244,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -2062,7 +1984,7 @@
       "sourcePublishedAt": 1794830490,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -2138,7 +2060,7 @@
       "sourcePublishedAt": 1794560479,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -2166,7 +2088,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -2185,7 +2107,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-27T15:11:44+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-27T15:11:44+00:00",
           "active": true,
           "removedAt": null
@@ -2204,7 +2126,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -2223,7 +2145,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:42:24+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:42:24+00:00",
           "active": true,
           "removedAt": null
@@ -2251,7 +2173,7 @@
       "sourcePublishedAt": 1794538976,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-29T23:45:13+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -2277,10 +2199,57 @@
       "sourcePublishedAt": 1794394723,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
-      "newAt": "2026-12-16T22:25:11+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
+      "newAt": null,
       "active": true,
       "removedAt": null,
+      "mergedListingCount": 2,
+      "mergedDuplicateCount": 1,
+      "mergedActiveListingCount": 2,
+      "mergedListingIds": [
+        "591:21240027",
+        "591:25561190"
+      ],
+      "mergedListings": [
+        {
+          "id": "591:21240027",
+          "source": "591",
+          "houseId": "21240027",
+          "road": "板橋區三民路二段",
+          "title": "正三民路上大馬路1樓🍏現況為店鋪用🍎有挑高增建夾層",
+          "address": "三民路二段",
+          "price": "4880萬",
+          "size": "29.33坪",
+          "url": "https://m.591.com.tw/v2/sale/21240027",
+          "postTime": 1794394723,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-16T22:25:11+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-16T22:25:11+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:25561190",
+          "source": "591",
+          "houseId": "25561190",
+          "road": "板橋區三民路二段",
+          "title": "正三民路上大馬路1樓🍏現況為店鋪用🍎有挑高增建夾層",
+          "address": "三民路二段",
+          "price": "4880萬",
+          "size": "29.33坪",
+          "url": "https://m.591.com.tw/v2/sale/25561190",
+          "postTime": 1794394723,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
+          "active": true,
+          "removedAt": null
+        }
+      ],
       "effectivePrice": 4880,
       "priceHistory": [
         {
@@ -2311,7 +2280,7 @@
       "previousEffectivePrice": 1480,
       "priceChangeAmount": 8,
       "priceChangeDirection": "up",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1480,
@@ -2331,7 +2300,7 @@
         },
         {
           "price": 1488,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "up",
           "change": 8
         }
@@ -2351,7 +2320,7 @@
       "sourcePublishedAt": 1794210150,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -2414,6 +2383,99 @@
       ]
     },
     {
+      "id": "591:21206219",
+      "source": "591",
+      "houseId": "21206219",
+      "road": "板橋區三民路二段",
+      "title": "🏅️豪毅精選🏆【國泰三民家園】稀有一樓三房誠意出售",
+      "address": "三民路二段居仁巷",
+      "price": "2888萬",
+      "size": "31.93坪",
+      "url": "https://m.591.com.tw/v2/sale/21206219",
+      "postTime": 1793941396,
+      "sourcePublishedAt": 1793941396,
+      "sourcePublishedAtType": "posttime",
+      "firstSeenAt": "2026-12-25T15:11:09+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
+      "newAt": null,
+      "active": true,
+      "removedAt": null,
+      "mergedListingCount": 3,
+      "mergedDuplicateCount": 2,
+      "mergedActiveListingCount": 3,
+      "mergedListingIds": [
+        "591:21206219",
+        "591:21484507",
+        "591:21503959"
+      ],
+      "mergedListings": [
+        {
+          "id": "591:21206219",
+          "source": "591",
+          "houseId": "21206219",
+          "road": "板橋區三民路二段",
+          "title": "🏅️豪毅精選🏆【國泰三民家園】稀有一樓三房誠意出售",
+          "address": "三民路二段居仁巷",
+          "price": "2888萬",
+          "size": "31.93坪",
+          "url": "https://m.591.com.tw/v2/sale/21206219",
+          "postTime": 1793941396,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:21484507",
+          "source": "591",
+          "houseId": "21484507",
+          "road": "板橋區三民路二段",
+          "title": "🏡國泰三民家園",
+          "address": "三民路二段居仁巷",
+          "price": "2888萬",
+          "size": "31.94坪",
+          "url": "https://m.591.com.tw/v2/sale/21484507",
+          "postTime": 1798190807,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-25T15:11:09+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-25T15:11:09+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:21503959",
+          "source": "591",
+          "houseId": "21503959",
+          "road": "板橋區三民路二段",
+          "title": "允碩嚴選板橋國泰三民家園1樓三房兩衛免爬樓梯",
+          "address": "三民路二段居仁巷",
+          "price": "2888萬",
+          "size": "31.94坪",
+          "url": "https://m.591.com.tw/v2/sale/21503959",
+          "postTime": 1798542534,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-29T22:45:33+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-29T22:45:33+00:00",
+          "active": true,
+          "removedAt": null
+        }
+      ],
+      "effectivePrice": 2888,
+      "priceHistory": [
+        {
+          "price": 2888,
+          "at": "2026-12-25T15:11:09+00:00"
+        }
+      ]
+    },
+    {
       "id": "591:21201112",
       "source": "591",
       "houseId": "21201112",
@@ -2427,7 +2489,7 @@
       "sourcePublishedAt": 1793865325,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -2505,7 +2567,7 @@
       "sourcePublishedAt": 1793541119,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -2531,7 +2593,7 @@
       "sourcePublishedAt": 1793498359,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": "2026-12-16T22:25:11+00:00",
       "active": true,
       "removedAt": null,
@@ -2877,7 +2939,7 @@
       "previousEffectivePrice": 1288,
       "priceChangeAmount": 8,
       "priceChangeDirection": "down",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1288,
@@ -2885,7 +2947,7 @@
         },
         {
           "price": 1280,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "down",
           "change": 8
         }
@@ -2941,16 +3003,17 @@
       "sourcePublishedAt": 1792654093,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-22T10:46:37+00:00",
-      "lastSeenAt": "2026-12-29T23:15:11+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 2,
-      "mergedDuplicateCount": 1,
-      "mergedActiveListingCount": 2,
+      "mergedListingCount": 3,
+      "mergedDuplicateCount": 2,
+      "mergedActiveListingCount": 3,
       "mergedListingIds": [
         "591:21124016",
-        "591:21482057"
+        "591:21482057",
+        "591:25813196"
       ],
       "mergedListings": [
         {
@@ -2986,8 +3049,27 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-25T15:11:09+00:00",
-          "lastSeenAt": "2026-12-29T23:15:11+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-25T15:11:09+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:25813196",
+          "source": "591",
+          "houseId": "25813196",
+          "road": "板橋區中山路二段",
+          "title": "✨獨家胖護士✨破盤最便宜稀有釋出2+1房車",
+          "address": "中山路二段565巷",
+          "price": "2298萬",
+          "size": "40.06坪",
+          "url": "https://m.591.com.tw/v2/sale/25813196",
+          "postTime": 1798169303,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
           "active": true,
           "removedAt": null
         }
@@ -3050,7 +3132,7 @@
       "sourcePublishedAt": 1792502478,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-17T22:08:03+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -3176,7 +3258,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-18T19:06:57+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-18T19:06:57+00:00",
           "active": true,
           "removedAt": null
@@ -3205,7 +3287,7 @@
       "previousEffectivePrice": 2458,
       "priceChangeAmount": 92,
       "priceChangeDirection": "up",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 2550,
@@ -3219,7 +3301,7 @@
         },
         {
           "price": 2550,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "up",
           "change": 92
         }
@@ -3239,19 +3321,18 @@
       "sourcePublishedAt": 1792477635,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 5,
-      "mergedDuplicateCount": 4,
-      "mergedActiveListingCount": 5,
+      "mergedListingCount": 4,
+      "mergedDuplicateCount": 3,
+      "mergedActiveListingCount": 4,
       "mergedListingIds": [
         "591:21111325",
         "591:21228992",
         "591:21315108",
-        "591:21323982",
-        "591:21347874"
+        "591:21323982"
       ],
       "mergedListings": [
         {
@@ -3268,7 +3349,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -3287,7 +3368,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:16:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:16:05+00:00",
           "active": true,
           "removedAt": null
@@ -3306,7 +3387,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-22T23:11:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-22T23:11:05+00:00",
           "active": true,
           "removedAt": null
@@ -3325,27 +3406,8 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:16:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:16:05+00:00",
-          "active": true,
-          "removedAt": null
-        },
-        {
-          "id": "591:21347874",
-          "source": "591",
-          "houseId": "21347874",
-          "road": "板橋區中山路二段",
-          "title": "板橋頤和邦採光二房",
-          "address": "中山路二段505巷",
-          "price": "1988萬",
-          "size": "26.46坪",
-          "url": "https://m.591.com.tw/v2/sale/21347874",
-          "postTime": 1796090955,
-          "sourcePublishedAt": null,
-          "sourcePublishedAtType": null,
-          "firstSeenAt": "2026-12-30T01:11:07+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
-          "newAt": "2026-12-30T01:11:07+00:00",
           "active": true,
           "removedAt": null
         }
@@ -3372,7 +3434,7 @@
       "sourcePublishedAt": 1792477349,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-20T09:16:29+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -3419,7 +3481,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -3573,19 +3635,20 @@
       "sourcePublishedAt": 1792376634,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-30T04:46:38+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 5,
-      "mergedDuplicateCount": 4,
-      "mergedActiveListingCount": 5,
+      "mergedListingCount": 6,
+      "mergedDuplicateCount": 5,
+      "mergedActiveListingCount": 6,
       "mergedListingIds": [
         "591:21102350",
         "591:21118108",
         "591:21118152",
         "591:21120389",
-        "591:21243493"
+        "591:21243493",
+        "591:21509759"
       ],
       "mergedListings": [
         {
@@ -3678,8 +3741,27 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:21509759",
+          "source": "591",
+          "houseId": "21509759",
+          "road": "板橋區中山路二段",
+          "title": "青埔簡柏昇~中山名門2加1房~屋主誠售",
+          "address": "中山路二段565巷",
+          "price": "2298萬",
+          "size": "43.08坪",
+          "url": "https://m.591.com.tw/v2/sale/21509759",
+          "postTime": 1798634667,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
           "active": true,
           "removedAt": null
         }
@@ -3688,7 +3770,7 @@
       "previousEffectivePrice": 2300,
       "priceChangeAmount": 2,
       "priceChangeDirection": "down",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 2300,
@@ -3696,7 +3778,7 @@
         },
         {
           "price": 2298,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "down",
           "change": 2
         }
@@ -3848,7 +3930,7 @@
       "sourcePublishedAt": 1791983387,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-14T16:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -3959,7 +4041,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -4016,7 +4098,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -4054,7 +4136,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -4073,7 +4155,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:16:05+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:16:05+00:00",
           "active": true,
           "removedAt": null
@@ -4624,7 +4706,7 @@
       "sourcePublishedAt": 1791184559,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-05T10:31:37+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -4689,7 +4771,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T18:11:48+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T18:11:48+00:00",
           "active": true,
           "removedAt": null
@@ -4890,7 +4972,7 @@
       "sourcePublishedAt": 1790932756,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-12-16T22:25:11+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -4917,7 +4999,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-19T18:11:10+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-19T18:11:10+00:00",
           "active": true,
           "removedAt": null
@@ -4936,7 +5018,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-30T01:11:07+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-30T01:11:07+00:00",
           "active": true,
           "removedAt": null
@@ -4955,7 +5037,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -5121,7 +5203,7 @@
       "sourcePublishedAt": 1790493393,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -5255,7 +5337,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -5388,7 +5470,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-25T15:11:09+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-25T15:11:09+00:00",
           "active": true,
           "removedAt": null
@@ -5426,7 +5508,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -5436,7 +5518,7 @@
       "previousEffectivePrice": 1598,
       "priceChangeAmount": 78,
       "priceChangeDirection": "down",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1598,
@@ -5444,7 +5526,7 @@
         },
         {
           "price": 1520,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "down",
           "change": 78
         }
@@ -5623,7 +5705,7 @@
       "sourcePublishedAt": 1790154862,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -5670,7 +5752,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-19T22:40:09+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-19T22:40:09+00:00",
           "active": true,
           "removedAt": null
@@ -5689,7 +5771,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-18T19:06:57+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-18T19:06:57+00:00",
           "active": true,
           "removedAt": null
@@ -5708,7 +5790,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-23T15:11:23+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-23T15:11:23+00:00",
           "active": true,
           "removedAt": null
@@ -5746,7 +5828,7 @@
       "sourcePublishedAt": 1790154833,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-09T05:33:13+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -5794,7 +5876,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-23T15:11:23+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-23T15:11:23+00:00",
           "active": true,
           "removedAt": null
@@ -6250,7 +6332,7 @@
       "sourcePublishedAt": 1789709627,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -6356,7 +6438,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -6403,7 +6485,7 @@
       "sourcePublishedAt": 1789702327,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-29T23:45:13+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -6449,7 +6531,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-19T18:11:10+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-19T18:11:10+00:00",
           "active": true,
           "removedAt": null
@@ -6625,7 +6707,7 @@
       "sourcePublishedAt": 1789611308,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -6690,7 +6772,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -6744,7 +6826,7 @@
       "sourcePublishedAt": 1789473257,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -6789,7 +6871,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -6893,7 +6975,7 @@
       "sourcePublishedAt": 1789363126,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -7041,7 +7123,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -7060,7 +7142,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -7108,7 +7190,7 @@
       "previousEffectivePrice": 1598,
       "priceChangeAmount": 590,
       "priceChangeDirection": "up",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1598,
@@ -7116,7 +7198,7 @@
         },
         {
           "price": 2188,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "up",
           "change": 590
         }
@@ -7259,7 +7341,7 @@
       "sourcePublishedAt": 1789124820,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -7304,7 +7386,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T18:11:48+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T18:11:48+00:00",
           "active": true,
           "removedAt": null
@@ -7394,7 +7476,7 @@
       "sourcePublishedAt": 1789033327,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -7440,7 +7522,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -7513,7 +7595,7 @@
       "sourcePublishedAt": 1789013811,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-11T05:32:51+00:00",
-      "lastSeenAt": "2026-12-29T23:45:13+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -7559,7 +7641,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -7704,7 +7786,7 @@
       "sourcePublishedAt": 1788753551,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -7772,7 +7854,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -7810,7 +7892,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -7935,7 +8017,7 @@
       "sourcePublishedAt": 1788607903,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-29T12:16:18+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -8126,7 +8208,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -8183,7 +8265,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -8202,7 +8284,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T18:11:48+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T18:11:48+00:00",
           "active": true,
           "removedAt": null
@@ -8221,7 +8303,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -8240,7 +8322,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:15:11+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -8627,7 +8709,7 @@
       "sourcePublishedAt": 1787714565,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -8715,7 +8797,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -8753,7 +8835,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -9002,13 +9084,13 @@
       "sourcePublishedAt": 1787534869,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-13T10:03:03+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 24,
-      "mergedDuplicateCount": 23,
-      "mergedActiveListingCount": 23,
+      "mergedListingCount": 25,
+      "mergedDuplicateCount": 24,
+      "mergedActiveListingCount": 24,
       "mergedListingIds": [
         "591:20782935",
         "591:20902152",
@@ -9024,6 +9106,7 @@
         "591:21139292",
         "591:25379054",
         "591:21277219",
+        "591:25543186",
         "591:21294725",
         "591:25567885",
         "591:25554868",
@@ -9297,8 +9380,27 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T18:11:48+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T18:11:48+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:25543186",
+          "source": "591",
+          "houseId": "25543186",
+          "road": "板橋區中山路二段",
+          "title": "中信雅媚🌹獨家高樓景觀4米5花園社區美居~找我好談價",
+          "address": "中山路二段89巷",
+          "price": "1786萬",
+          "size": "24.68坪",
+          "url": "https://m.591.com.tw/v2/sale/25543186",
+          "postTime": 1794926852,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
           "active": true,
           "removedAt": null
         },
@@ -9316,7 +9418,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -9497,7 +9599,7 @@
       "previousEffectivePrice": 1786,
       "priceChangeAmount": 28,
       "priceChangeDirection": "down",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1786,
@@ -9517,7 +9619,7 @@
         },
         {
           "price": 1758,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "down",
           "change": 28
         }
@@ -9537,7 +9639,7 @@
       "sourcePublishedAt": 1787458984,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -9786,7 +9888,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -9805,7 +9907,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -9843,7 +9945,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -10049,7 +10151,7 @@
       "sourcePublishedAt": 1787307292,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -10235,7 +10337,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-25T23:10:21+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-25T23:10:21+00:00",
           "active": true,
           "removedAt": null
@@ -10254,7 +10356,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-27T15:11:44+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-27T15:11:44+00:00",
           "active": true,
           "removedAt": null
@@ -10264,7 +10366,7 @@
       "previousEffectivePrice": 1298,
       "priceChangeAmount": 100,
       "priceChangeDirection": "down",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1298,
@@ -10284,7 +10386,7 @@
         },
         {
           "price": 1198,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "down",
           "change": 100
         }
@@ -10304,7 +10406,7 @@
       "sourcePublishedAt": 1787305484,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -10354,7 +10456,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -10570,19 +10672,20 @@
       "sourcePublishedAt": 1787207827,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 5,
-      "mergedDuplicateCount": 4,
-      "mergedActiveListingCount": 4,
+      "mergedListingCount": 6,
+      "mergedDuplicateCount": 5,
+      "mergedActiveListingCount": 5,
       "mergedListingIds": [
         "591:20765893",
         "591:21130617",
         "591:21173569",
         "591:25410768",
-        "591:21276972"
+        "591:21276972",
+        "591:21507015"
       ],
       "mergedListings": [
         {
@@ -10637,7 +10740,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -10679,6 +10782,25 @@
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
+        },
+        {
+          "id": "591:21507015",
+          "source": "591",
+          "houseId": "21507015",
+          "road": "板橋區三民路一段",
+          "title": "板橋三民路近中山路口埔墘收租8套房",
+          "address": "三民路一段",
+          "price": "2100萬",
+          "size": "39.86坪",
+          "url": "https://m.591.com.tw/v2/sale/21507015",
+          "postTime": 1798610092,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
+          "active": true,
+          "removedAt": null
         }
       ],
       "effectivePrice": 2100,
@@ -10703,7 +10825,7 @@
       "sourcePublishedAt": 1787132609,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-02T06:16:59+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -10922,7 +11044,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -10998,7 +11120,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -11036,7 +11158,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -11055,7 +11177,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -11112,7 +11234,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -11131,7 +11253,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -11216,7 +11338,7 @@
       "sourcePublishedAt": 1787041030,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -11446,7 +11568,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -11465,7 +11587,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T18:11:48+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T18:11:48+00:00",
           "active": true,
           "removedAt": null
@@ -11484,7 +11606,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -11541,7 +11663,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-19T18:11:10+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-19T18:11:10+00:00",
           "active": true,
           "removedAt": null
@@ -11605,7 +11727,7 @@
       "sourcePublishedAt": 1786778502,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -11971,7 +12093,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-18T02:14:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-18T02:14:05+00:00",
           "active": true,
           "removedAt": null
@@ -12018,7 +12140,7 @@
       "sourcePublishedAt": 1786766036,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-29T23:45:13+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -12064,7 +12186,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-26T23:21:12+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-26T23:21:12+00:00",
           "active": true,
           "removedAt": null
@@ -12329,7 +12451,7 @@
       "previousEffectivePrice": 1198,
       "priceChangeAmount": 100,
       "priceChangeDirection": "up",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1198,
@@ -12337,7 +12459,7 @@
         },
         {
           "price": 1298,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "up",
           "change": 100
         }
@@ -12357,7 +12479,7 @@
       "sourcePublishedAt": 1786702703,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-29T23:45:13+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -12422,7 +12544,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T22:08:03+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T22:08:03+00:00",
           "active": true,
           "removedAt": null
@@ -13205,13 +13327,13 @@
       "sourcePublishedAt": 1786535378,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 8,
-      "mergedDuplicateCount": 7,
-      "mergedActiveListingCount": 7,
+      "mergedListingCount": 9,
+      "mergedDuplicateCount": 8,
+      "mergedActiveListingCount": 8,
       "mergedListingIds": [
         "591:20722634",
         "591:20783952",
@@ -13220,7 +13342,8 @@
         "591:21157902",
         "591:25452766",
         "591:21504184",
-        "591:25805929"
+        "591:25805929",
+        "591:21507576"
       ],
       "mergedListings": [
         {
@@ -13374,6 +13497,25 @@
           "newAt": "2026-12-29T22:45:33+00:00",
           "active": true,
           "removedAt": null
+        },
+        {
+          "id": "591:21507576",
+          "source": "591",
+          "houseId": "21507576",
+          "road": "板橋區三民路二段",
+          "title": "★國泰建設★獨棟邊間漂亮大四房",
+          "address": "三民路二段正泰七巷",
+          "price": "1598萬",
+          "size": "36.54坪",
+          "url": "https://m.591.com.tw/v2/sale/21507576",
+          "postTime": 1798614052,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
+          "active": true,
+          "removedAt": null
         }
       ],
       "effectivePrice": 1598,
@@ -13408,7 +13550,7 @@
       "sourcePublishedAt": 1786509982,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -13473,7 +13615,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-27T15:11:44+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-27T15:11:44+00:00",
           "active": true,
           "removedAt": null
@@ -13677,7 +13819,7 @@
       "sourcePublishedAt": 1786364080,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -13722,7 +13864,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -13863,7 +14005,7 @@
       "sourcePublishedAt": 1786337168,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -13889,7 +14031,7 @@
       "sourcePublishedAt": 1786334755,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -14034,7 +14176,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:16:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:16:05+00:00",
           "active": true,
           "removedAt": null
@@ -14062,7 +14204,7 @@
       "sourcePublishedAt": 1786174182,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -14132,7 +14274,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-09-28T03:01:45+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": null,
           "active": true,
           "removedAt": null
@@ -14227,7 +14369,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -14265,7 +14407,7 @@
       "sourcePublishedAt": 1786106253,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -14354,7 +14496,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -14373,7 +14515,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -14440,7 +14582,7 @@
       "previousEffectivePrice": 1750,
       "priceChangeAmount": 30,
       "priceChangeDirection": "up",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1750,
@@ -14448,7 +14590,7 @@
         },
         {
           "price": 1780,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "up",
           "change": 30
         }
@@ -14468,7 +14610,7 @@
       "sourcePublishedAt": 1786103514,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -14644,7 +14786,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -14682,7 +14824,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -14701,7 +14843,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -14758,7 +14900,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T18:11:48+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T18:11:48+00:00",
           "active": true,
           "removedAt": null
@@ -14815,7 +14957,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -14834,7 +14976,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -14863,7 +15005,7 @@
       "previousEffectivePrice": 1180,
       "priceChangeAmount": 100,
       "priceChangeDirection": "down",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1180,
@@ -14871,7 +15013,7 @@
         },
         {
           "price": 1080,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "down",
           "change": 100
         }
@@ -15046,7 +15188,7 @@
       "previousEffectivePrice": 4288,
       "priceChangeAmount": 212,
       "priceChangeDirection": "up",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 4288,
@@ -15054,7 +15196,7 @@
         },
         {
           "price": 4500,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "up",
           "change": 212
         }
@@ -15323,7 +15465,7 @@
       "sourcePublishedAt": 1786072040,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -15389,7 +15531,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -15601,7 +15743,7 @@
       "sourcePublishedAt": 1785844477,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -15989,7 +16131,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -16074,13 +16216,13 @@
       "sourcePublishedAt": 1785837264,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-10-17T10:31:42+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 16,
-      "mergedDuplicateCount": 15,
-      "mergedActiveListingCount": 16,
+      "mergedListingCount": 17,
+      "mergedDuplicateCount": 16,
+      "mergedActiveListingCount": 17,
       "mergedListingIds": [
         "591:20668273",
         "591:20993248",
@@ -16097,7 +16239,8 @@
         "591:25618991",
         "591:21402409",
         "591:25753429",
-        "591:21456489"
+        "591:21456489",
+        "591:21507406"
       ],
       "mergedListings": [
         {
@@ -16190,7 +16333,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-10-30T04:46:38+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-10-30T04:46:38+00:00",
           "active": true,
           "removedAt": null
@@ -16247,7 +16390,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -16285,7 +16428,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -16323,7 +16466,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:15:11+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -16361,7 +16504,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -16399,8 +16542,27 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-19T18:11:10+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-19T18:11:10+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:21507406",
+          "source": "591",
+          "houseId": "21507406",
+          "road": "板橋區中山路二段",
+          "title": "★板新捷運★漂亮裝潢美一樓",
+          "address": "中山路二段40巷",
+          "price": "1680萬",
+          "size": "26.91坪",
+          "url": "https://m.591.com.tw/v2/sale/21507406",
+          "postTime": 1798612936,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
           "active": true,
           "removedAt": null
         }
@@ -16510,7 +16672,7 @@
       "sourcePublishedAt": 1785676242,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -16643,7 +16805,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-10-01T14:53:30+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-10-01T14:53:30+00:00",
           "active": true,
           "removedAt": null
@@ -16795,7 +16957,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:15:11+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -16823,7 +16985,7 @@
       "sourcePublishedAt": 1785672344,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -16948,7 +17110,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-19T22:40:09+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-19T22:40:09+00:00",
           "active": true,
           "removedAt": null
@@ -17431,7 +17593,7 @@
       "previousEffectivePrice": 1692,
       "priceChangeAmount": 4,
       "priceChangeDirection": "down",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1692,
@@ -17439,7 +17601,7 @@
         },
         {
           "price": 1688,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "down",
           "change": 4
         }
@@ -17605,13 +17767,13 @@
       "sourcePublishedAt": 1785476795,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 72,
-      "mergedDuplicateCount": 71,
-      "mergedActiveListingCount": 72,
+      "mergedListingCount": 76,
+      "mergedDuplicateCount": 75,
+      "mergedActiveListingCount": 76,
       "mergedListingIds": [
         "591:20647208",
         "591:20654110",
@@ -17677,6 +17839,7 @@
         "591:25650230",
         "591:21380078",
         "591:25743472",
+        "591:25777422",
         "591:21404490",
         "591:21426427",
         "591:25713397",
@@ -17684,7 +17847,10 @@
         "591:21448322",
         "591:21473795",
         "591:25779116",
-        "591:21491923"
+        "591:21491923",
+        "591:21505983",
+        "591:21506153",
+        "591:21507664"
       ],
       "mergedListings": [
         {
@@ -17777,7 +17943,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-09-29T04:47:14+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-09-29T04:47:14+00:00",
           "active": true,
           "removedAt": null
@@ -18005,7 +18171,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-09-29T04:47:14+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-09-29T04:47:14+00:00",
           "active": true,
           "removedAt": null
@@ -18575,7 +18741,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -18613,7 +18779,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -18689,7 +18855,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -18708,7 +18874,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -18765,7 +18931,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -18803,7 +18969,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T18:11:48+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T18:11:48+00:00",
           "active": true,
           "removedAt": null
@@ -18879,7 +19045,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -18904,6 +19070,25 @@
           "removedAt": null
         },
         {
+          "id": "591:25777422",
+          "source": "591",
+          "houseId": "25777422",
+          "road": "板橋區中山路二段",
+          "title": "#埔墘皇冠🔴無敵景觀邊間4房雙車🔴一橋之隔到台北#",
+          "address": "中山路二段412巷",
+          "price": "4666萬",
+          "size": "83.75坪",
+          "url": "https://m.591.com.tw/v2/sale/25777422",
+          "postTime": 1796542326,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
           "id": "591:21404490",
           "source": "591",
           "houseId": "21404490",
@@ -18917,7 +19102,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -18936,7 +19121,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -18974,7 +19159,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -18993,7 +19178,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-18T15:11:26+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-18T15:11:26+00:00",
           "active": true,
           "removedAt": null
@@ -19012,7 +19197,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-23T05:12:20+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-23T05:12:20+00:00",
           "active": true,
           "removedAt": null
@@ -19054,6 +19239,63 @@
           "newAt": "2026-12-29T21:16:05+00:00",
           "active": true,
           "removedAt": null
+        },
+        {
+          "id": "591:21505983",
+          "source": "591",
+          "houseId": "21505983",
+          "road": "板橋區中山路二段",
+          "title": "無敵景觀戶🎀回家不想出門🚗4房2廳2衛🎀雙車位",
+          "address": "中山路二段412巷",
+          "price": "4666萬",
+          "size": "83.75坪",
+          "url": "https://m.591.com.tw/v2/sale/21505983",
+          "postTime": 1798600588,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:21506153",
+          "source": "591",
+          "houseId": "21506153",
+          "road": "板橋區中山路二段",
+          "title": "住商瑀恩🐻皇冠景觀🐻四房雙車位",
+          "address": "中山路二段412巷",
+          "price": "4666萬",
+          "size": "83.75坪",
+          "url": "https://m.591.com.tw/v2/sale/21506153",
+          "postTime": 1798603441,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:21507664",
+          "source": "591",
+          "houseId": "21507664",
+          "road": "板橋區中山路二段",
+          "title": "★高樓無敵景觀★方正邊間裝潢好美4房車",
+          "address": "中山路二段412巷",
+          "price": "4666萬",
+          "size": "83.75坪",
+          "url": "https://m.591.com.tw/v2/sale/21507664",
+          "postTime": 1798614671,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
+          "active": true,
+          "removedAt": null
         }
       ],
       "effectivePrice": 4666,
@@ -19078,7 +19320,7 @@
       "sourcePublishedAt": 1785476648,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -19145,7 +19387,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -19183,7 +19425,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-18T02:14:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-18T02:14:05+00:00",
           "active": true,
           "removedAt": null
@@ -19211,7 +19453,7 @@
       "sourcePublishedAt": 1785471233,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -19940,7 +20182,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -19959,7 +20201,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -20016,7 +20258,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:16:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:16:05+00:00",
           "active": true,
           "removedAt": null
@@ -20044,16 +20286,17 @@
       "sourcePublishedAt": 1785402531,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-25T19:11:08+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 2,
-      "mergedDuplicateCount": 1,
-      "mergedActiveListingCount": 2,
+      "mergedListingCount": 3,
+      "mergedDuplicateCount": 2,
+      "mergedActiveListingCount": 3,
       "mergedListingIds": [
         "591:20643126",
-        "591:21149865"
+        "591:21149865",
+        "591:21507933"
       ],
       "mergedListings": [
         {
@@ -20091,6 +20334,25 @@
           "firstSeenAt": "2026-10-28T06:46:37+00:00",
           "lastSeenAt": "2026-12-25T19:11:08+00:00",
           "newAt": "2026-10-28T06:46:37+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:21507933",
+          "source": "591",
+          "houseId": "21507933",
+          "road": "板橋區中山路二段",
+          "title": "板橋中山路二段透天店面",
+          "address": "中山路二段",
+          "price": "8280萬",
+          "size": "65.77坪",
+          "url": "https://m.591.com.tw/v2/sale/21507933",
+          "postTime": 1798616442,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
           "active": true,
           "removedAt": null
         }
@@ -20190,7 +20452,7 @@
       "sourcePublishedAt": 1785236900,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -20235,7 +20497,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -20565,7 +20827,7 @@
       "sourcePublishedAt": 1783924540,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -20676,7 +20938,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -20752,7 +21014,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -21139,7 +21401,7 @@
       "sourcePublishedAt": 1782923078,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -21327,7 +21589,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:16:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:16:05+00:00",
           "active": true,
           "removedAt": null
@@ -21346,7 +21608,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-23T15:11:23+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-23T15:11:23+00:00",
           "active": true,
           "removedAt": null
@@ -21365,7 +21627,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:16:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:16:05+00:00",
           "active": true,
           "removedAt": null
@@ -21384,7 +21646,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:16:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:16:05+00:00",
           "active": true,
           "removedAt": null
@@ -21505,13 +21767,13 @@
       "sourcePublishedAt": 1781862955,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
-      "mergedListingCount": 29,
-      "mergedDuplicateCount": 28,
-      "mergedActiveListingCount": 29,
+      "mergedListingCount": 30,
+      "mergedDuplicateCount": 29,
+      "mergedActiveListingCount": 30,
       "mergedListingIds": [
         "591:20416117",
         "591:20483840",
@@ -21534,6 +21796,7 @@
         "591:21261760",
         "591:21371799",
         "591:25650270",
+        "591:25648899",
         "591:21383490",
         "591:25665656",
         "591:25665463",
@@ -21805,7 +22068,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -21824,7 +22087,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T18:11:48+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T18:11:48+00:00",
           "active": true,
           "removedAt": null
@@ -21900,7 +22163,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-29T23:45:13+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -21919,7 +22182,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-17T18:11:48+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-17T18:11:48+00:00",
           "active": true,
           "removedAt": null
@@ -21940,6 +22203,25 @@
           "firstSeenAt": "2026-12-18T15:11:26+00:00",
           "lastSeenAt": "2026-12-18T15:11:26+00:00",
           "newAt": "2026-12-18T15:11:26+00:00",
+          "active": true,
+          "removedAt": null
+        },
+        {
+          "id": "591:25648899",
+          "source": "591",
+          "houseId": "25648899",
+          "road": "板橋區中山路二段",
+          "title": "-樸和專-馥華大台北近北市有屋況+平面車位",
+          "address": "中山路二段",
+          "price": "1598萬",
+          "size": "30.28坪",
+          "url": "https://m.591.com.tw/v2/sale/25648899",
+          "postTime": 1796379023,
+          "sourcePublishedAt": null,
+          "sourcePublishedAtType": null,
+          "firstSeenAt": "2026-12-30T21:59:42+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
+          "newAt": "2026-12-30T21:59:42+00:00",
           "active": true,
           "removedAt": null
         },
@@ -22014,7 +22296,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-16T22:25:11+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-16T22:25:11+00:00",
           "active": true,
           "removedAt": null
@@ -22052,7 +22334,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-20T18:25:55+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-20T18:25:55+00:00",
           "active": true,
           "removedAt": null
@@ -22090,7 +22372,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-12-29T21:16:05+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-12-29T21:16:05+00:00",
           "active": true,
           "removedAt": null
@@ -22100,7 +22382,7 @@
       "previousEffectivePrice": 1636,
       "priceChangeAmount": 38,
       "priceChangeDirection": "down",
-      "priceChangedAt": "2026-12-30T01:11:07+00:00",
+      "priceChangedAt": "2026-12-30T21:59:42+00:00",
       "priceHistory": [
         {
           "price": 1698,
@@ -22114,7 +22396,7 @@
         },
         {
           "price": 1598,
-          "at": "2026-12-30T01:11:07+00:00",
+          "at": "2026-12-30T21:59:42+00:00",
           "direction": "down",
           "change": 38
         }
@@ -22570,7 +22852,7 @@
       "sourcePublishedAt": 1777541557,
       "sourcePublishedAtType": "posttime",
       "firstSeenAt": "2026-09-28T03:01:45+00:00",
-      "lastSeenAt": "2026-12-30T01:11:07+00:00",
+      "lastSeenAt": "2026-12-30T21:59:42+00:00",
       "newAt": null,
       "active": true,
       "removedAt": null,
@@ -22615,7 +22897,7 @@
           "sourcePublishedAt": null,
           "sourcePublishedAtType": null,
           "firstSeenAt": "2026-10-29T13:46:58+00:00",
-          "lastSeenAt": "2026-12-30T01:11:07+00:00",
+          "lastSeenAt": "2026-12-30T21:59:42+00:00",
           "newAt": "2026-10-29T13:46:58+00:00",
           "active": true,
           "removedAt": null
@@ -26370,7 +26652,7 @@
     }
   ],
   "timeNormalization": {
-    "591RealPublishTimes": 213,
+    "591RealPublishTimes": 212,
     "sinyiRealPublishTimes": 103,
     "sinyiMissingPublishTimes": 2,
     "logs": [],
