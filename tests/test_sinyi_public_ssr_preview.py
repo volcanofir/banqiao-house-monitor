@@ -86,6 +86,48 @@ class PublicTransportTests(unittest.TestCase):
         self.assertEqual(opener.call_count, 1)
 
 
+class SessionTests(unittest.TestCase):
+    def test_live_path_uses_one_session_for_all_pages(self):
+        import sinyi_public_ssr_preview as src
+        with patch.object(src.requests, "Session") as factory:
+            session = factory.return_value.__enter__.return_value
+            def serve(url, **kw):
+                self.assertFalse(kw["allow_redirects"])
+                response = MagicMock(status_code=200, url=url)
+                response.__enter__.return_value = response
+                response.content = good(url[len(BASE):]).encode()
+                return response
+            session.get.side_effect = serve
+            rows, coverage = src.fetch_public_ssr(STAMP, pause=lambda _: None)
+            self.assertEqual((len(rows), len(coverage), session.get.call_count), (19,7,8))
+            factory.assert_called_once()
+            factory.return_value.__exit__.assert_called_once()
+
+    def test_control_only_after_timeout_exhaustion(self):
+        import sinyi_public_ssr_preview as src
+        session = MagicMock()
+        session.get.side_effect = src.requests.exceptions.ConnectTimeout()
+        delays = []
+        with patch.object(src, "control_check", return_value="HTTP 200") as check:
+            with self.assertRaises(src.requests.exceptions.ConnectTimeout):
+                src.pooled_page(session, "p", pause=delays.append)
+            check.assert_called_once()
+        self.assertEqual(delays, [5,10])
+        self.assertEqual(session.get.call_count, 3)
+
+    def test_denial_and_redirect_stop_immediately(self):
+        import sinyi_public_ssr_preview as src
+        for code in (302,403,429):
+            session = MagicMock()
+            response = session.get.return_value.__enter__.return_value
+            response.status_code = code
+            if code >= 400:
+                response.raise_for_status.side_effect = src.requests.exceptions.HTTPError()
+            with self.assertRaises((RuntimeError, src.requests.exceptions.HTTPError)):
+                src.pooled_page(session, "p", pause=lambda _: self.fail("retry"))
+            session.get.assert_called_once()
+
+
 class PublicSourceTests(unittest.TestCase):
     def test_complete_and_overlay(self):
         rows, coverage = fetch_public_ssr(STAMP, get=good, pause=lambda _:None)

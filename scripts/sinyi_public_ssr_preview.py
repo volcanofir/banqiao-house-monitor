@@ -1,5 +1,6 @@
 """Preview-only, complete public Sinyi road search; never bypass access failures."""
 import json
+import requests
 import re
 import time
 from urllib.error import HTTPError, URLError
@@ -59,6 +60,49 @@ def read_page(path, *, pause=time.sleep):
             pause(delay)
 
 
+def control_check():
+    """Single same-runner HTTPS comparison. Never use this response as inventory."""
+    try:
+        with urlopen(Request("https://volcanofir.github.io/banqiao-house-monitor/preview/",
+                             method="HEAD"), timeout=8) as response:
+            return f"HTTP {response.status}"
+    except HTTPError as exc:
+        return f"HTTP {exc.code}"
+    except OSError as exc:
+        return type(getattr(exc, "reason", exc)).__name__
+
+
+def pooled_page(session, path, *, pause=time.sleep):
+    """Reuse verified HTTPS connections across pages. No redirects or auth replay."""
+    url = BASE + path
+    label = unquote(path).split("/220-zip/", 1)[-1]
+    for attempt, connect_timeout in enumerate((8, 12, 15), 1):
+        started = time.monotonic()
+        try:
+            with session.get(url, timeout=(connect_timeout, 25), allow_redirects=False,
+                             headers={"User-Agent": "Mozilla/5.0 BanqiaoHouseMonitor/1.0",
+                                      "Accept": "text/html", "Cache-Control": "no-cache"}) as response:
+                print(f"Sinyi {label}: HTTP {response.status_code} "
+                      f"elapsed={time.monotonic()-started:.2f}s", flush=True)
+                response.raise_for_status()
+                if response.status_code != 200 or unquote(response.url) != unquote(url):
+                    raise RuntimeError("Sinyi public search returned unexpected status or URL")
+                return response.content.decode("utf-8")
+        except requests.exceptions.Timeout as exc:
+            phase = "connect" if isinstance(exc, requests.exceptions.ConnectTimeout) else "read"
+            print(f"Sinyi {label}: {phase} timeout attempt={attempt} "
+                  f"elapsed={time.monotonic()-started:.2f}s", flush=True)
+            if attempt == 3:
+                print(f"Sinyi {phase} timeout; Pages control={control_check()}; "
+                      "preserve previous verified snapshot", flush=True)
+                raise
+            pause(PAGE_BACKOFFS[attempt-1])
+        except requests.exceptions.ConnectionError as exc:
+            print(f"Sinyi {label} {type(exc).__name__}; "
+                  "preserve previous verified snapshot", flush=True)
+            raise
+
+
 def parse_page(html, path, page):
     match = re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
     if not match:
@@ -79,7 +123,11 @@ def parse_page(html, path, page):
     return total, rows
 
 
-def fetch_public_ssr(checked_at, get=read_page, pause=time.sleep):
+def fetch_public_ssr(checked_at, get=None, pause=time.sleep):
+    if get is None:
+        with requests.Session() as session:
+            return fetch_public_ssr(checked_at, get=lambda path: pooled_page(session, path, pause=pause),
+                                    pause=pause)
     results, receipts, global_ids = [], [], set()
     for road in core.WATCH_ROADS:
         keyword = road.replace("板橋區", "")
