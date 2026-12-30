@@ -2,6 +2,7 @@
 import json
 import re
 import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote
 from urllib.request import Request, urlopen
 
@@ -13,22 +14,49 @@ FLOOR_MODE = "sinyi_official_public_ssr"
 BASE = "https://www.sinyi.com.tw/"
 PAGE_SIZE = 18
 MAX_PAGES = 12
+# Retrying the identical public request is safe for a transient network timeout.
+# Do not retry an HTTP denial, challenge, redirect mismatch, or invalid payload.
+PAGE_TIMEOUTS = (25, 35, 45)
+PAGE_BACKOFFS = (5, 10)
 
 
 class RenderRequired(RuntimeError):
     """Public SSR explicitly says it has not completed loading."""
 
 
-def read_page(path):
+def read_page(path, *, pause=time.sleep):
     req = Request(BASE + path, headers={
         "User-Agent": "Mozilla/5.0 BanqiaoHouseMonitor/1.0",
         "Accept": "text/html",
         "Cache-Control": "no-cache",
     })
-    with urlopen(req, timeout=25) as response:
-        if response.status != 200 or unquote(response.geturl()) != unquote(BASE + path):
-            raise RuntimeError("Sinyi public search returned unexpected status or URL")
-        return response.read().decode("utf-8")
+    label = unquote(path).split("/220-zip/", 1)[-1]
+    for attempt, timeout in enumerate(PAGE_TIMEOUTS, start=1):
+        print(f"Sinyi public search {label}: attempt {attempt}/{len(PAGE_TIMEOUTS)} "
+              f"(timeout={timeout}s)", flush=True)
+        try:
+            with urlopen(req, timeout=timeout) as response:
+                if response.status != 200 or unquote(response.geturl()) != unquote(BASE + path):
+                    raise RuntimeError("Sinyi public search returned unexpected status or URL")
+                return response.read().decode("utf-8")
+        except HTTPError:
+            # Explicit HTTP failures, including 403/429, require no retry or alternate route.
+            raise
+        except (TimeoutError, URLError) as exc:
+            # urllib wraps a TCP connection timeout in URLError; a response read
+            # timeout may instead be raised directly. Other faults are not retried.
+            cause = exc.reason if isinstance(exc, URLError) else exc
+            if not isinstance(cause, TimeoutError):
+                raise
+            if attempt == len(PAGE_TIMEOUTS):
+                raise RuntimeError(
+                    f"Sinyi public search {label}: timed out after {attempt} attempts; "
+                    "preserve previous verified snapshot"
+                ) from exc
+            delay = PAGE_BACKOFFS[attempt - 1]
+            print(f"Sinyi public search {label}: timeout; retry same URL in {delay}s",
+                  flush=True)
+            pause(delay)
 
 
 def parse_page(html, path, page):

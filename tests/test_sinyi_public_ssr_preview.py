@@ -2,12 +2,13 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import unquote
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import monitor_pages as core
-from sinyi_public_ssr_preview import parse_page, fetch_public_ssr, RenderRequired, MODE
+from sinyi_public_ssr_preview import parse_page, fetch_public_ssr, read_page, RenderRequired, MODE, BASE, PAGE_TIMEOUTS, PAGE_BACKOFFS
 from refresh_sinyi_preview_source import build
 from check_preview_source_freshness import sinyi_snapshot_error
 from sinyi_preview_floor_enrich import overlay_verified_sinyi
@@ -33,6 +34,56 @@ def good(path):
     if ROAD.replace("板橋區","") in unquote(path):
         return html(path,page,19,[row(i) for i in (range(18) if page==1 else [18])])
     return html(path,page,0,[])
+
+
+class PublicTransportTests(unittest.TestCase):
+    def test_wrapped_and_direct_timeout_then_success(self):
+        path = "buy/list/NewTaipei-city/220-zip/test-keyword/publish-desc/1"
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.status = 200
+        response.geturl.return_value = BASE + path
+        response.read.return_value = b"verified page"
+        delays = []
+        with patch("sinyi_public_ssr_preview.urlopen", side_effect=[
+            URLError(TimeoutError("connect timed out")), TimeoutError("read timed out"), response
+        ]) as opener:
+            self.assertEqual(read_page(path, pause=delays.append), "verified page")
+        self.assertEqual(delays, list(PAGE_BACKOFFS))
+        self.assertEqual([call.kwargs["timeout"] for call in opener.call_args_list],
+                         list(PAGE_TIMEOUTS))
+        self.assertEqual({call.args[0].full_url for call in opener.call_args_list}, {BASE + path})
+
+    def test_exhausted_timeout_fails_closed(self):
+        delays = []
+        with patch("sinyi_public_ssr_preview.urlopen",
+                   side_effect=URLError(TimeoutError("timed out"))) as opener:
+            with self.assertRaisesRegex(RuntimeError, "preserve previous verified snapshot"):
+                read_page("p", pause=delays.append)
+        self.assertEqual(opener.call_count, len(PAGE_TIMEOUTS))
+        self.assertEqual(delays, list(PAGE_BACKOFFS))
+
+    def test_http_denial_or_other_network_failure_not_retried(self):
+        for error in (HTTPError(BASE+"p", 403, "Forbidden", {}, None),
+                      HTTPError(BASE+"p", 429, "Too Many Requests", {}, None),
+                      URLError("certificate failure")):
+            with self.subTest(error=error):
+                delays = []
+                with patch("sinyi_public_ssr_preview.urlopen", side_effect=error) as opener:
+                    with self.assertRaises(type(error)):
+                        read_page("p", pause=delays.append)
+                self.assertEqual(opener.call_count, 1)
+                self.assertEqual(delays, [])
+
+    def test_wrong_url_not_retried(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.status = 200
+        response.geturl.return_value = BASE + "unexpected"
+        with patch("sinyi_public_ssr_preview.urlopen", return_value=response) as opener:
+            with self.assertRaisesRegex(RuntimeError, "unexpected status or URL"):
+                read_page("p", pause=lambda _: self.fail("unexpected retry"))
+        self.assertEqual(opener.call_count, 1)
 
 
 class PublicSourceTests(unittest.TestCase):
