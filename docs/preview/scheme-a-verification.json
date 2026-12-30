@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-30T04:53:32+00:00",
+  "verifiedAt": "2026-12-30T05:01:54+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,16 +8,16 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-30T04:53:20+00:00",
+    "generatedAt": "2026-12-30T05:01:36+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-30T01:55:46+00:00",
-    "activeSinyiCount": 71,
-    "matchedOfficialCount": 71,
-    "appliedCount": 71,
-    "withStructuredFloorValueCount": 69,
+    "sourceRunCheckedAt": "2026-12-30T05:00:57+00:00",
+    "activeSinyiCount": 68,
+    "matchedOfficialCount": 68,
+    "appliedCount": 68,
+    "withStructuredFloorValueCount": 66,
     "withoutStructuredFloorValueCount": 2,
     "withoutStructuredFloorValueIds": [
       "18830N",
@@ -108,8 +108,8 @@
     "regroupedCount": 134,
     "mergedClusterCount": 47,
     "absorbedCount": 99,
-    "attachedToExistingGroupCount": 106,
-    "standaloneGroupCount": 28,
+    "attachedToExistingGroupCount": 104,
+    "standaloneGroupCount": 30,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -211,7 +211,7 @@
     "enabled": true,
     "reviewGroupCount": 18,
     "downgradedCount": 18,
-    "provisionalCrossPlatformGroupCount": 18,
+    "provisionalCrossPlatformGroupCount": 17,
     "reasonCounts": {
       "main_area_conflict": 38,
       "weak_identity": 7,
@@ -451,22 +451,6 @@
           {
             "aId": "樂屋:05b18034278488e",
             "bId": "5168:32185101",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          }
-        ]
-      },
-      {
-        "groupId": "GROUP:信義房屋:8593LS",
-        "activeListingCount": 3,
-        "reasonCounts": {
-          "main_area_conflict": 1
-        },
-        "examples": [
-          {
-            "aId": "樂屋:022adb356521425",
-            "bId": "樂屋:00f64534581142f",
             "reasons": [
               "main_area_conflict"
             ]
@@ -841,12 +825,28 @@
             ]
           }
         ]
+      },
+      {
+        "groupId": "GROUP:樂屋:022adb356521425",
+        "activeListingCount": 2,
+        "reasonCounts": {
+          "main_area_conflict": 1
+        },
+        "examples": [
+          {
+            "aId": "樂屋:022adb356521425",
+            "bId": "樂屋:00f64534581142f",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          }
+        ]
       }
     ],
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-30T04:53:32+00:00",
+    "auditedAt": "2026-12-30T05:01:54+00:00",
     "propertyGroupCount": 175,
     "companyListingCount": 72,
     "companyMatchCount": 31,
@@ -856,11 +856,11 @@
   },
   "snapshotCapturedAt": "2026-12-30T04:52:58+00:00",
   "companySnapshotCapturedAt": "2026-12-30T04:52:58+00:00",
-  "companyGapGeneratedAt": "2026-12-30T04:53:28+00:00",
+  "companyGapGeneratedAt": "2026-12-30T05:01:47+00:00",
   "browserListingCount": 72,
   "companyListingCount": 72,
   "propertyGroupCount": 175,
-  "rawListingCount": 986,
+  "rawListingCount": 983,
   "comparisonCount": 175,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -930,8 +930,8 @@
     "missing": 123,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 108,
-  "confirmedCrossPlatformMergedGroupCount": 90,
+  "crossPlatformMergedGroupCount": 106,
+  "confirmedCrossPlatformMergedGroupCount": 89,
   "crossSourceReviewCount": 7,
   "preview591Regroup": {
     "original591TopLevel": 103,
