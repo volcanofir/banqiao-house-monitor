@@ -72,11 +72,11 @@ def control_check():
         return type(getattr(exc, "reason", exc)).__name__
 
 
-def pooled_page(session, path, *, pause=time.sleep):
+def pooled_page(session, path, *, pause=time.sleep, limits=(8, 12, 15)):
     """Reuse verified HTTPS connections across pages. No redirects or auth replay."""
     url = BASE + path
     label = unquote(path).split("/220-zip/", 1)[-1]
-    for attempt, connect_timeout in enumerate((8, 12, 15), 1):
+    for attempt, connect_timeout in enumerate(limits, 1):
         started = time.monotonic()
         try:
             with session.get(url, timeout=(connect_timeout, 25), allow_redirects=False,
@@ -92,7 +92,7 @@ def pooled_page(session, path, *, pause=time.sleep):
             phase = "connect" if isinstance(exc, requests.exceptions.ConnectTimeout) else "read"
             print(f"Sinyi {label}: {phase} timeout attempt={attempt} "
                   f"elapsed={time.monotonic()-started:.2f}s", flush=True)
-            if attempt == 3:
+            if attempt == len(limits):
                 print(f"Sinyi {phase} timeout; Pages control={control_check()}; "
                       "preserve previous verified snapshot", flush=True)
                 raise
@@ -126,8 +126,22 @@ def parse_page(html, path, page):
 def fetch_public_ssr(checked_at, get=None, pause=time.sleep):
     if get is None:
         with requests.Session() as session:
-            return fetch_public_ssr(checked_at, get=lambda path: pooled_page(session, path, pause=pause),
-                                    pause=pause)
+            first_page = True
+            def read(path):
+                nonlocal first_page
+                try:
+                    html = pooled_page(session, path, pause=pause)
+                except requests.exceptions.ConnectTimeout:
+                    if not first_page:
+                        raise
+                    # Only the initial connection failed. Allow one longer cooling
+                    # period, then a single request to the same public page.
+                    print("Initial connection unavailable; one final check in 60s", flush=True)
+                    pause(60)
+                    html = pooled_page(session, path, pause=pause, limits=(20,))
+                first_page = False
+                return html
+            return fetch_public_ssr(checked_at, get=read, pause=pause)
     results, receipts, global_ids = [], [], set()
     for road in core.WATCH_ROADS:
         keyword = road.replace("板橋區", "")
