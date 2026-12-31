@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-31T19:09:29+00:00",
+  "verifiedAt": "2026-12-31T19:22:42+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-31T19:08:29+00:00",
+  "sourceDataUpdatedAt": "2026-12-31T19:22:13+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-31T19:09:14+00:00",
+    "generatedAt": "2026-12-31T19:22:30+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -185,14 +185,14 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 38,
+    "examinedCompanyMatchCount": 34,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "companyRecomputeGuard": {
     "enabled": true,
-    "examinedCompanyMatchCount": 38,
+    "examinedCompanyMatchCount": 34,
     "downgradedCount": 0,
     "groups": [],
     "rule": "independent scoring must confirm the same strong top candidate without a strong near-tie; otherwise review, never choose an alternative"
@@ -725,19 +725,19 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-31T19:09:29+00:00",
+    "auditedAt": "2026-12-31T19:22:42+00:00",
     "propertyGroupCount": 166,
-    "companyListingCount": 71,
-    "companyMatchCount": 30,
+    "companyListingCount": 65,
+    "companyMatchCount": 26,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
     "weakIdentityAlreadyMergedPairCount": 2278
   },
-  "snapshotCapturedAt": "2026-12-31T19:08:47+00:00",
-  "companySnapshotCapturedAt": "2026-12-31T19:08:47+00:00",
-  "companyGapGeneratedAt": "2026-12-31T19:09:23+00:00",
-  "browserListingCount": 71,
-  "companyListingCount": 71,
+  "snapshotCapturedAt": "2026-12-31T19:22:22+00:00",
+  "companySnapshotCapturedAt": "2026-12-31T19:22:22+00:00",
+  "companyGapGeneratedAt": "2026-12-31T19:22:37+00:00",
+  "browserListingCount": 65,
+  "companyListingCount": 65,
   "propertyGroupCount": 166,
   "rawListingCount": 969,
   "comparisonCount": 166,
@@ -751,9 +751,9 @@
     "板橋區翠華街"
   ],
   "roadCounts": {
-    "板橋區中山路二段": 31,
+    "板橋區中山路二段": 27,
     "板橋區三民路一段": 7,
-    "板橋區三民路二段": 27,
+    "板橋區三民路二段": 25,
     "板橋區翠華街": 0,
     "板橋區林森街": 1,
     "板橋區萬安街": 3,
@@ -804,9 +804,9 @@
     }
   },
   "counts": {
-    "company_match": 30,
+    "company_match": 26,
     "review": 18,
-    "missing": 118,
+    "missing": 122,
     "unavailable": 0
   },
   "crossPlatformMergedGroupCount": 104,
@@ -878,8 +878,8 @@
   },
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 71,
-    "afterCount": 71,
+    "beforeCount": 65,
+    "afterCount": 65,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -888,9 +888,9 @@
   },
   "candidateCount": 163,
   "candidatesWithFloor": 163,
-  "candidatesWithYcCaseId": 6,
+  "candidatesWithYcCaseId": 17,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-31T19:09:04+00:00",
+    "generatedAt": "2026-12-31T19:22:30+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
