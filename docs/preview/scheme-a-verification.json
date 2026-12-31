@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-31T20:33:18+00:00",
+  "verifiedAt": "2026-12-31T20:46:32+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,16 +8,16 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-31T20:32:59+00:00",
+    "generatedAt": "2026-12-31T20:46:14+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2026-12-31T17:15:45+00:00",
-    "activeSinyiCount": 69,
-    "matchedOfficialCount": 69,
-    "appliedCount": 69,
-    "withStructuredFloorValueCount": 67,
+    "sourceRunCheckedAt": "2026-12-31T20:45:44+00:00",
+    "activeSinyiCount": 49,
+    "matchedOfficialCount": 49,
+    "appliedCount": 49,
+    "withStructuredFloorValueCount": 47,
     "withoutStructuredFloorValueCount": 2,
     "withoutStructuredFloorValueIds": [
       "18830N",
@@ -98,8 +98,8 @@
     "regroupedCount": 130,
     "mergedClusterCount": 41,
     "absorbedCount": 86,
-    "attachedToExistingGroupCount": 101,
-    "standaloneGroupCount": 29,
+    "attachedToExistingGroupCount": 89,
+    "standaloneGroupCount": 41,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -386,36 +386,6 @@
         ]
       },
       {
-        "groupId": "GROUP:信義房屋:6956FJ",
-        "activeListingCount": 5,
-        "reasonCounts": {
-          "main_area_conflict": 3
-        },
-        "examples": [
-          {
-            "aId": "樂屋:056b7136753370a",
-            "bId": "樂屋:05b18034278488e",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          },
-          {
-            "aId": "樂屋:056b7136753370a",
-            "bId": "5168:32185101",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          },
-          {
-            "aId": "樂屋:05b18034278488e",
-            "bId": "5168:32185101",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          }
-        ]
-      },
-      {
         "groupId": "GROUP:信義房屋:5347JQ",
         "activeListingCount": 6,
         "reasonCounts": {
@@ -692,6 +662,36 @@
         ]
       },
       {
+        "groupId": "GROUP:591:21240027",
+        "activeListingCount": 4,
+        "reasonCounts": {
+          "main_area_conflict": 3
+        },
+        "examples": [
+          {
+            "aId": "樂屋:056b7136753370a",
+            "bId": "樂屋:05b18034278488e",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:056b7136753370a",
+            "bId": "5168:32185101",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:05b18034278488e",
+            "bId": "5168:32185101",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          }
+        ]
+      },
+      {
         "groupId": "GROUP:樂屋:06e9ff317887522",
         "activeListingCount": 4,
         "reasonCounts": {
@@ -725,21 +725,21 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-31T20:33:18+00:00",
+    "auditedAt": "2026-12-31T20:46:32+00:00",
     "propertyGroupCount": 166,
     "companyListingCount": 51,
     "companyMatchCount": 20,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 2278
+    "weakIdentityAlreadyMergedPairCount": 2263
   },
   "snapshotCapturedAt": "2026-12-31T20:32:47+00:00",
   "companySnapshotCapturedAt": "2026-12-31T20:32:47+00:00",
-  "companyGapGeneratedAt": "2026-12-31T20:33:10+00:00",
+  "companyGapGeneratedAt": "2026-12-31T20:46:25+00:00",
   "browserListingCount": 51,
   "companyListingCount": 51,
   "propertyGroupCount": 166,
-  "rawListingCount": 969,
+  "rawListingCount": 949,
   "comparisonCount": 166,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -809,9 +809,9 @@
     "missing": 129,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 104,
-  "confirmedCrossPlatformMergedGroupCount": 89,
-  "crossSourceReviewCount": 6,
+  "crossPlatformMergedGroupCount": 92,
+  "confirmedCrossPlatformMergedGroupCount": 77,
+  "crossSourceReviewCount": 4,
   "preview591Regroup": {
     "original591TopLevel": 91,
     "regrouped591TopLevel": 84,
