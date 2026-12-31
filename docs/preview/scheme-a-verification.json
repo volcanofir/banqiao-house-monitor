@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-31T16:08:33+00:00",
+  "verifiedAt": "2026-12-31T16:24:25+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-31T16:07:34+00:00",
+  "sourceDataUpdatedAt": "2026-12-31T16:23:30+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-31T16:08:14+00:00",
+    "generatedAt": "2026-12-31T16:24:12+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -30,15 +30,15 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-31T13:46:24+00:00",
+    "updatedAt": "2026-12-31T16:24:06+00:00",
     "status": "ok",
-    "totalCount": 226,
-    "uniqueListingCount": 226,
+    "totalCount": 217,
+    "uniqueListingCount": 217,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 117,
-        "pages": 7
+        "count": 112,
+        "pages": 6
       },
       {
         "road": "三民路一段",
@@ -47,7 +47,7 @@
       },
       {
         "road": "三民路二段",
-        "count": 61,
+        "count": 58,
         "pages": 4
       },
       {
@@ -67,7 +67,7 @@
       },
       {
         "road": "光復街",
-        "count": 11,
+        "count": 10,
         "pages": 1
       }
     ],
@@ -76,19 +76,29 @@
       "newIds": [],
       "priceChangeCount": 0,
       "priceChanges": [],
-      "removedCount": 0,
-      "removedIds": [],
-      "currentChangeCount": 0
+      "removedCount": 9,
+      "removedIds": [
+        "028f78340450853",
+        "044497352926068",
+        "046234351510700",
+        "05a940359539471",
+        "074726343419689",
+        "074b82347447378",
+        "0a3deb360608106",
+        "0dcb3434800147e",
+        "0ece1c354553983"
+      ],
+      "currentChangeCount": 9
     },
     "complete": true
   },
   "rakuyaGrouping": {
-    "inputCount": 226,
-    "regroupedCount": 134,
-    "mergedClusterCount": 44,
-    "absorbedCount": 92,
-    "attachedToExistingGroupCount": 103,
-    "standaloneGroupCount": 31,
+    "inputCount": 217,
+    "regroupedCount": 128,
+    "mergedClusterCount": 43,
+    "absorbedCount": 89,
+    "attachedToExistingGroupCount": 99,
+    "standaloneGroupCount": 29,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -192,7 +202,7 @@
     "downgradedCount": 18,
     "provisionalCrossPlatformGroupCount": 17,
     "reasonCounts": {
-      "main_area_conflict": 38,
+      "main_area_conflict": 35,
       "weak_identity": 9,
       "total_floor_conflict": 7,
       "community_uncertain": 17
@@ -623,10 +633,10 @@
       },
       {
         "groupId": "GROUP:591:20971644",
-        "activeListingCount": 9,
+        "activeListingCount": 8,
         "reasonCounts": {
           "community_uncertain": 2,
-          "main_area_conflict": 6
+          "main_area_conflict": 3
         },
         "examples": [
           {
@@ -651,13 +661,6 @@
             ]
           },
           {
-            "aId": "樂屋:021abf368025952",
-            "bId": "樂屋:044497352926068",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          },
-          {
             "aId": "樂屋:0b41ee368041851",
             "bId": "樂屋:014c7635624974c",
             "reasons": [
@@ -665,22 +668,8 @@
             ]
           },
           {
-            "aId": "樂屋:0b41ee368041851",
-            "bId": "樂屋:044497352926068",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          },
-          {
             "aId": "樂屋:0d5b1d366610468",
             "bId": "樂屋:014c7635624974c",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          },
-          {
-            "aId": "樂屋:0d5b1d366610468",
-            "bId": "樂屋:044497352926068",
             "reasons": [
               "main_area_conflict"
             ]
@@ -853,22 +842,22 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-31T16:08:33+00:00",
-    "propertyGroupCount": 169,
+    "auditedAt": "2026-12-31T16:24:25+00:00",
+    "propertyGroupCount": 167,
     "companyListingCount": 71,
     "companyMatchCount": 29,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 2306
+    "weakIdentityAlreadyMergedPairCount": 2292
   },
-  "snapshotCapturedAt": "2026-12-31T16:08:02+00:00",
-  "companySnapshotCapturedAt": "2026-12-31T16:08:02+00:00",
-  "companyGapGeneratedAt": "2026-12-31T16:08:26+00:00",
+  "snapshotCapturedAt": "2026-12-31T16:23:46+00:00",
+  "companySnapshotCapturedAt": "2026-12-31T16:23:46+00:00",
+  "companyGapGeneratedAt": "2026-12-31T16:24:19+00:00",
   "browserListingCount": 71,
   "companyListingCount": 71,
-  "propertyGroupCount": 169,
-  "rawListingCount": 987,
-  "comparisonCount": 169,
+  "propertyGroupCount": 167,
+  "rawListingCount": 978,
+  "comparisonCount": 167,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -934,11 +923,11 @@
   "counts": {
     "company_match": 29,
     "review": 21,
-    "missing": 119,
+    "missing": 117,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 103,
-  "confirmedCrossPlatformMergedGroupCount": 86,
+  "crossPlatformMergedGroupCount": 101,
+  "confirmedCrossPlatformMergedGroupCount": 84,
   "crossSourceReviewCount": 6,
   "preview591Regroup": {
     "original591TopLevel": 92,
@@ -1014,11 +1003,11 @@
     "removed": [],
     "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
   },
-  "candidateCount": 166,
-  "candidatesWithFloor": 166,
+  "candidateCount": 164,
+  "candidatesWithFloor": 164,
   "candidatesWithYcCaseId": 7,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-31T16:08:14+00:00",
+    "generatedAt": "2026-12-31T16:24:05+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
