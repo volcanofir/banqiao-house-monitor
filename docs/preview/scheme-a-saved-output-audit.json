@@ -1,22 +1,22 @@
 {
-  "auditedAt": "2026-12-31T19:22:42+00:00",
+  "auditedAt": "2026-12-31T19:38:31+00:00",
   "scheme": "A",
   "target": "exact canonical Preview files before atomic publish",
   "validator": "validate_scheme_a_preview_v3",
   "passed": true,
   "error": null,
   "companyGap": {
-    "generatedAt": "2026-12-31T19:22:37+00:00",
+    "generatedAt": "2026-12-31T19:38:26+00:00",
     "capturedAt": null,
     "verifiedAt": null,
-    "companySnapshotCapturedAt": "2026-12-31T19:22:22+00:00",
+    "companySnapshotCapturedAt": "2026-12-31T19:38:09+00:00",
     "listingCount": null,
-    "companyListingCount": 65,
+    "companyListingCount": 54,
     "propertyGroupCount": 166,
     "counts": {
-      "company_match": 26,
-      "review": 18,
-      "missing": 122,
+      "company_match": 20,
+      "review": 17,
+      "missing": 129,
       "unavailable": 0
     },
     "idIntegrityGuard": null,
@@ -26,7 +26,7 @@
     "safeFloorParser": true,
     "sinyiStructuredFloorMatching": true,
     "sinyiFloorEnrichment": {
-      "generatedAt": "2026-12-31T19:22:30+00:00",
+      "generatedAt": "2026-12-31T19:38:19+00:00",
       "previewOnly": true,
       "source": "Sinyi official public search Next.js listing state",
       "sourceRunMode": "official_public_next_data",
@@ -49,7 +49,7 @@
     "companyNearTieGuard": {
       "enabled": true,
       "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-      "examinedCompanyMatchCount": 34,
+      "examinedCompanyMatchCount": 28,
       "downgradedCount": 0,
       "remainingAutoNearTieCount": 0,
       "groups": []
@@ -57,17 +57,17 @@
   },
   "browserSnapshot": {
     "generatedAt": null,
-    "capturedAt": "2026-12-31T19:22:22+00:00",
+    "capturedAt": "2026-12-31T19:38:09+00:00",
     "verifiedAt": null,
     "companySnapshotCapturedAt": null,
-    "listingCount": 65,
+    "listingCount": 54,
     "companyListingCount": null,
     "propertyGroupCount": null,
     "counts": null,
     "idIntegrityGuard": {
       "enabled": true,
-      "beforeCount": 65,
-      "afterCount": 65,
+      "beforeCount": 54,
+      "afterCount": 54,
       "removedCount": 0,
       "collisionIds": [],
       "remainingCollisionIds": [],
@@ -85,21 +85,21 @@
   "verification": {
     "generatedAt": null,
     "capturedAt": null,
-    "verifiedAt": "2026-12-31T19:22:42+00:00",
-    "companySnapshotCapturedAt": "2026-12-31T19:22:22+00:00",
+    "verifiedAt": "2026-12-31T19:38:31+00:00",
+    "companySnapshotCapturedAt": "2026-12-31T19:38:09+00:00",
     "listingCount": null,
-    "companyListingCount": 65,
+    "companyListingCount": 54,
     "propertyGroupCount": 166,
     "counts": {
-      "company_match": 26,
-      "review": 18,
-      "missing": 122,
+      "company_match": 20,
+      "review": 17,
+      "missing": 129,
       "unavailable": 0
     },
     "idIntegrityGuard": {
       "enabled": true,
-      "beforeCount": 65,
-      "afterCount": 65,
+      "beforeCount": 54,
+      "afterCount": 54,
       "removedCount": 0,
       "collisionIds": [],
       "remainingCollisionIds": [],
@@ -112,7 +112,7 @@
     "safeFloorParser": true,
     "sinyiStructuredFloorMatching": true,
     "sinyiFloorEnrichment": {
-      "generatedAt": "2026-12-31T19:22:30+00:00",
+      "generatedAt": "2026-12-31T19:38:19+00:00",
       "previewOnly": true,
       "source": "Sinyi official public search Next.js listing state",
       "sourceRunMode": "official_public_next_data",
@@ -135,7 +135,7 @@
     "companyNearTieGuard": {
       "enabled": true,
       "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-      "examinedCompanyMatchCount": 34,
+      "examinedCompanyMatchCount": 28,
       "downgradedCount": 0,
       "remainingAutoNearTieCount": 0,
       "groups": []
