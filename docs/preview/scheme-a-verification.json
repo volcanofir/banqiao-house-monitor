@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2026-12-31T07:30:52+00:00",
+  "verifiedAt": "2026-12-31T07:56:53+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2026-12-31T07:30:03+00:00",
+  "sourceDataUpdatedAt": "2026-12-31T07:56:07+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2026-12-31T07:30:34+00:00",
+    "generatedAt": "2026-12-31T07:56:40+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -30,10 +30,10 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2026-12-31T05:09:10+00:00",
+    "updatedAt": "2026-12-31T07:56:33+00:00",
     "status": "ok",
-    "totalCount": 227,
-    "uniqueListingCount": 227,
+    "totalCount": 226,
+    "uniqueListingCount": 226,
     "roadCounts": [
       {
         "road": "中山路二段",
@@ -67,37 +67,32 @@
       },
       {
         "road": "光復街",
-        "count": 11,
+        "count": 10,
         "pages": 1
       }
     ],
     "changes": {
-      "newCount": 4,
+      "newCount": 1,
       "newIds": [
-        "021abf368025952",
-        "06a6f836802590a",
-        "0afaea368025844",
-        "0b7710368025037"
+        "0033da368128410"
       ],
       "priceChangeCount": 0,
       "priceChanges": [],
-      "removedCount": 4,
+      "removedCount": 2,
       "removedIds": [
-        "012381367742372",
-        "01b03f367743199",
-        "05f471367743314",
-        "0d725536774323e"
+        "0ab93b350771785",
+        "0abf25314143297"
       ],
-      "currentChangeCount": 8
+      "currentChangeCount": 3
     },
     "complete": true
   },
   "rakuyaGrouping": {
-    "inputCount": 227,
-    "regroupedCount": 134,
+    "inputCount": 226,
+    "regroupedCount": 135,
     "mergedClusterCount": 44,
-    "absorbedCount": 93,
-    "attachedToExistingGroupCount": 105,
+    "absorbedCount": 91,
+    "attachedToExistingGroupCount": 106,
     "standaloneGroupCount": 29,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
@@ -202,7 +197,7 @@
     "downgradedCount": 17,
     "provisionalCrossPlatformGroupCount": 17,
     "reasonCounts": {
-      "main_area_conflict": 37,
+      "main_area_conflict": 38,
       "weak_identity": 7,
       "total_floor_conflict": 7,
       "community_uncertain": 8
@@ -210,9 +205,9 @@
     "groups": [
       {
         "groupId": "GROUP:信義房屋:8606ZC",
-        "activeListingCount": 5,
+        "activeListingCount": 6,
         "reasonCounts": {
-          "main_area_conflict": 2
+          "main_area_conflict": 3
         },
         "examples": [
           {
@@ -225,6 +220,13 @@
           {
             "aId": "樂屋:0e4f6535819792a",
             "bId": "樂屋:0dc84d34704009b",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:0dc84d34704009b",
+            "bId": "樂屋:0033da368128410",
             "reasons": [
               "main_area_conflict"
             ]
@@ -770,21 +772,21 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2026-12-31T07:30:52+00:00",
+    "auditedAt": "2026-12-31T07:56:53+00:00",
     "propertyGroupCount": 170,
     "companyListingCount": 72,
     "companyMatchCount": 29,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 2279
+    "weakIdentityAlreadyMergedPairCount": 2262
   },
-  "snapshotCapturedAt": "2026-12-31T07:30:21+00:00",
-  "companySnapshotCapturedAt": "2026-12-31T07:30:21+00:00",
-  "companyGapGeneratedAt": "2026-12-31T07:30:45+00:00",
+  "snapshotCapturedAt": "2026-12-31T07:56:22+00:00",
+  "companySnapshotCapturedAt": "2026-12-31T07:56:22+00:00",
+  "companyGapGeneratedAt": "2026-12-31T07:56:48+00:00",
   "browserListingCount": 72,
   "companyListingCount": 72,
   "propertyGroupCount": 170,
-  "rawListingCount": 988,
+  "rawListingCount": 987,
   "comparisonCount": 170,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -935,7 +937,7 @@
   "candidatesWithFloor": 167,
   "candidatesWithYcCaseId": 7,
   "detailFloorEnrichment": {
-    "generatedAt": "2026-12-31T07:30:33+00:00",
+    "generatedAt": "2026-12-31T07:56:33+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 3,
     "cacheHitCount": 3,
