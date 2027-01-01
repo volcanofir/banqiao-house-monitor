@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2027-01-01T19:38:27+00:00",
+  "verifiedAt": "2027-01-01T19:53:22+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2027-01-01T19:37:55+00:00",
+  "sourceDataUpdatedAt": "2027-01-01T19:52:33+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2027-01-01T19:38:15+00:00",
+    "generatedAt": "2027-01-01T19:53:10+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -30,14 +30,14 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2027-01-01T17:08:30+00:00",
+    "updatedAt": "2027-01-01T19:53:05+00:00",
     "status": "ok",
     "totalCount": 189,
     "uniqueListingCount": 189,
     "roadCounts": [
       {
         "road": "中山路二段",
-        "count": 98,
+        "count": 99,
         "pages": 6
       },
       {
@@ -67,19 +67,20 @@
       },
       {
         "road": "光復街",
-        "count": 7,
+        "count": 6,
         "pages": 1
       }
     ],
     "changes": {
-      "newCount": 0,
-      "newIds": [],
+      "newCount": 1,
+      "newIds": [
+        "05519e366261875"
+      ],
       "priceChangeCount": 0,
       "priceChanges": [],
-      "removedCount": 2,
+      "removedCount": 1,
       "removedIds": [
-        "002b00360640514",
-        "08fb4c360661137"
+        "0ece1c354553983"
       ],
       "currentChangeCount": 2
     },
@@ -195,7 +196,7 @@
     "downgradedCount": 16,
     "provisionalCrossPlatformGroupCount": 15,
     "reasonCounts": {
-      "main_area_conflict": 31,
+      "main_area_conflict": 35,
       "weak_identity": 7,
       "total_floor_conflict": 7,
       "community_uncertain": 12
@@ -515,10 +516,10 @@
       },
       {
         "groupId": "GROUP:591:20971644",
-        "activeListingCount": 9,
+        "activeListingCount": 10,
         "reasonCounts": {
           "community_uncertain": 2,
-          "main_area_conflict": 4
+          "main_area_conflict": 8
         },
         "examples": [
           {
@@ -533,6 +534,34 @@
             "bId": "591:21413291",
             "reasons": [
               "community_uncertain"
+            ]
+          },
+          {
+            "aId": "樂屋:05519e366261875",
+            "bId": "樂屋:0306b6368277122",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:05519e366261875",
+            "bId": "樂屋:0d8a6e36821713d",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:05519e366261875",
+            "bId": "樂屋:0b41ee368041851",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:05519e366261875",
+            "bId": "樂屋:0d5b1d366610468",
+            "reasons": [
+              "main_area_conflict"
             ]
           },
           {
@@ -740,17 +769,17 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2027-01-01T19:38:27+00:00",
+    "auditedAt": "2027-01-01T19:53:22+00:00",
     "propertyGroupCount": 159,
     "companyListingCount": 58,
     "companyMatchCount": 21,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 2365
+    "weakIdentityAlreadyMergedPairCount": 2359
   },
-  "snapshotCapturedAt": "2027-01-01T19:38:04+00:00",
-  "companySnapshotCapturedAt": "2027-01-01T19:38:04+00:00",
-  "companyGapGeneratedAt": "2027-01-01T19:38:22+00:00",
+  "snapshotCapturedAt": "2027-01-01T19:52:50+00:00",
+  "companySnapshotCapturedAt": "2027-01-01T19:52:50+00:00",
+  "companyGapGeneratedAt": "2027-01-01T19:53:17+00:00",
   "browserListingCount": 58,
   "companyListingCount": 58,
   "propertyGroupCount": 159,
@@ -905,7 +934,7 @@
   "candidatesWithFloor": 156,
   "candidatesWithYcCaseId": 5,
   "detailFloorEnrichment": {
-    "generatedAt": "2027-01-01T19:38:15+00:00",
+    "generatedAt": "2027-01-01T19:53:05+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 2,
     "cacheHitCount": 2,
