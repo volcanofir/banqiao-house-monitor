@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2027-01-01T00:15:43+00:00",
-  "sourceDataUpdatedAt": "2027-01-01T00:14:58+00:00",
+  "generatedAt": "2027-01-01T00:37:36+00:00",
+  "sourceDataUpdatedAt": "2027-01-01T00:37:13+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
   "company": "永慶房屋",
   "companyDataSource": "永慶房仲網官方公開搜尋頁：Surfshark → Chromium → 實際渲染 DOM；缺樓層時同路徑開官方案件頁補值",
-  "companyListingCount": 53,
-  "companySnapshotCapturedAt": "2027-01-01T00:15:23+00:00",
+  "companyListingCount": 56,
+  "companySnapshotCapturedAt": "2027-01-01T00:37:22+00:00",
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -23,9 +23,9 @@
   "crossSourceReviewCount": 4,
   "companyConflictDowngradedCount": 2,
   "counts": {
-    "company_match": 20,
+    "company_match": 21,
     "review": 19,
-    "missing": 132,
+    "missing": 131,
     "unavailable": 0
   },
   "roadStatus": {
@@ -35,7 +35,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 22,
-      "browserCapturedAt": "2027-01-01T00:15:23+00:00",
+      "browserCapturedAt": "2027-01-01T00:37:22+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -48,12 +48,12 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     },
     "板橋區三民路二段": {
-      "count": 20,
+      "count": 23,
       "http": 200,
       "available": true,
       "mode": "yungching_official_api",
-      "officialCount": 20,
-      "browserCapturedAt": "2027-01-01T00:15:23+00:00",
+      "officialCount": 23,
+      "browserCapturedAt": "2027-01-01T00:37:22+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -71,7 +71,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 2,
-      "browserCapturedAt": "2027-01-01T00:15:23+00:00",
+      "browserCapturedAt": "2027-01-01T00:37:22+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -89,7 +89,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 3,
-      "browserCapturedAt": "2027-01-01T00:15:23+00:00",
+      "browserCapturedAt": "2027-01-01T00:37:22+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -107,7 +107,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 1,
-      "browserCapturedAt": "2027-01-01T00:15:23+00:00",
+      "browserCapturedAt": "2027-01-01T00:37:22+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -125,7 +125,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 5,
-      "browserCapturedAt": "2027-01-01T00:15:23+00:00",
+      "browserCapturedAt": "2027-01-01T00:37:22+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -143,7 +143,7 @@
       "available": true,
       "mode": "yungching_official_api",
       "officialCount": 0,
-      "browserCapturedAt": "2027-01-01T00:15:23+00:00",
+      "browserCapturedAt": "2027-01-01T00:37:22+00:00",
       "paginationExpected": false,
       "paginationComplete": true,
       "paginationActivePage": 1,
@@ -37954,14 +37954,14 @@
       "statusLabel": "未接回",
       "score": -91,
       "companyCandidate": {
-        "id": "YC:7516331",
+        "id": "YC:7516330",
         "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃",
         "address": "新北市板橋區三民路二段",
-        "area": 175.36,
-        "price": 9294,
-        "url": "https://buy.yungching.com.tw/house/7516331",
+        "area": 129.68,
+        "price": 6873,
+        "url": "https://buy.yungching.com.tw/house/7516330",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7516331",
+        "officialId": "7516330",
         "officialCaseId": null,
         "floor": "10/22樓",
         "floorSourceMode": null,
@@ -37969,8 +37969,8 @@
         "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 145.32,
-        "priceDelta": 6979.0,
+        "areaDelta": 99.64,
+        "priceDelta": 4558.0,
         "shared": [],
         "titleRatio": 0,
         "floorRelation": "match",
@@ -41013,29 +41013,34 @@
       "primaryId": "樂屋:04bd5f362185738",
       "primarySource": "樂屋網",
       "road": "板橋區三民路二段",
-      "status": "missing",
-      "statusLabel": "未接回",
-      "score": -91,
+      "status": "company_match",
+      "statusLabel": "庫存",
+      "score": 26,
       "companyCandidate": {
-        "id": "YC:7277820",
-        "title": "埔墘優質三樓三房|三房皆可放雙人床|靜巷安靜單純",
+        "id": "YC:7516367",
+        "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃",
         "address": "新北市板橋區三民路二段",
-        "area": 27.59,
-        "price": 1398,
-        "url": "https://buy.yungching.com.tw/house/7277820",
+        "area": 205.22,
+        "price": 9125,
+        "url": "https://buy.yungching.com.tw/house/7516367",
         "sourceMode": "yungching_official_browser",
-        "officialId": "7277820",
+        "officialId": "7516367",
         "officialCaseId": null,
-        "floor": "3/5樓",
+        "floor": "3/22樓",
         "floorSourceMode": null,
         "floorEvidence": null,
-        "type": "公寓"
+        "type": "辦公商業大樓"
       },
       "matchInfo": {
-        "areaDelta": 177.63,
-        "priceDelta": 7727.0,
-        "shared": [],
-        "titleRatio": 0,
+        "areaDelta": 0.0,
+        "priceDelta": 0.0,
+        "shared": [
+          "鋼骨結構",
+          "鋼骨結",
+          "骨結構"
+        ],
+        "titleRatio": 0.343,
+        "companySourceMode": "yungching_official_browser",
         "floorRelation": "match",
         "externalFloors": [
           3
@@ -41046,7 +41051,10 @@
         "floorMatch": true,
         "evidenceSource": "樂屋網",
         "evidenceListingId": "樂屋:04bd5f362185738"
-      }
+      },
+      "companyStrongCandidateCount": 1,
+      "companyTopStrongScore": 26,
+      "companyNearTieStrong": false
     },
     {
       "groupId": "GROUP:樂屋:0ba27d33605033e",
@@ -42638,6 +42646,35 @@
       "captureSourceMode": "yungching_official_api"
     },
     {
+      "id": "YC:7516330",
+      "road": "板橋區三民路二段",
+      "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃",
+      "price": 6873,
+      "area": 129.68,
+      "floor": "10/22樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "辦公商業大樓",
+      "url": "https://buy.yungching.com.tw/house/7516330",
+      "sourceMode": "yungching_official_browser",
+      "text": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃 新北市板橋區三民路二段 辦公商業大樓 建坪129.68 10/22樓 0房(室)0廳0衛 6873萬",
+      "rawText": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃 新北市板橋區三民路二段 辦公商業大樓 建坪129.68 10/22樓 0房(室)0廳0衛 6873萬",
+      "patternInfo": {
+        "room": 0,
+        "livingRoom": 0,
+        "bathRoom": 0,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 10,
+        "toFloor": 10,
+        "upFloor": 22
+      },
+      "officialId": "7516330",
+      "captureSourceMode": "yungching_official_api"
+    },
+    {
       "id": "YC:7516331",
       "road": "板橋區三民路二段",
       "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃",
@@ -42667,6 +42704,35 @@
       "captureSourceMode": "yungching_official_api"
     },
     {
+      "id": "YC:7516367",
+      "road": "板橋區三民路二段",
+      "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃",
+      "price": 9125,
+      "area": 205.22,
+      "floor": "3/22樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "辦公商業大樓",
+      "url": "https://buy.yungching.com.tw/house/7516367",
+      "sourceMode": "yungching_official_browser",
+      "text": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃 新北市板橋區三民路二段 辦公商業大樓 建坪205.22 3/22樓 0房(室)0廳0衛 9125萬",
+      "rawText": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃 新北市板橋區三民路二段 辦公商業大樓 建坪205.22 3/22樓 0房(室)0廳0衛 9125萬",
+      "patternInfo": {
+        "room": 0,
+        "livingRoom": 0,
+        "bathRoom": 0,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 3,
+        "toFloor": 3,
+        "upFloor": 22
+      },
+      "officialId": "7516367",
+      "captureSourceMode": "yungching_official_api"
+    },
+    {
       "id": "YC:7516413",
       "road": "板橋區三民路二段",
       "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜打通戶",
@@ -42693,6 +42759,35 @@
         "upFloor": 22
       },
       "officialId": "7516413",
+      "captureSourceMode": "yungching_official_api"
+    },
+    {
+      "id": "YC:7516308",
+      "road": "板橋區三民路二段",
+      "title": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃",
+      "price": 8375,
+      "area": 167.49,
+      "floor": "3/22樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "辦公商業大樓",
+      "url": "https://buy.yungching.com.tw/house/7516308",
+      "sourceMode": "yungching_official_browser",
+      "text": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃 新北市板橋區三民路二段 辦公商業大樓 建坪167.49 3/22樓 0房(室)0廳0衛 8375萬",
+      "rawText": "A級辦公｜潤泰營造｜SRC鋼骨結構｜大空間好規劃 新北市板橋區三民路二段 辦公商業大樓 建坪167.49 3/22樓 0房(室)0廳0衛 8375萬",
+      "patternInfo": {
+        "room": 0,
+        "livingRoom": 0,
+        "bathRoom": 0,
+        "addRoom": null,
+        "addLivingRoom": null,
+        "addBathRoom": null
+      },
+      "floorInfo": {
+        "fromFloor": 3,
+        "toFloor": 3,
+        "upFloor": 22
+      },
+      "officialId": "7516308",
       "captureSourceMode": "yungching_official_api"
     },
     {
@@ -43078,7 +43173,7 @@
   ],
   "logs": [
     "永慶官方資料：板橋區中山路二段 採用官方 API 22 筆。",
-    "永慶官方資料：板橋區三民路二段 採用官方 API 20 筆。",
+    "永慶官方資料：板橋區三民路二段 採用官方 API 23 筆。",
     "永慶官方資料：板橋區光復街 採用官方 API 2 筆。",
     "永慶官方資料：板橋區萬安街 採用官方 API 3 筆。",
     "永慶官方資料：板橋區林森街 採用官方 API 1 筆。",
@@ -43106,8 +43201,8 @@
   },
   "officialBrowserCompany": {
     "enabled": true,
-    "capturedAt": "2027-01-01T00:15:23+00:00",
-    "snapshotAgeMinutes": 0.3,
+    "capturedAt": "2027-01-01T00:37:22+00:00",
+    "snapshotAgeMinutes": 0.2,
     "acceptedRoadCount": 7,
     "unavailableRoadCount": 0,
     "roads": {
@@ -43124,7 +43219,7 @@
       },
       "板橋區三民路二段": {
         "mode": "official_api",
-        "officialCount": 20,
+        "officialCount": 23,
         "http": 200,
         "paginationComplete": true,
         "emptyResultVerified": false,
@@ -43201,7 +43296,7 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2027-01-01T00:15:35+00:00",
+    "generatedAt": "2027-01-01T00:37:30+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -43225,13 +43320,13 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 29,
+    "examinedCompanyMatchCount": 30,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2027-01-01T00:15:43+00:00",
+  "recentOffMarketGeneratedAt": "2027-01-01T00:37:37+00:00",
   "recentOffMarketCount": 5,
   "recentOffMarketGroups": [
     {
@@ -43773,7 +43868,7 @@
   "offMarketPolicy": "all represented listings must have independently verified removedAt; unknown 591 source absence is not a delisting; include active 5168 veto",
   "companyRecomputeGuard": {
     "enabled": true,
-    "examinedCompanyMatchCount": 29,
+    "examinedCompanyMatchCount": 30,
     "downgradedCount": 0,
     "groups": [],
     "rule": "independent scoring must confirm the same strong top candidate without a strong near-tie; otherwise review, never choose an alternative"
