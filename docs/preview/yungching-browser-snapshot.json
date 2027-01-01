@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2027-01-01T00:59:14+00:00",
+  "capturedAt": "2027-01-01T01:24:54+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -180,7 +180,7 @@
     },
     "板橋區三民路二段": {
       "mainHttp": 200,
-      "count": 23,
+      "count": 24,
       "primarySearchUrl": "https://buy.yungching.com.tw/list/%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80_c/%E4%B8%89%E6%B0%91%E8%B7%AF%E4%BA%8C%E6%AE%B5_kw?od=80",
       "confirmationUsed": false,
       "primaryHttp": 200,
@@ -189,10 +189,10 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 49880,
+      "primaryApiListDataLength": 51820,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
-      "roadTextCount": 23,
+      "roadTextCount": 24,
       "summary": [],
       "searchUrl": "https://buy.yungching.com.tw/api/v2/list?area=%E6%96%B0%E5%8C%97%E5%B8%82-%E6%9D%BF%E6%A9%8B%E5%8D%80&pinType=0&isAddRoom=true&keyword=%E4%B8%89%E6%B0%91%E8%B7%AF%E4%BA%8C%E6%AE%B5&filter=0&pg=1&ps=30",
       "loadRounds": 0,
@@ -213,6 +213,7 @@
           "6586357",
           "7078318",
           "7122798",
+          "7198515",
           "7277820",
           "7450646",
           "7452730",
@@ -240,6 +241,7 @@
           "6586357",
           "7078318",
           "7122798",
+          "7198515",
           "7277820",
           "7450646",
           "7452730",
@@ -261,18 +263,18 @@
           "7653748"
         ]
       },
-      "rawHouseIdCount": 24,
-      "rawExactAddressTextCount": 23,
+      "rawHouseIdCount": 25,
+      "rawExactAddressTextCount": 24,
       "paginationError": null,
-      "apiTotalCount": 23,
-      "apiTotalItemCount": 23,
-      "apiRawRowCount": 24,
-      "apiUniqueRowCount": 24,
+      "apiTotalCount": 24,
+      "apiTotalItemCount": 24,
+      "apiRawRowCount": 25,
+      "apiUniqueRowCount": 25,
       "emptyResultVerified": false,
       "skippedConfirmedEmpty": false,
       "transportEvidence": "official_api_v2_decrypted",
       "available": true,
-      "rawCountBeforeIdIntegrity": 23,
+      "rawCountBeforeIdIntegrity": 24,
       "idIntegrityRemoved": 0,
       "mode": "yungching_official_api",
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
@@ -500,7 +502,7 @@
       "source": "永慶房仲網官方 /api/v2/list（官方前端同演算法解密）"
     }
   },
-  "listingCount": 56,
+  "listingCount": 57,
   "listings": [
     {
       "id": "7645301",
@@ -1229,6 +1231,33 @@
         "fromFloor": 4,
         "toFloor": 4,
         "upFloor": 13
+      }
+    },
+    {
+      "id": "7198515",
+      "road": "板橋區三民路二段",
+      "title": "國泰建設｜代收垃圾｜一層一戶｜稀有邊間｜鐵皮屋頂",
+      "price": 1598,
+      "area": 36.55,
+      "floor": "5/5樓",
+      "address": "新北市板橋區三民路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7198515",
+      "sourceMode": "yungching_official_api",
+      "text": "國泰建設｜代收垃圾｜一層一戶｜稀有邊間｜鐵皮屋頂 新北市板橋區三民路二段 公寓 建坪36.55 5/5樓 4房(室)3廳2衛 1598萬",
+      "rawText": "國泰建設｜代收垃圾｜一層一戶｜稀有邊間｜鐵皮屋頂 新北市板橋區三民路二段 公寓 建坪36.55 5/5樓 4房(室)3廳2衛 1598萬",
+      "patternInfo": {
+        "room": 4,
+        "livingRoom": 3,
+        "bathRoom": 2,
+        "addRoom": 0,
+        "addLivingRoom": 1,
+        "addBathRoom": 0
+      },
+      "floorInfo": {
+        "fromFloor": 5,
+        "toFloor": 5,
+        "upFloor": 5
       }
     },
     {
@@ -2025,8 +2054,8 @@
   "paginationGuardVersion": "api-all-pages-v1",
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 56,
-    "afterCount": 56,
+    "beforeCount": 57,
+    "afterCount": 57,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -2042,7 +2071,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2027-01-01T00:59:28+00:00",
+    "generatedAt": "2027-01-01T01:25:05+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 2,
     "cacheHitCount": 2,

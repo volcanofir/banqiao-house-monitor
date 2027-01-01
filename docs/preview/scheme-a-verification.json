@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2027-01-01T00:59:54+00:00",
+  "verifiedAt": "2027-01-01T01:25:18+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2027-01-01T00:58:55+00:00",
+  "sourceDataUpdatedAt": "2027-01-01T01:24:39+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2027-01-01T00:59:36+00:00",
+    "generatedAt": "2027-01-01T01:25:05+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -127,7 +127,7 @@
   },
   "housepriceIntegrated": true,
   "housepriceSnapshot": {
-    "updatedAt": "2026-12-31T22:35:41+00:00",
+    "updatedAt": "2027-01-01T01:20:47+00:00",
     "status": "ok",
     "totalCount": 46,
     "uniqueListingCount": 46,
@@ -206,14 +206,14 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 29,
+    "examinedCompanyMatchCount": 30,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "companyRecomputeGuard": {
     "enabled": true,
-    "examinedCompanyMatchCount": 29,
+    "examinedCompanyMatchCount": 30,
     "downgradedCount": 0,
     "groups": [],
     "rule": "independent scoring must confirm the same strong top candidate without a strong near-tie; otherwise review, never choose an alternative"
@@ -792,19 +792,19 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2027-01-01T00:59:54+00:00",
+    "auditedAt": "2027-01-01T01:25:18+00:00",
     "propertyGroupCount": 161,
-    "companyListingCount": 56,
-    "companyMatchCount": 20,
+    "companyListingCount": 57,
+    "companyMatchCount": 21,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
     "weakIdentityAlreadyMergedPairCount": 2320
   },
-  "snapshotCapturedAt": "2027-01-01T00:59:14+00:00",
-  "companySnapshotCapturedAt": "2027-01-01T00:59:14+00:00",
-  "companyGapGeneratedAt": "2027-01-01T00:59:47+00:00",
-  "browserListingCount": 56,
-  "companyListingCount": 56,
+  "snapshotCapturedAt": "2027-01-01T01:24:54+00:00",
+  "companySnapshotCapturedAt": "2027-01-01T01:24:54+00:00",
+  "companyGapGeneratedAt": "2027-01-01T01:25:13+00:00",
+  "browserListingCount": 57,
+  "companyListingCount": 57,
   "propertyGroupCount": 161,
   "rawListingCount": 989,
   "comparisonCount": 161,
@@ -820,7 +820,7 @@
   "roadCounts": {
     "板橋區中山路二段": 22,
     "板橋區三民路一段": 5,
-    "板橋區三民路二段": 23,
+    "板橋區三民路二段": 24,
     "板橋區翠華街": 0,
     "板橋區林森街": 1,
     "板橋區萬安街": 3,
@@ -871,9 +871,9 @@
     }
   },
   "counts": {
-    "company_match": 20,
+    "company_match": 21,
     "review": 19,
-    "missing": 122,
+    "missing": 121,
     "unavailable": 0
   },
   "crossPlatformMergedGroupCount": 92,
@@ -945,8 +945,8 @@
   },
   "idIntegrityGuard": {
     "enabled": true,
-    "beforeCount": 56,
-    "afterCount": 56,
+    "beforeCount": 57,
+    "afterCount": 57,
     "removedCount": 0,
     "collisionIds": [],
     "remainingCollisionIds": [],
@@ -955,9 +955,9 @@
   },
   "candidateCount": 158,
   "candidatesWithFloor": 158,
-  "candidatesWithYcCaseId": 17,
+  "candidatesWithYcCaseId": 6,
   "detailFloorEnrichment": {
-    "generatedAt": "2027-01-01T00:59:28+00:00",
+    "generatedAt": "2027-01-01T01:25:05+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 2,
     "cacheHitCount": 2,
