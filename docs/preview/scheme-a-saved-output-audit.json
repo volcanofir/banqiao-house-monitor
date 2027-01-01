@@ -1,21 +1,21 @@
 {
-  "auditedAt": "2027-01-01T03:23:36+00:00",
+  "auditedAt": "2027-01-01T03:41:47+00:00",
   "scheme": "A",
   "target": "exact canonical Preview files before atomic publish",
   "validator": "validate_scheme_a_preview_v3",
   "passed": true,
   "error": null,
   "companyGap": {
-    "generatedAt": "2027-01-01T03:23:32+00:00",
+    "generatedAt": "2027-01-01T03:41:42+00:00",
     "capturedAt": null,
     "verifiedAt": null,
-    "companySnapshotCapturedAt": "2027-01-01T03:23:17+00:00",
+    "companySnapshotCapturedAt": "2027-01-01T03:41:13+00:00",
     "listingCount": null,
     "companyListingCount": 57,
     "propertyGroupCount": 159,
     "counts": {
-      "company_match": 21,
-      "review": 18,
+      "company_match": 20,
+      "review": 19,
       "missing": 120,
       "unavailable": 0
     },
@@ -26,7 +26,7 @@
     "safeFloorParser": true,
     "sinyiStructuredFloorMatching": true,
     "sinyiFloorEnrichment": {
-      "generatedAt": "2027-01-01T03:23:25+00:00",
+      "generatedAt": "2027-01-01T03:41:34+00:00",
       "previewOnly": true,
       "source": "Sinyi official public search Next.js listing state",
       "sourceRunMode": "official_public_next_data",
@@ -49,7 +49,7 @@
     "companyNearTieGuard": {
       "enabled": true,
       "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-      "examinedCompanyMatchCount": 30,
+      "examinedCompanyMatchCount": 29,
       "downgradedCount": 0,
       "remainingAutoNearTieCount": 0,
       "groups": []
@@ -57,7 +57,7 @@
   },
   "browserSnapshot": {
     "generatedAt": null,
-    "capturedAt": "2027-01-01T03:23:17+00:00",
+    "capturedAt": "2027-01-01T03:41:13+00:00",
     "verifiedAt": null,
     "companySnapshotCapturedAt": null,
     "listingCount": 57,
@@ -85,14 +85,14 @@
   "verification": {
     "generatedAt": null,
     "capturedAt": null,
-    "verifiedAt": "2027-01-01T03:23:36+00:00",
-    "companySnapshotCapturedAt": "2027-01-01T03:23:17+00:00",
+    "verifiedAt": "2027-01-01T03:41:47+00:00",
+    "companySnapshotCapturedAt": "2027-01-01T03:41:13+00:00",
     "listingCount": null,
     "companyListingCount": 57,
     "propertyGroupCount": 159,
     "counts": {
-      "company_match": 21,
-      "review": 18,
+      "company_match": 20,
+      "review": 19,
       "missing": 120,
       "unavailable": 0
     },
@@ -112,7 +112,7 @@
     "safeFloorParser": true,
     "sinyiStructuredFloorMatching": true,
     "sinyiFloorEnrichment": {
-      "generatedAt": "2027-01-01T03:23:25+00:00",
+      "generatedAt": "2027-01-01T03:41:34+00:00",
       "previewOnly": true,
       "source": "Sinyi official public search Next.js listing state",
       "sourceRunMode": "official_public_next_data",
@@ -135,7 +135,7 @@
     "companyNearTieGuard": {
       "enabled": true,
       "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-      "examinedCompanyMatchCount": 30,
+      "examinedCompanyMatchCount": 29,
       "downgradedCount": 0,
       "remainingAutoNearTieCount": 0,
       "groups": []
