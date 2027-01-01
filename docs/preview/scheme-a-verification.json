@@ -1,19 +1,19 @@
 {
-  "verifiedAt": "2027-01-01T15:18:34+00:00",
+  "verifiedAt": "2027-01-01T15:38:12+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2027-01-01T15:17:37+00:00",
+  "sourceDataUpdatedAt": "2027-01-01T15:37:37+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2027-01-01T15:18:25+00:00",
+    "generatedAt": "2027-01-01T15:38:03+00:00",
     "previewOnly": true,
-    "source": "Sinyi official filterObject.php API via runtime browser-issued auth",
-    "sourceRunMode": "official_filterObject_api_browser_auth",
+    "source": "Sinyi official public search Next.js listing state",
+    "sourceRunMode": "official_public_next_data",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2027-01-01T15:15:19+00:00",
+    "sourceRunCheckedAt": "2027-01-01T13:30:51+00:00",
     "activeSinyiCount": 50,
     "matchedOfficialCount": 50,
     "appliedCount": 50,
@@ -194,49 +194,12 @@
     "downgradedCount": 16,
     "provisionalCrossPlatformGroupCount": 15,
     "reasonCounts": {
-      "total_floor_conflict": 7,
       "main_area_conflict": 31,
-      "community_uncertain": 12,
-      "weak_identity": 7
+      "weak_identity": 7,
+      "total_floor_conflict": 7,
+      "community_uncertain": 12
     },
     "groups": [
-      {
-        "groupId": "GROUP:信義房屋:1145UW",
-        "activeListingCount": 5,
-        "reasonCounts": {
-          "total_floor_conflict": 4
-        },
-        "examples": [
-          {
-            "aId": "信義房屋:1145UW",
-            "bId": "樂屋:0838f736537508a",
-            "reasons": [
-              "total_floor_conflict"
-            ]
-          },
-          {
-            "aId": "591:21398949",
-            "bId": "樂屋:0838f736537508a",
-            "reasons": [
-              "total_floor_conflict"
-            ]
-          },
-          {
-            "aId": "樂屋:0838f736537508a",
-            "bId": "樂屋:09aed2365197460",
-            "reasons": [
-              "total_floor_conflict"
-            ]
-          },
-          {
-            "aId": "樂屋:0838f736537508a",
-            "bId": "5168:39899093",
-            "reasons": [
-              "total_floor_conflict"
-            ]
-          }
-        ]
-      },
       {
         "groupId": "GROUP:信義房屋:8606ZC",
         "activeListingCount": 6,
@@ -307,60 +270,6 @@
         ]
       },
       {
-        "groupId": "GROUP:信義房屋:5347JQ",
-        "activeListingCount": 6,
-        "reasonCounts": {
-          "community_uncertain": 1,
-          "main_area_conflict": 2
-        },
-        "examples": [
-          {
-            "aId": "591:21194310",
-            "bId": "591:21336575",
-            "reasons": [
-              "community_uncertain"
-            ]
-          },
-          {
-            "aId": "樂屋:075169365167382",
-            "bId": "樂屋:051ff9300988266",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          },
-          {
-            "aId": "樂屋:09c6c834240859f",
-            "bId": "樂屋:051ff9300988266",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          }
-        ]
-      },
-      {
-        "groupId": "GROUP:信義房屋:74076H",
-        "activeListingCount": 4,
-        "reasonCounts": {
-          "main_area_conflict": 2
-        },
-        "examples": [
-          {
-            "aId": "樂屋:09deb8364872400",
-            "bId": "樂屋:003c68183183535",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          },
-          {
-            "aId": "樂屋:0fa49132586160b",
-            "bId": "樂屋:003c68183183535",
-            "reasons": [
-              "main_area_conflict"
-            ]
-          }
-        ]
-      },
-      {
         "groupId": "GROUP:信義房屋:01327T",
         "activeListingCount": 4,
         "reasonCounts": {
@@ -396,6 +305,97 @@
             "reasons": [
               "main_area_conflict",
               "weak_identity"
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "GROUP:信義房屋:74076H",
+        "activeListingCount": 4,
+        "reasonCounts": {
+          "main_area_conflict": 2
+        },
+        "examples": [
+          {
+            "aId": "樂屋:09deb8364872400",
+            "bId": "樂屋:003c68183183535",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:0fa49132586160b",
+            "bId": "樂屋:003c68183183535",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "GROUP:信義房屋:1145UW",
+        "activeListingCount": 5,
+        "reasonCounts": {
+          "total_floor_conflict": 4
+        },
+        "examples": [
+          {
+            "aId": "信義房屋:1145UW",
+            "bId": "樂屋:0838f736537508a",
+            "reasons": [
+              "total_floor_conflict"
+            ]
+          },
+          {
+            "aId": "591:21398949",
+            "bId": "樂屋:0838f736537508a",
+            "reasons": [
+              "total_floor_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:0838f736537508a",
+            "bId": "樂屋:09aed2365197460",
+            "reasons": [
+              "total_floor_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:0838f736537508a",
+            "bId": "5168:39899093",
+            "reasons": [
+              "total_floor_conflict"
+            ]
+          }
+        ]
+      },
+      {
+        "groupId": "GROUP:信義房屋:5347JQ",
+        "activeListingCount": 6,
+        "reasonCounts": {
+          "community_uncertain": 1,
+          "main_area_conflict": 2
+        },
+        "examples": [
+          {
+            "aId": "591:21194310",
+            "bId": "591:21336575",
+            "reasons": [
+              "community_uncertain"
+            ]
+          },
+          {
+            "aId": "樂屋:075169365167382",
+            "bId": "樂屋:051ff9300988266",
+            "reasons": [
+              "main_area_conflict"
+            ]
+          },
+          {
+            "aId": "樂屋:09c6c834240859f",
+            "bId": "樂屋:051ff9300988266",
+            "reasons": [
+              "main_area_conflict"
             ]
           }
         ]
@@ -739,7 +739,7 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2027-01-01T15:18:34+00:00",
+    "auditedAt": "2027-01-01T15:38:12+00:00",
     "propertyGroupCount": 160,
     "companyListingCount": 58,
     "companyMatchCount": 21,
@@ -747,9 +747,9 @@
     "chosenCandidateRecomputeMismatchCount": 0,
     "weakIdentityAlreadyMergedPairCount": 2366
   },
-  "snapshotCapturedAt": "2027-01-01T15:18:12+00:00",
-  "companySnapshotCapturedAt": "2027-01-01T15:18:12+00:00",
-  "companyGapGeneratedAt": "2027-01-01T15:18:30+00:00",
+  "snapshotCapturedAt": "2027-01-01T15:37:52+00:00",
+  "companySnapshotCapturedAt": "2027-01-01T15:37:52+00:00",
+  "companyGapGeneratedAt": "2027-01-01T15:38:08+00:00",
   "browserListingCount": 58,
   "companyListingCount": 58,
   "propertyGroupCount": 160,
@@ -904,7 +904,7 @@
   "candidatesWithFloor": 157,
   "candidatesWithYcCaseId": 15,
   "detailFloorEnrichment": {
-    "generatedAt": "2027-01-01T15:18:24+00:00",
+    "generatedAt": "2027-01-01T15:38:03+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 2,
     "cacheHitCount": 2,
