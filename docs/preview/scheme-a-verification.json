@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2027-01-01T02:43:09+00:00",
+  "verifiedAt": "2027-01-01T02:46:53+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
@@ -8,7 +8,7 @@
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2027-01-01T02:42:53+00:00",
+    "generatedAt": "2027-01-01T02:46:38+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -119,8 +119,8 @@
     "regroupedCount": 117,
     "mergedClusterCount": 37,
     "absorbedCount": 78,
-    "attachedToExistingGroupCount": 88,
-    "standaloneGroupCount": 29,
+    "attachedToExistingGroupCount": 89,
+    "standaloneGroupCount": 28,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 0
@@ -197,8 +197,8 @@
     "regroupedCount": 39,
     "mergedClusterCount": 7,
     "absorbedCount": 7,
-    "attachedToExistingGroupCount": 34,
-    "standaloneGroupCount": 5,
+    "attachedToExistingGroupCount": 33,
+    "standaloneGroupCount": 6,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
     "directGroupIdMergeCount": 7
@@ -227,7 +227,7 @@
       "main_area_conflict": 31,
       "weak_identity": 7,
       "total_floor_conflict": 7,
-      "community_uncertain": 14
+      "community_uncertain": 15
     },
     "groups": [
       {
@@ -424,22 +424,15 @@
       },
       {
         "groupId": "GROUP:信義房屋:5347JQ",
-        "activeListingCount": 7,
+        "activeListingCount": 6,
         "reasonCounts": {
-          "community_uncertain": 2,
+          "community_uncertain": 1,
           "main_area_conflict": 2
         },
         "examples": [
           {
             "aId": "591:21194310",
             "bId": "591:21336575",
-            "reasons": [
-              "community_uncertain"
-            ]
-          },
-          {
-            "aId": "591:21194310",
-            "bId": "591:25809325",
             "reasons": [
               "community_uncertain"
             ]
@@ -462,9 +455,9 @@
       },
       {
         "groupId": "GROUP:591:21400122",
-        "activeListingCount": 11,
+        "activeListingCount": 12,
         "reasonCounts": {
-          "community_uncertain": 5
+          "community_uncertain": 8
         },
         "examples": [
           {
@@ -490,6 +483,13 @@
           },
           {
             "aId": "591:21339943",
+            "bId": "591:21419802",
+            "reasons": [
+              "community_uncertain"
+            ]
+          },
+          {
+            "aId": "591:21339943",
             "bId": "591:21512299",
             "reasons": [
               "community_uncertain"
@@ -497,6 +497,20 @@
           },
           {
             "aId": "591:21361214",
+            "bId": "591:21419802",
+            "reasons": [
+              "community_uncertain"
+            ]
+          },
+          {
+            "aId": "591:21361214",
+            "bId": "591:21512299",
+            "reasons": [
+              "community_uncertain"
+            ]
+          },
+          {
+            "aId": "591:21419802",
             "bId": "591:21512299",
             "reasons": [
               "community_uncertain"
@@ -581,19 +595,11 @@
       },
       {
         "groupId": "GROUP:591:20971644",
-        "activeListingCount": 6,
+        "activeListingCount": 7,
         "reasonCounts": {
-          "community_uncertain": 1,
           "main_area_conflict": 3
         },
         "examples": [
-          {
-            "aId": "591:21378074",
-            "bId": "591:21413291",
-            "reasons": [
-              "community_uncertain"
-            ]
-          },
           {
             "aId": "樂屋:021abf368025952",
             "bId": "樂屋:014c7635624974c",
@@ -792,22 +798,22 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2027-01-01T02:43:09+00:00",
-    "propertyGroupCount": 161,
+    "auditedAt": "2027-01-01T02:46:53+00:00",
+    "propertyGroupCount": 159,
     "companyListingCount": 57,
     "companyMatchCount": 21,
     "companyNearTieStrongCount": 0,
     "chosenCandidateRecomputeMismatchCount": 0,
-    "weakIdentityAlreadyMergedPairCount": 2320
+    "weakIdentityAlreadyMergedPairCount": 2323
   },
   "snapshotCapturedAt": "2027-01-01T02:42:42+00:00",
   "companySnapshotCapturedAt": "2027-01-01T02:42:42+00:00",
-  "companyGapGeneratedAt": "2027-01-01T02:43:02+00:00",
+  "companyGapGeneratedAt": "2027-01-01T02:46:47+00:00",
   "browserListingCount": 57,
   "companyListingCount": 57,
-  "propertyGroupCount": 161,
-  "rawListingCount": 989,
-  "comparisonCount": 161,
+  "propertyGroupCount": 159,
+  "rawListingCount": 986,
+  "comparisonCount": 159,
   "coveredRoads": [
     "板橋區中山路二段",
     "板橋區三民路二段",
@@ -872,16 +878,16 @@
   },
   "counts": {
     "company_match": 21,
-    "review": 19,
-    "missing": 121,
+    "review": 18,
+    "missing": 120,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 92,
-  "confirmedCrossPlatformMergedGroupCount": 76,
+  "crossPlatformMergedGroupCount": 91,
+  "confirmedCrossPlatformMergedGroupCount": 75,
   "crossSourceReviewCount": 3,
   "preview591Regroup": {
-    "original591TopLevel": 100,
-    "regrouped591TopLevel": 92,
+    "original591TopLevel": 98,
+    "regrouped591TopLevel": 90,
     "regrouped591ClusterCount": 8,
     "regrouped591AbsorbedCount": 8,
     "clusterFloorConflictBlocked": 0
@@ -890,10 +896,10 @@
     "mode": "warelist_preview",
     "status": "ok",
     "complete": true,
-    "updatedAt": "2026-12-31T23:45:21+00:00",
-    "totalCount": 209,
-    "uniqueListingCount": 209,
-    "groupCount": 100,
+    "updatedAt": "2027-01-01T02:46:22+00:00",
+    "totalCount": 207,
+    "uniqueListingCount": 207,
+    "groupCount": 98,
     "roadCounts": [
       {
         "road": "中山路二段",
@@ -901,7 +907,7 @@
       },
       {
         "road": "三民路二段",
-        "count": 71
+        "count": 69
       },
       {
         "road": "光復街",
@@ -925,17 +931,17 @@
       }
     ],
     "sourceFieldCoverage": {
-      "floor": 199,
-      "layout": 209,
-      "community": 128,
-      "houseAge": 209,
-      "parkingFlag": 209,
-      "unverifiedFloor": 10,
-      "total": 209
+      "floor": 196,
+      "layout": 207,
+      "community": 123,
+      "houseAge": 207,
+      "parkingFlag": 207,
+      "unverifiedFloor": 11,
+      "total": 207
     },
     "floorAwarePreviewGrouping": true,
-    "historyMatchedIdCount": 196,
-    "historyNotPresentUnconfirmed": 744,
+    "historyMatchedIdCount": 194,
+    "historyNotPresentUnconfirmed": 746,
     "historyReappearedCount": 0,
     "missingIdIsNotDelisting": true,
     "newIdIsNotNewProperty": true
@@ -953,8 +959,8 @@
     "removed": [],
     "rule": "API精確地址過濾後，同一永慶 house ID 不得跨不同監控道路"
   },
-  "candidateCount": 158,
-  "candidatesWithFloor": 158,
+  "candidateCount": 156,
+  "candidatesWithFloor": 156,
   "candidatesWithYcCaseId": 6,
   "detailFloorEnrichment": {
     "generatedAt": "2027-01-01T02:42:52+00:00",
