@@ -1,14 +1,14 @@
 {
-  "verifiedAt": "2027-01-02T00:56:54+00:00",
+  "verifiedAt": "2027-01-02T01:12:40+00:00",
   "scheme": "A",
   "integrityVersion": "scheme-a-canonical-v5-sinyi-rakuya-5168-floor-neartie",
   "source": "591 + Sinyi official structured floors + Rakuya + 5168 seven-road snapshots + Surfshark + system Chrome official Yongching DOM",
   "fetchMode": "yungching_official_rendered_dom_only",
-  "sourceDataUpdatedAt": "2027-01-02T00:56:05+00:00",
+  "sourceDataUpdatedAt": "2027-01-02T01:11:39+00:00",
   "safeFloorParser": true,
   "sinyiStructuredFloorMatching": true,
   "sinyiFloorEnrichment": {
-    "generatedAt": "2027-01-02T00:56:38+00:00",
+    "generatedAt": "2027-01-02T01:12:21+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
@@ -30,10 +30,10 @@
   },
   "rakuyaIntegrated": true,
   "rakuyaSnapshot": {
-    "updatedAt": "2027-01-01T22:31:21+00:00",
+    "updatedAt": "2027-01-02T01:12:15+00:00",
     "status": "ok",
-    "totalCount": 189,
-    "uniqueListingCount": 189,
+    "totalCount": 190,
+    "uniqueListingCount": 190,
     "roadCounts": [
       {
         "road": "中山路二段",
@@ -67,27 +67,32 @@
       },
       {
         "road": "光復街",
-        "count": 6,
+        "count": 7,
         "pages": 1
       }
     ],
     "changes": {
-      "newCount": 0,
-      "newIds": [],
+      "newCount": 2,
+      "newIds": [
+        "071cf135047847f",
+        "080cf2368312075"
+      ],
       "priceChangeCount": 0,
       "priceChanges": [],
-      "removedCount": 0,
-      "removedIds": [],
-      "currentChangeCount": 0
+      "removedCount": 1,
+      "removedIds": [
+        "0194f736821846d"
+      ],
+      "currentChangeCount": 3
     },
     "complete": true
   },
   "rakuyaGrouping": {
-    "inputCount": 189,
-    "regroupedCount": 113,
+    "inputCount": 190,
+    "regroupedCount": 114,
     "mergedClusterCount": 35,
     "absorbedCount": 76,
-    "attachedToExistingGroupCount": 87,
+    "attachedToExistingGroupCount": 88,
     "standaloneGroupCount": 26,
     "ambiguousReviewCount": 0,
     "floorConflictBlocked": 0,
@@ -95,7 +100,7 @@
   },
   "housepriceIntegrated": true,
   "housepriceSnapshot": {
-    "updatedAt": "2027-01-01T22:20:41+00:00",
+    "updatedAt": "2027-01-02T01:05:44+00:00",
     "status": "ok",
     "totalCount": 48,
     "uniqueListingCount": 48,
@@ -802,7 +807,7 @@
     "rule": "active exact source evidence only; uncertain existing groups remain provisional, never confirm company status; retain original group and door keys"
   },
   "ambiguityAudit": {
-    "auditedAt": "2027-01-02T00:56:54+00:00",
+    "auditedAt": "2027-01-02T01:12:40+00:00",
     "propertyGroupCount": 161,
     "companyListingCount": 58,
     "companyMatchCount": 20,
@@ -810,13 +815,13 @@
     "chosenCandidateRecomputeMismatchCount": 0,
     "weakIdentityAlreadyMergedPairCount": 2494
   },
-  "snapshotCapturedAt": "2027-01-02T00:56:23+00:00",
-  "companySnapshotCapturedAt": "2027-01-02T00:56:23+00:00",
-  "companyGapGeneratedAt": "2027-01-02T00:56:47+00:00",
+  "snapshotCapturedAt": "2027-01-02T01:12:00+00:00",
+  "companySnapshotCapturedAt": "2027-01-02T01:12:00+00:00",
+  "companyGapGeneratedAt": "2027-01-02T01:12:32+00:00",
   "browserListingCount": 58,
   "companyListingCount": 58,
   "propertyGroupCount": 161,
-  "rawListingCount": 1015,
+  "rawListingCount": 1016,
   "comparisonCount": 161,
   "coveredRoads": [
     "板橋區中山路二段",
@@ -886,8 +891,8 @@
     "missing": 121,
     "unavailable": 0
   },
-  "crossPlatformMergedGroupCount": 93,
-  "confirmedCrossPlatformMergedGroupCount": 77,
+  "crossPlatformMergedGroupCount": 94,
+  "confirmedCrossPlatformMergedGroupCount": 78,
   "crossSourceReviewCount": 4,
   "preview591Regroup": {
     "original591TopLevel": 101,
@@ -967,7 +972,7 @@
   "candidatesWithFloor": 158,
   "candidatesWithYcCaseId": 5,
   "detailFloorEnrichment": {
-    "generatedAt": "2027-01-02T00:56:37+00:00",
+    "generatedAt": "2027-01-02T01:12:14+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 2,
     "cacheHitCount": 2,
