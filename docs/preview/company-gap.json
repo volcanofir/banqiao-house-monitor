@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T06:38:15+00:00",
+  "generatedAt": "2027-01-02T06:46:09+00:00",
   "sourceDataUpdatedAt": "2027-01-02T06:37:36+00:00",
   "mode": "preview_only_591_sinyi_rakuya_5168_grouping_then_company_v11",
   "fetchMode": "yungching_official_rendered_dom_only",
@@ -16,14 +16,14 @@
     "板橋區三民路一段",
     "板橋區翠華街"
   ],
-  "externalActiveCount": 384,
-  "propertyGroupCount": 157,
-  "rawListingCount": 1005,
+  "externalActiveCount": 385,
+  "propertyGroupCount": 158,
+  "rawListingCount": 1006,
   "crossPlatformMergedGroupCount": 93,
   "crossSourceReviewCount": 4,
   "companyConflictDowngradedCount": 3,
   "counts": {
-    "company_match": 21,
+    "company_match": 22,
     "review": 19,
     "missing": 117,
     "unavailable": 0
@@ -157,6 +157,61 @@
     }
   },
   "propertyGroups": [
+    {
+      "groupId": "GROUP:信義房屋:8264ZR",
+      "primaryId": "信義房屋:8264ZR",
+      "primarySource": "信義房屋",
+      "road": "板橋區中山路二段",
+      "title": "裝潢方便一樓",
+      "address": "新北市板橋區中山路二段",
+      "price": "2,390萬",
+      "effectivePrice": 2390,
+      "size": "28.06坪",
+      "url": "https://www.sinyi.com.tw/buy/house/8264ZR?breadcrumb=list",
+      "sourcePublishedAt": null,
+      "postTime": null,
+      "sourcePublishedAtType": null,
+      "newAt": null,
+      "active": true,
+      "sources": [
+        "信義房屋"
+      ],
+      "sourceListings": [
+        {
+          "id": "信義房屋:8264ZR",
+          "houseId": "8264ZR",
+          "source": "信義房屋",
+          "road": "板橋區中山路二段",
+          "title": "裝潢方便一樓",
+          "url": "https://www.sinyi.com.tw/buy/house/8264ZR?breadcrumb=list",
+          "price": "2,390萬",
+          "effectivePrice": 2390,
+          "size": "28.06坪",
+          "address": "新北市板橋區中山路二段",
+          "sourcePublishedAt": null,
+          "postTime": null,
+          "sourcePublishedAtType": null,
+          "newAt": null,
+          "active": true,
+          "mergedListingCount": null,
+          "mergedActiveListingCount": null,
+          "mergedListings": [],
+          "structuredFloor": "1",
+          "floor": "1/4樓",
+          "structuredTotalFloor": "4",
+          "floorSourceMode": "sinyi_official_public_ssr",
+          "sinyiObjectType": 1
+        }
+      ],
+      "crossPlatformMerged": false,
+      "crossPlatformMatchInfo": [],
+      "rawListingCount": 1,
+      "propertyFirstPublishedAt": null,
+      "propertyFirstPublishedSource": null,
+      "propertyFirstPublishedListingId": null,
+      "propertyFirstPublishedEvidence": null,
+      "propertyFirstPublishedBasis": "unavailable_no_source_publish_date"
+    },
     {
       "groupId": "GROUP:信義房屋:0297CX",
       "primaryId": "信義房屋:0297CX",
@@ -32594,6 +32649,50 @@
   ],
   "comparisons": [
     {
+      "groupId": "GROUP:信義房屋:8264ZR",
+      "primaryId": "信義房屋:8264ZR",
+      "primarySource": "信義房屋",
+      "road": "板橋區中山路二段",
+      "status": "company_match",
+      "statusLabel": "庫存",
+      "score": 22,
+      "companyCandidate": {
+        "id": "YC:7645301",
+        "title": "埔墘邊間一樓｜美妝商辦通風佳｜大坪數好規劃",
+        "address": "新北市板橋區中山路二段",
+        "area": 28.06,
+        "price": 2390,
+        "url": "https://buy.yungching.com.tw/house/7645301",
+        "sourceMode": "yungching_official_browser",
+        "officialId": "7645301",
+        "officialCaseId": null,
+        "floor": "1/4樓",
+        "floorSourceMode": null,
+        "floorEvidence": null,
+        "type": "店面"
+      },
+      "matchInfo": {
+        "areaDelta": 0.0,
+        "priceDelta": 0.0,
+        "shared": [],
+        "titleRatio": 0.16,
+        "companySourceMode": "yungching_official_browser",
+        "floorRelation": "match",
+        "externalFloors": [
+          1
+        ],
+        "companyFloors": [
+          1
+        ],
+        "floorMatch": true,
+        "evidenceSource": "信義房屋",
+        "evidenceListingId": "信義房屋:8264ZR"
+      },
+      "companyStrongCandidateCount": 1,
+      "companyTopStrongScore": 22,
+      "companyNearTieStrong": false
+    },
+    {
       "groupId": "GROUP:信義房屋:0297CX",
       "primaryId": "信義房屋:0297CX",
       "primarySource": "信義房屋",
@@ -41570,7 +41669,7 @@
   "officialBrowserCompany": {
     "enabled": true,
     "capturedAt": "2027-01-02T06:37:51+00:00",
-    "snapshotAgeMinutes": 0.4,
+    "snapshotAgeMinutes": 8.3,
     "acceptedRoadCount": 7,
     "unavailableRoadCount": 0,
     "roads": {
@@ -41664,16 +41763,16 @@
   "safeFloorParser": true,
   "safeFloorParserRule": "subject floor must be physically valid against total floor; glued area digits are trimmed instead of becoming impossible floors",
   "sinyiFloorEnrichment": {
-    "generatedAt": "2027-01-02T06:38:09+00:00",
+    "generatedAt": "2027-01-02T06:46:02+00:00",
     "previewOnly": true,
     "source": "Sinyi official public search Next.js listing state",
     "sourceRunMode": "official_public_next_data",
     "sourceRunStatus": "ok",
-    "sourceRunCheckedAt": "2027-01-02T03:30:38+00:00",
-    "activeSinyiCount": 50,
-    "matchedOfficialCount": 50,
-    "appliedCount": 50,
-    "withStructuredFloorValueCount": 48,
+    "sourceRunCheckedAt": "2027-01-02T06:45:34+00:00",
+    "activeSinyiCount": 51,
+    "matchedOfficialCount": 51,
+    "appliedCount": 51,
+    "withStructuredFloorValueCount": 49,
     "withoutStructuredFloorValueCount": 2,
     "withoutStructuredFloorValueIds": [
       "18830N",
@@ -41688,13 +41787,13 @@
   "companyNearTieGuard": {
     "enabled": true,
     "rule": "同一外部群組若仍有至少兩筆不同永慶 strong 候選且前兩名分差<=2，禁止自動判庫存，全部降為待確認",
-    "examinedCompanyMatchCount": 29,
+    "examinedCompanyMatchCount": 30,
     "downgradedCount": 0,
     "remainingAutoNearTieCount": 0,
     "groups": []
   },
   "recentOffMarketRetentionDays": 10,
-  "recentOffMarketGeneratedAt": "2027-01-02T06:38:15+00:00",
+  "recentOffMarketGeneratedAt": "2027-01-02T06:46:09+00:00",
   "recentOffMarketCount": 17,
   "recentOffMarketGroups": [
     {
@@ -43591,7 +43690,7 @@
   "offMarketPolicy": "all represented listings must have independently verified removedAt; unknown 591 source absence is not a delisting; include active 5168 veto",
   "companyRecomputeGuard": {
     "enabled": true,
-    "examinedCompanyMatchCount": 29,
+    "examinedCompanyMatchCount": 30,
     "downgradedCount": 0,
     "groups": [],
     "rule": "independent scoring must confirm the same strong top candidate without a strong near-tie; otherwise review, never choose an alternative"
