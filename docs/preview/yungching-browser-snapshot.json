@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2027-01-02T04:52:53+00:00",
+  "capturedAt": "2027-01-02T05:08:01+00:00",
   "previewOnly": true,
   "source": "buy.yungching.com.tw official /api/v2/list decrypted after Chromium warmup",
   "captureMode": "yungching_official_api",
@@ -29,7 +29,7 @@
       "primaryApiListSuccess": true,
       "primaryApiListStatus": "Success",
       "primaryApiListVersion": "2",
-      "primaryApiListDataLength": 59904,
+      "primaryApiListDataLength": 59928,
       "primaryNavigationError": null,
       "title": "永慶房仲網官方 API",
       "roadTextCount": 22,
@@ -779,7 +779,7 @@
     {
       "id": "6482848",
       "road": "板橋區中山路二段",
-      "title": "正中山路人潮店面,埔墘核心地點",
+      "title": "正中山路｜人潮店面｜埔墘核心地點",
       "price": 2180,
       "area": 30.36,
       "floor": "1/8樓",
@@ -787,8 +787,8 @@
       "type": "店面",
       "url": "https://buy.yungching.com.tw/house/6482848",
       "sourceMode": "yungching_official_api",
-      "text": "正中山路人潮店面,埔墘核心地點 新北市板橋區中山路二段 店面 建坪30.36 1/8樓 0房(室)1廳1衛 2180萬",
-      "rawText": "正中山路人潮店面,埔墘核心地點 新北市板橋區中山路二段 店面 建坪30.36 1/8樓 0房(室)1廳1衛 2180萬",
+      "text": "正中山路｜人潮店面｜埔墘核心地點 新北市板橋區中山路二段 店面 建坪30.36 1/8樓 0房(室)1廳1衛 2180萬",
+      "rawText": "正中山路｜人潮店面｜埔墘核心地點 新北市板橋區中山路二段 店面 建坪30.36 1/8樓 0房(室)1廳1衛 2180萬",
       "patternInfo": {
         "room": 0,
         "livingRoom": 1,
@@ -993,6 +993,33 @@
       }
     },
     {
+      "id": "7443995",
+      "road": "板橋區中山路二段",
+      "title": "埔墘核心地點｜萬家福旁｜頂加空間",
+      "price": 1580,
+      "area": 26.46,
+      "floor": "4/4樓",
+      "address": "新北市板橋區中山路二段",
+      "type": "公寓",
+      "url": "https://buy.yungching.com.tw/house/7443995",
+      "sourceMode": "yungching_official_api",
+      "text": "埔墘核心地點｜萬家福旁｜頂加空間 新北市板橋區中山路二段 公寓 建坪26.46 4/4樓 7房(室)0廳7衛 1580萬",
+      "rawText": "埔墘核心地點｜萬家福旁｜頂加空間 新北市板橋區中山路二段 公寓 建坪26.46 4/4樓 7房(室)0廳7衛 1580萬",
+      "patternInfo": {
+        "room": 7,
+        "livingRoom": 0,
+        "bathRoom": 7,
+        "addRoom": 2,
+        "addLivingRoom": 0,
+        "addBathRoom": 2
+      },
+      "floorInfo": {
+        "fromFloor": 4,
+        "toFloor": 4,
+        "upFloor": 4
+      }
+    },
+    {
       "id": "5945842",
       "road": "板橋區中山路二段",
       "title": "中山路門牌近埔墘市場周邊連鎖店面匯聚",
@@ -1017,33 +1044,6 @@
         "fromFloor": 1,
         "toFloor": 2,
         "upFloor": 5
-      }
-    },
-    {
-      "id": "7443995",
-      "road": "板橋區中山路二段",
-      "title": "埔墘核心地點,萬家福旁頂加空間",
-      "price": 1580,
-      "area": 26.46,
-      "floor": "4/4樓",
-      "address": "新北市板橋區中山路二段",
-      "type": "公寓",
-      "url": "https://buy.yungching.com.tw/house/7443995",
-      "sourceMode": "yungching_official_api",
-      "text": "埔墘核心地點,萬家福旁頂加空間 新北市板橋區中山路二段 公寓 建坪26.46 4/4樓 7房(室)0廳7衛 1580萬",
-      "rawText": "埔墘核心地點,萬家福旁頂加空間 新北市板橋區中山路二段 公寓 建坪26.46 4/4樓 7房(室)0廳7衛 1580萬",
-      "patternInfo": {
-        "room": 7,
-        "livingRoom": 0,
-        "bathRoom": 7,
-        "addRoom": 2,
-        "addLivingRoom": 0,
-        "addBathRoom": 2
-      },
-      "floorInfo": {
-        "fromFloor": 4,
-        "toFloor": 4,
-        "upFloor": 4
       }
     },
     {
@@ -2100,7 +2100,7 @@
     "allRoadsComplete": true
   },
   "detailFloorEnrichment": {
-    "generatedAt": "2027-01-02T04:53:02+00:00",
+    "generatedAt": "2027-01-02T05:08:18+00:00",
     "source": "Yongching verified persistent detail cache; uncached rows use official Chromium response first, current-property DOM fallback only when needed",
     "eligibleBeforeCache": 2,
     "cacheHitCount": 2,
